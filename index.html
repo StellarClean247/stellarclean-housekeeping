@@ -868,6 +868,78 @@ body:before,body:after{display:none!important}
 
 .rsc{transform:scale(.8);transition:transform 4s ease-in-out,box-shadow 4s ease-in-out,background 4s}.rsc.in{transform:scale(1.15);box-shadow:0 0 40px rgba(159,232,196,.7);background:radial-gradient(circle,rgba(159,232,196,.55),rgba(60,40,140,.8))}.rsc.out{transition-duration:6s;transform:scale(.8)}.rsc.go{animation:none}
 
+/*WELLCSS:START*/
+.w-wrap{max-width:680px}
+.w-hero h1{background:linear-gradient(90deg,#FFE9B8,#C9B5FF,#9fe7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.w-hero p.t{color:#FFD98A}.w-hero p.d{color:#EADFFF}
+.w-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin:6px 0 10px;scrollbar-width:none;border-bottom:1px solid rgba(255,217,138,.3)}
+.w-tabs::-webkit-scrollbar{display:none}
+.w-tab{flex:0 0 auto;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#EADFFF;padding:10px 13px;border-radius:18px;border:1px solid rgba(255,217,138,.4);background:rgba(20,8,60,.55)}
+.w-tab.on{background:linear-gradient(135deg,#7b4bff,#d46ba8);color:#fff;border-color:#FFD98A}
+.w-panel{background:linear-gradient(160deg,rgba(92,60,182,.28),rgba(22,14,66,.72));border:1px solid rgba(255,217,138,.5);border-radius:14px;padding:14px 14px 10px;color:#F4EAFF;box-shadow:0 0 22px rgba(157,108,255,.22)}
+.w-panel h3{font:600 20px/1.25 var(--cin,var(--serif));color:#FFE9B8;margin:16px 0 8px}.w-panel h3:first-child{margin-top:4px}
+.w-panel h4{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#FFD98A;margin:14px 0 6px}
+.w-panel p,.w-panel li{font:500 16px/1.5 var(--serif);color:#F4EAFF}.w-panel a{color:#FFD98A}
+.w-d{color:#E6D9FF!important;margin:6px 0 10px}
+.w-cats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.w-cat{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 3px;border-radius:12px;border:1px solid rgba(255,217,138,.45);background:rgba(20,8,60,.6);color:#F4EAFF;cursor:pointer;font:600 10px/1.15 var(--sans);text-align:center;letter-spacing:.03em}
+.w-cat i{font-style:normal;font-size:20px;color:#FFD98A}.w-cat b{font-size:10px}.w-cat span{display:none}
+.w-cat.on{background:linear-gradient(160deg,#6c3ee0,#b04f9c);border-color:#FFD98A;box-shadow:0 0 14px rgba(255,217,138,.35)}
+.w-or summary,.w-fil summary,details summary{cursor:pointer;color:#FFD98A;font:600 13px/1.4 var(--sans);letter-spacing:.06em;margin:6px 0}
+.w-ros{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.w-ro{text-align:left;padding:10px;border-radius:10px;border:1px solid rgba(255,217,138,.4);background:rgba(10,4,36,.55);color:#F4EAFF;cursor:pointer}
+.w-ro b{display:block;font:600 14px/1.25 var(--serif);color:#FFE9B8}.w-ro span{display:block;font:500 12px/1.3 var(--sans);color:#CDBDF5;margin-top:3px}
+.w-item{border-top:1px solid rgba(255,217,138,.22)}
+.w-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;background:none;border:0;color:#F4EAFF;cursor:pointer;text-align:left;font:600 16px/1.3 var(--serif)}
+.w-row i{font:500 12px/1.2 var(--sans);color:#CDBDF5;font-style:normal;flex:0 0 auto;max-width:42%;text-align:right}
+.w-item.on .w-row{color:#FFE9B8}
+.w-det{padding:2px 2px 12px;animation:scrup .4s ease both}
+.w-figwrap{background:#241058;border:1px solid rgba(255,217,138,.4);border-radius:12px;padding:6px 6px 4px;max-width:340px;margin:6px auto}
+.w-fig,.w-fgs{width:100%}.wfig{display:block;width:100%;height:auto;max-height:260px}
+.w-cap{font:600 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#FFD98A;text-align:center;padding:2px 0 4px}
+.w-meta{font:500 14px/1.4 var(--sans)!important;color:#CDBDF5!important}
+.w-mv ol,.w-area ul{padding-left:22px;margin:4px 0}
+.w-src{font:500 12px/1.5 var(--sans)!important}.w-src a{display:inline-block;margin:0 10px 4px 0}
+.w-b{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:12px 14px;border-radius:20px;border:1px solid #FFD98A;background:rgba(20,8,60,.6);color:#FFE9B8!important;cursor:pointer;margin:2px 0}
+.w-b.fill{background:linear-gradient(135deg,#7b4bff,#d46ba8);color:#fff!important}
+.w-btns{margin:12px 0 6px}
+.w-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.w-chips>span{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#FFD98A;flex:0 0 100%}
+.w-chip{font:600 12px/1.1 var(--sans);padding:9px 11px;border-radius:16px;border:1px solid rgba(255,217,138,.45);background:rgba(20,8,60,.6);color:#F4EAFF;cursor:pointer}
+.w-chip.on{background:linear-gradient(135deg,#7b4bff,#d46ba8);border-color:#FFD98A;color:#fff}
+.w-sub{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.w-edu p{margin:0 0 10px}
+.w-note{font:500 13px/1.5 var(--sans);color:#CDBDF5;margin:14px 4px 4px;text-align:left}
+.w-foot{font:500 11px/1.5 var(--sans);letter-spacing:.06em;color:#9f90cf;text-align:center;margin:6px 0 24px}
+.w-back{margin:8px 2px}.w-back a{color:#FFD98A;font:600 13px/1 var(--sans);text-decoration:none}
+.w-prog{height:5px;background:rgba(255,217,138,.2);border-radius:3px;overflow:hidden;margin:2px 0 6px}.w-prog i{display:block;height:100%;background:linear-gradient(90deg,#9fe7ff,#FFD98A)}
+.w-timer{position:relative;width:104px;height:104px;margin:8px auto}.w-timer.big{width:140px;height:140px}.w-timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.w-tr0{fill:none;stroke:rgba(255,217,138,.22);stroke-width:3}.w-tr1{fill:none;stroke:#FFD98A;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.w-timer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 28px/1 var(--serif);color:#FFE9B8}
+.w-ctl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.w-bmap{max-width:200px;margin:10px auto}.w-bsvg{width:100%;height:auto;display:block}
+.w-hot{cursor:pointer;outline:none}.w-hh{fill:rgba(157,108,255,.25);stroke:#FFD98A;stroke-width:.8}.w-hot:hover .w-hh,.w-hot:focus .w-hh,.w-hot.on .w-hh{fill:rgba(255,217,138,.55)}
+.w-area{margin-top:6px;animation:scrup .4s ease both}
+.w-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.w-pair>div{background:rgba(10,4,36,.5);border:1px solid rgba(255,217,138,.3);border-radius:10px;padding:6px}
+.w-pair b{display:block;font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin:4px 0}.w-pair b.ok{color:#9fe7a8}.w-pair b.hi{color:#ffb38a}.w-pair p{font-size:14px!important;margin:2px 0 4px}
+.w-orb{text-align:center;margin:8px 0}.w-orb svg{width:min(70vw,260px);height:auto}.w-ot{font:italic 500 22px/1 var(--serif);color:#FFE9B8;margin-top:4px}
+.w-chips input[type=range]{flex:1;min-width:160px;accent-color:#d46ba8}.w-chips em{font:500 12px/1 var(--sans);color:#CDBDF5;font-style:normal}
+.w-chips input[type=time],.w-chips input[type=text],#wgoal{background:rgba(10,4,36,.7);border:1px solid rgba(255,217,138,.5);border-radius:8px;color:#F4EAFF;padding:9px;font:500 15px var(--sans)}#wgoal{width:100%;box-sizing:border-box}
+.w-cards{display:flex;gap:10px;justify-content:center;margin:10px 0}.w-card{width:84px;height:120px;border-radius:10px;border:1px solid #FFD98A;background:linear-gradient(160deg,#4b2aa8,#1a0a45);color:#FFD98A;font-size:30px;cursor:pointer}.w-card.on{background:linear-gradient(160deg,#d46ba8,#6c3ee0)}
+.w-src2{padding-left:20px}
+#pcard{display:none}
+@media print{
+ body.wprint>*:not(#pcard){display:none!important}
+ body.wprint #pcard{display:block!important;background:#fff;color:#222}
+ body.wprint{background:#fff!important}
+ #pcard .pc{page-break-after:always;padding:18px;color:#222;font:14px/1.45 Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #pcard .pch{display:flex;justify-content:space-between;border-bottom:2px solid #7b4bff;padding-bottom:6px;margin-bottom:8px;font:600 13px Arial,sans-serif}
+ #pcard h2{margin:6px 0;font-size:22px;color:#241058}
+ #pcard .pf{display:flex;gap:10px;justify-content:center}#pcard .pf svg{width:44%;height:auto;background:#241058;border-radius:8px}
+ #pcard .pm{font:12px Arial,sans-serif;color:#555}#pcard .pfoot{margin-top:12px;border-top:1px solid #ccc;padding-top:6px;font:11px Arial,sans-serif;color:#555;text-align:center}
+}
+@media(min-width:520px){.w-cat span{display:block;font-size:9px;font-weight:500;color:#CDBDF5}.w-ros{grid-template-columns:1fr 1fr 1fr}}
+
+/*WELLCSS:END*/
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E3A8"/><stop offset=".55" stop-color="#D6B26A"/><stop offset="1" stop-color="#E2B4A2"/></linearGradient><symbol id="i-towels" viewBox="0 0 100 100"><rect x="16" y="68" width="68" height="15" rx="3"/><path d="M16 68 q-4 7 0 15M84 68 q4 7 0 15"/><line x1="22" y1="72" x2="78" y2="72" class="h"/><line x1="22" y1="76" x2="78" y2="76" class="h"/><line x1="22" y1="80" x2="78" y2="80" class="h"/><rect x="16" y="50" width="68" height="15" rx="3"/><path d="M16 50 q-4 7 0 15M84 50 q4 7 0 15"/><line x1="22" y1="54" x2="78" y2="54" class="h"/><line x1="22" y1="58" x2="78" y2="58" class="h"/><line x1="22" y1="62" x2="78" y2="62" class="h"/><rect x="16" y="32" width="68" height="15" rx="3"/><path d="M16 32 q-4 7 0 15M84 32 q4 7 0 15"/><line x1="22" y1="36" x2="78" y2="36" class="h"/><line x1="22" y1="40" x2="78" y2="40" class="h"/><line x1="22" y1="44" x2="78" y2="44" class="h"/><path d="M50 32C47 22.4 53 15.2 50 8"/><path d="M50 27.2q6.3 -1.8 9 -4.5 q-1.8 3.1 -9 4.5"/><line x1="50" y1="27.2" x2="58.1" y2="23.1" class="h"/><path d="M50 23.6q-5.6 -1.6 -8 -4 q1.6 2.8 8 4"/><line x1="50" y1="23.6" x2="42.8" y2="20" class="h"/><path d="M50 20q4.9 -1.4 7 -3.5 q-1.4 2.4 -7 3.5"/><line x1="50" y1="20" x2="56.3" y2="16.9" class="h"/><path d="M50 16.4q-4.2 -1.2 -6 -3 q1.2 2.1 6 3"/><line x1="50" y1="16.4" x2="44.6" y2="13.7" class="h"/><polygon points="78,16 79.3,20.7 84,22 79.3,23.3 78,28 76.7,23.3 72,22 76.7,20.7" class="f"/></symbol><symbol id="i-roll" viewBox="0 0 100 100"><path d="M30 32h46a8 18 0 0 1 0 36H30"/><ellipse cx="30" cy="50" rx="9" ry="18"/><path d="M30 50a3 6 0 1 1 3 6a6 11 0 1 1-5-18a8 14 0 1 1 6 28"/><line x1="38" y1="34" x2="38" y2="66" class="h"/><line x1="40" y1="32.5" x2="40" y2="67.5" class="h"/><line x1="45" y1="32.5" x2="45" y2="67.5" class="h"/><line x1="50" y1="32.5" x2="50" y2="67.5" class="h"/><line x1="55" y1="32.5" x2="55" y2="67.5" class="h"/><line x1="60" y1="32.5" x2="60" y2="67.5" class="h"/><line x1="65" y1="32.5" x2="65" y2="67.5" class="h"/><line x1="70" y1="32.5" x2="70" y2="67.5" class="h"/><line x1="75" y1="32.5" x2="75" y2="67.5" class="h"/><path d="M62 32q4 18 0 36M66 32q4 18 0 36" class="g"/><polygon points="84,17 85.1,20.9 89,22 85.1,23.1 84,27 82.9,23.1 79,22 82.9,20.9" class="f"/></symbol><symbol id="i-tp" viewBox="0 0 100 100"><ellipse cx="50" cy="28" rx="22" ry="8"/><ellipse cx="50" cy="28" rx="8" ry="3"/><path d="M28 28v44a22 8 0 0 0 44 0V28"/><path d="M36 30q-3 20 0 42" class="h"/><path d="M43 30q-3 20 0 42" class="h"/><path d="M50 30q-3 20 0 42" class="h"/><path d="M57 30q-3 20 0 42" class="h"/><path d="M64 30q-3 20 0 42" class="h"/><path d="M40 80h20v8l-10 9-10-9Z"/><line x1="50" y1="80" x2="50" y2="97" class="h"/><polygon points="80,13 81.1,16.9 85,18 81.1,19.1 80,23 78.9,19.1 75,18 78.9,16.9" class="f"/></symbol><symbol id="i-mirror" viewBox="0 0 100 100"><ellipse cx="50" cy="46" rx="26" ry="34"/><ellipse cx="50" cy="46" rx="22" ry="30"/><line x1="36" y1="55" x2="41" y2="60" class="h"/><line x1="36" y1="50" x2="46" y2="60" class="h"/><line x1="36" y1="45" x2="51" y2="60" class="h"/><line x1="36" y1="40" x2="52" y2="56" class="h"/><line x1="36" y1="35" x2="52" y2="51" class="h"/><line x1="36" y1="30" x2="52" y2="46" class="h"/><line x1="36" y1="25" x2="52" y2="41" class="h"/><line x1="40" y1="24" x2="52" y2="36" class="h"/><line x1="45" y1="24" x2="52" y2="31" class="h"/><line x1="50" y1="24" x2="52" y2="26" class="h"/><polygon points="40,25 41.1,28.9 45,30 41.1,31.1 40,35 38.9,31.1 35,30 38.9,28.9" class="f"/><path d="M42 82l-4 10M58 82l4 10M32 94h36"/><path d="M78 90C75 78.8 81 70.4 78 62"/><path d="M78 84.4q6.3 -1.8 9 -4.5 q-1.8 3.1 -9 4.5"/><line x1="78" y1="84.4" x2="86.1" y2="80.4" class="h"/><path d="M78 80.2q-5.6 -1.6 -8 -4 q1.6 2.8 8 4"/><line x1="78" y1="80.2" x2="70.8" y2="76.6" class="h"/><path d="M78 76q4.9 -1.4 7 -3.5 q-1.4 2.4 -7 3.5"/><line x1="78" y1="76" x2="84.3" y2="72.8" class="h"/></symbol><symbol id="i-place" viewBox="0 0 100 100"><circle cx="50" cy="54" r="22"/><circle cx="50" cy="54" r="16"/><circle cx="50" cy="54" r="13" class="h"/><line x1="20" y1="28" x2="20" y2="86"/><line x1="23" y1="28" x2="23" y2="86"/><line x1="26" y1="28" x2="26" y2="86"/><path d="M20 28q3 -8 6 0M20 28h6"/><path d="M18 86h10l-1 6h-8Z"/><path d="M76 30q8 20 0 56h4V30Z"/><path d="M84 30q5 8 0 18q-4 -8 0 -18Z"/><line x1="84" y1="48" x2="84" y2="86"/><circle cx="78" cy="14" r="7"/><circle cx="78" cy="14" r="4" class="h"/><polygon points="50,8 50.8,11.2 54,12 50.8,12.8 50,16 49.2,12.8 46,12 49.2,11.2" class="f"/></symbol><symbol id="i-linen" viewBox="0 0 100 100"><rect x="24" y="34" width="52" height="44" rx="2"/><path d="M24 34l26 18 26-18"/><line x1="28" y1="60" x2="72" y2="60" class="h"/><line x1="28" y1="65" x2="72" y2="65" class="h"/><line x1="28" y1="70" x2="72" y2="70" class="h"/><line x1="26" y1="78" x2="29" y2="78" class="h"/><line x1="32" y1="78" x2="35" y2="78" class="h"/><line x1="38" y1="78" x2="41" y2="78" class="h"/><line x1="44" y1="78" x2="47" y2="78" class="h"/><line x1="50" y1="78" x2="53" y2="78" class="h"/><line x1="56" y1="78" x2="59" y2="78" class="h"/><line x1="62" y1="78" x2="65" y2="78" class="h"/><line x1="68" y1="78" x2="71" y2="78" class="h"/><rect x="30" y="24" width="40" height="8" rx="1"/><rect x="33" y="16" width="34" height="8" rx="1"/><polygon points="84,15 85.1,18.9 89,20 85.1,21.1 84,25 82.9,21.1 79,20 82.9,18.9" class="f"/><path d="M14 90C11 78 17 69 14 60"/><path d="M14 84q6.3 -1.8 9 -4.5 q-1.8 3.1 -9 4.5"/><line x1="14" y1="84" x2="22.1" y2="80" class="h"/><path d="M14 79.5q-5.6 -1.6 -8 -4 q1.6 2.8 8 4"/><line x1="14" y1="79.5" x2="6.8" y2="75.9" class="h"/><path d="M14 75q4.9 -1.4 7 -3.5 q-1.4 2.4 -7 3.5"/><line x1="14" y1="75" x2="20.3" y2="71.8" class="h"/></symbol><symbol id="i-key" viewBox="0 0 100 100"><circle cx="50" cy="26" r="13"/><circle cx="50" cy="26" r="8"/><polygon points="50,21 51.1,24.9 55,26 51.1,27.1 50,31 48.9,27.1 45,26 48.9,24.9" class="f"/><path d="M47 39v44M53 39v44M47 83h6"/><path d="M53 62h12v5H53M53 72h9v5h-9"/><polygon points="24,56 24.8,59.2 28,60 24.8,60.8 24,64 23.2,60.8 20,60 23.2,59.2" class="f"/><polygon points="76,37 76.6,39.4 79,40 76.6,40.6 76,43 75.4,40.6 73,40 75.4,39.4" class="f"/></symbol><symbol id="i-duster" viewBox="0 0 100 100"><path d="M24 90L52 46M27 91L55 47"/><path d="M52 46l5-8M55 47l5-8"/><path d="M58 40q16.9 -12.2 31.9 -11.6"/><line x1="75.6" y1="33.6" x2="78.6" y2="30.6" class="h"/><line x1="82" y1="31.3" x2="85" y2="28.3" class="h"/><line x1="87.4" y1="29.3" x2="90.4" y2="26.3" class="h"/><path d="M58 40q13.8 -17.6 26 -21.9"/><line x1="72.3" y1="28" x2="75.3" y2="25" class="h"/><line x1="77.5" y1="23.6" x2="80.5" y2="20.6" class="h"/><line x1="82" y1="19.9" x2="85" y2="16.9" class="h"/><path d="M58 40q9 -21.6 17 -29.4"/><line x1="67.4" y1="23.8" x2="70.4" y2="20.8" class="h"/><line x1="70.8" y1="17.9" x2="73.8" y2="14.9" class="h"/><line x1="73.6" y1="12.9" x2="76.6" y2="9.9" class="h"/><path d="M58 40q3.1 -23.7 5.9 -33.5"/><line x1="61.2" y1="21.6" x2="64.2" y2="18.6" class="h"/><line x1="62.4" y1="14.9" x2="65.4" y2="11.9" class="h"/><line x1="63.4" y1="9.2" x2="66.4" y2="6.2" class="h"/><path d="M58 40q-3.1 -23.7 -5.9 -33.5"/><line x1="54.8" y1="21.6" x2="57.8" y2="18.6" class="h"/><line x1="53.6" y1="14.9" x2="56.6" y2="11.9" class="h"/><line x1="52.6" y1="9.2" x2="55.6" y2="6.2" class="h"/><polygon points="84,19 85.1,22.9 89,24 85.1,25.1 84,29 82.9,25.1 79,24 82.9,22.9" class="f"/></symbol><symbol id="i-spray" viewBox="0 0 100 100"><rect x="32" y="50" width="30" height="38" rx="4"/><path d="M36 50v-10h22v10"/><path d="M30 30h30l8 6v8H36l-6-4Z"/><path d="M68 34h10M70 40h9M68 28h8" class="g"/><line x1="34" y1="40" x2="56" y2="40" class="h"/><line x1="35" y1="62" x2="59" y2="62" class="h"/><line x1="35" y1="67" x2="59" y2="67" class="h"/><line x1="35" y1="72" x2="59" y2="72" class="h"/><line x1="35" y1="77" x2="59" y2="77" class="h"/><line x1="35" y1="82" x2="59" y2="82" class="h"/><circle cx="18" cy="30" r="3"/><circle cx="12" cy="38" r="2"/><circle cx="20" cy="44" r="2"/><polygon points="82,65 83.1,68.9 87,70 83.1,71.1 82,75 80.9,71.1 77,70 80.9,68.9" class="f"/></symbol><symbol id="i-magnifier" viewBox="0 0 100 100"><circle cx="42" cy="42" r="26"/><circle cx="42" cy="42" r="22"/><path d="M60 60L86 86M64 56L90 82"/><path d="M82 82l8 8" class="g"/><path d="M32 34a14 14 0 0 1 12-10" class="g"/><path d="M42 30l9 5v10l-9 5-9-5V35Z"/><circle cx="42" cy="30" r="1.2" class="f"/><circle cx="51" cy="35" r="1.2" class="f"/><circle cx="51" cy="45" r="1.2" class="f"/><circle cx="42" cy="50" r="1.2" class="f"/><circle cx="33" cy="45" r="1.2" class="f"/><circle cx="33" cy="35" r="1.2" class="f"/></symbol><symbol id="i-sponge" viewBox="0 0 100 100"><rect x="18" y="44" width="64" height="30" rx="5"/><rect x="18" y="34" width="64" height="10" rx="4"/><line x1="22" y1="37" x2="78" y2="37" class="h"/><line x1="22" y1="40" x2="78" y2="40" class="h"/><line x1="22" y1="43" x2="78" y2="43" class="h"/><ellipse cx="30" cy="56" rx="2.5" ry="1.8" class="h"/><ellipse cx="44" cy="62" rx="2.5" ry="1.8" class="h"/><ellipse cx="58" cy="54" rx="2.5" ry="1.8" class="h"/><ellipse cx="70" cy="64" rx="2.5" ry="1.8" class="h"/><ellipse cx="36" cy="68" rx="2.5" ry="1.8" class="h"/><ellipse cx="64" cy="70" rx="2.5" ry="1.8" class="h"/><circle cx="30" cy="22" r="6"/><circle cx="44" cy="16" r="4"/><circle cx="58" cy="24" r="3"/><circle cx="72" cy="18" r="5"/><polygon points="84,50 84.8,53.2 88,54 84.8,54.8 84,58 83.2,54.8 80,54 83.2,53.2" class="f"/></symbol><symbol id="i-sprig" viewBox="0 0 100 100"><path d="M50 92C47 60 53 36 50 12"/><path d="M50 76q6.3 -1.8 9 -4.5 q-1.8 3.1 -9 4.5"/><line x1="50" y1="76" x2="58.1" y2="72" class="h"/><path d="M50 64q-5.6 -1.6 -8 -4 q1.6 2.8 8 4"/><line x1="50" y1="64" x2="42.8" y2="60.4" class="h"/><path d="M50 52q4.9 -1.4 7 -3.5 q-1.4 2.4 -7 3.5"/><line x1="50" y1="52" x2="56.3" y2="48.9" class="h"/><path d="M50 40q-4.2 -1.2 -6 -3 q1.2 2.1 6 3"/><line x1="50" y1="40" x2="44.6" y2="37.3" class="h"/><path d="M50 28q3.5 -1 5 -2.5 q-1 1.8 -5 2.5"/><line x1="50" y1="28" x2="54.5" y2="25.8" class="h"/><path d="M50 16q-2.8 -0.8 -4 -2 q0.8 1.4 4 2"/><line x1="50" y1="16" x2="46.4" y2="14.2" class="h"/><polygon points="80,15 81.1,18.9 85,20 81.1,21.1 80,25 78.9,21.1 75,20 78.9,18.9" class="f"/></symbol><symbol id="i-sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="14"/><circle cx="50" cy="50" r="10"/><line x1="70" y1="50" x2="92" y2="50"/><line x1="69.3" y1="55.2" x2="81" y2="58.3"/><line x1="67.3" y1="60" x2="86.4" y2="71"/><line x1="64.1" y1="64.1" x2="72.7" y2="72.7"/><line x1="60" y1="67.3" x2="71" y2="86.4"/><line x1="55.2" y1="69.3" x2="58.3" y2="81"/><line x1="50" y1="70" x2="50" y2="92"/><line x1="44.8" y1="69.3" x2="41.7" y2="81"/><line x1="40" y1="67.3" x2="29" y2="86.4"/><line x1="35.9" y1="64.1" x2="27.3" y2="72.7"/><line x1="32.7" y1="60" x2="13.6" y2="71"/><line x1="30.7" y1="55.2" x2="19" y2="58.3"/><line x1="30" y1="50" x2="8" y2="50"/><line x1="30.7" y1="44.8" x2="19" y2="41.7"/><line x1="32.7" y1="40" x2="13.6" y2="29"/><line x1="35.9" y1="35.9" x2="27.3" y2="27.3"/><line x1="40" y1="32.7" x2="29" y2="13.6"/><line x1="44.8" y1="30.7" x2="41.7" y2="19"/><line x1="50" y1="30" x2="50" y2="8"/><line x1="55.2" y1="30.7" x2="58.3" y2="19"/><line x1="60" y1="32.7" x2="71" y2="13.6"/><line x1="64.1" y1="35.9" x2="72.7" y2="27.3"/><line x1="67.3" y1="40" x2="86.4" y2="29"/><line x1="69.3" y1="44.8" x2="81" y2="41.7"/><line x1="42" y1="44" x2="58" y2="44" class="h"/><line x1="42" y1="47" x2="58" y2="47" class="h"/><line x1="42" y1="50" x2="58" y2="50" class="h"/><line x1="42" y1="53" x2="58" y2="53" class="h"/><line x1="42" y1="56" x2="58" y2="56" class="h"/></symbol><symbol id="i-snow" viewBox="0 0 100 100"><line x1="50" y1="50" x2="88" y2="50"/><line x1="69" y1="50" x2="75.4" y2="42.3" class="h"/><line x1="69" y1="50" x2="75.4" y2="57.7" class="h"/><line x1="78.5" y1="50" x2="84.9" y2="42.3" class="h"/><line x1="78.5" y1="50" x2="84.9" y2="57.7" class="h"/><line x1="50" y1="50" x2="69" y2="82.9"/><line x1="59.5" y1="66.5" x2="69.3" y2="68.2" class="h"/><line x1="59.5" y1="66.5" x2="56.1" y2="75.9" class="h"/><line x1="64.2" y1="74.7" x2="74.1" y2="76.4" class="h"/><line x1="64.2" y1="74.7" x2="60.8" y2="84.1" class="h"/><line x1="50" y1="50" x2="31" y2="82.9"/><line x1="40.5" y1="66.5" x2="43.9" y2="75.9" class="h"/><line x1="40.5" y1="66.5" x2="30.7" y2="68.2" class="h"/><line x1="35.8" y1="74.7" x2="39.2" y2="84.1" class="h"/><line x1="35.8" y1="74.7" x2="25.9" y2="76.4" class="h"/><line x1="50" y1="50" x2="12" y2="50"/><line x1="31" y1="50" x2="24.6" y2="57.7" class="h"/><line x1="31" y1="50" x2="24.6" y2="42.3" class="h"/><line x1="21.5" y1="50" x2="15.1" y2="57.7" class="h"/><line x1="21.5" y1="50" x2="15.1" y2="42.3" class="h"/><line x1="50" y1="50" x2="31" y2="17.1"/><line x1="40.5" y1="33.5" x2="30.7" y2="31.8" class="h"/><line x1="40.5" y1="33.5" x2="43.9" y2="24.1" class="h"/><line x1="35.7" y1="25.3" x2="25.9" y2="23.6" class="h"/><line x1="35.7" y1="25.3" x2="39.2" y2="15.9" class="h"/><line x1="50" y1="50" x2="69" y2="17.1"/><line x1="59.5" y1="33.5" x2="56.1" y2="24.1" class="h"/><line x1="59.5" y1="33.5" x2="69.3" y2="31.8" class="h"/><line x1="64.2" y1="25.3" x2="60.8" y2="15.9" class="h"/><line x1="64.2" y1="25.3" x2="74.1" y2="23.6" class="h"/><circle cx="50" cy="50" r="5"/></symbol><symbol id="i-flower" viewBox="0 0 100 100"><ellipse cx="50" cy="36" rx="7" ry="14" transform="rotate(0 50 50)"/><ellipse cx="50" cy="36" rx="7" ry="14" transform="rotate(45 50 50)"/><ellipse cx="50" cy="36" rx="7" ry="14" transform="rotate(90 50 50)"/><ellipse cx="50" cy="36" rx="7" ry="14" transform="rotate(135 50 50)"/><ellipse cx="50" cy="36" rx="7" ry="14" transform="rotate(180 50 50)"/><ellipse cx="50" cy="36" rx="7" ry="14" transform="rotate(225 50 50)"/><ellipse cx="50" cy="36" rx="7" ry="14" transform="rotate(270 50 50)"/><ellipse cx="50" cy="36" rx="7" ry="14" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="5"/><circle cx="50" cy="50" r="2.4" class="f"/></symbol><symbol id="i-oak" viewBox="0 0 100 100"><path d="M50 90V48"/><path d="M50 48c-6-4-14-2-14-10 4-2 6 0 8-4-2-6 2-10 6-12 4 2 8 6 6 12 2 4 4 2 8 4 0 8-8 6-14 10Z"/><line x1="50" y1="48" x2="50" y2="24" class="h"/><line x1="50" y1="40" x2="42" y2="34" class="h"/><line x1="50" y1="40" x2="58" y2="34" class="h"/><path d="M50 72c10-2 18-8 18-16-8 0-16 6-18 16Z"/><polygon points="22,19 23.1,22.9 27,24 23.1,25.1 22,29 20.9,25.1 17,24 20.9,22.9" class="f"/></symbol><symbol id="i-clock" viewBox="0 0 100 100"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="30"/><line x1="77" y1="50" x2="80" y2="50"/><line x1="73.4" y1="63.5" x2="76" y2="65"/><line x1="63.5" y1="73.4" x2="65" y2="76"/><line x1="50" y1="77" x2="50" y2="80"/><line x1="36.5" y1="73.4" x2="35" y2="76"/><line x1="26.6" y1="63.5" x2="24" y2="65"/><line x1="23" y1="50" x2="20" y2="50"/><line x1="26.6" y1="36.5" x2="24" y2="35"/><line x1="36.5" y1="26.6" x2="35" y2="24"/><line x1="50" y1="23" x2="50" y2="20"/><line x1="63.5" y1="26.6" x2="65" y2="24"/><line x1="73.4" y1="36.5" x2="76" y2="35"/><path d="M50 50V28M50 50l12 8"/><circle cx="50" cy="50" r="2" class="f"/><path d="M50 50L50 20A30 30 0 0 1 50 80Z" class="w"/><line x1="50" y1="24" x2="65" y2="24" class="h"/><line x1="50" y1="28" x2="70.4" y2="28" class="h"/><line x1="50" y1="32" x2="74" y2="32" class="h"/><line x1="50" y1="36" x2="76.5" y2="36" class="h"/><line x1="50" y1="40" x2="78.3" y2="40" class="h"/><line x1="50" y1="44" x2="79.4" y2="44" class="h"/><line x1="50" y1="48" x2="79.9" y2="48" class="h"/><line x1="50" y1="52" x2="79.9" y2="52" class="h"/><line x1="50" y1="56" x2="79.4" y2="56" class="h"/><line x1="50" y1="60" x2="78.3" y2="60" class="h"/><line x1="50" y1="64" x2="76.5" y2="64" class="h"/><line x1="50" y1="68" x2="74" y2="68" class="h"/><line x1="50" y1="72" x2="70.4" y2="72" class="h"/><line x1="50" y1="76" x2="65" y2="76" class="h"/></symbol><symbol id="i-cup" viewBox="0 0 100 100"><path d="M26 48h40a3 3 0 0 1 3 3c0 14-8 24-23 24S23 65 23 51a3 3 0 0 1 3-3Z"/><path d="M69 54c10-2 12 8 2 12"/><ellipse cx="46" cy="80" rx="32" ry="6"/><path d="M40 40c-4-4 4-6 0-12M50 40c-4-4 4-6 0-12M60 40c-4-4 4-6 0-12" class="g"/><line x1="30" y1="56" x2="62" y2="56" class="h"/><line x1="30" y1="61" x2="62" y2="61" class="h"/><line x1="30" y1="66" x2="62" y2="66" class="h"/><line x1="30" y1="71" x2="62" y2="71" class="h"/></symbol><symbol id="i-letter" viewBox="0 0 100 100"><rect x="10" y="42" width="62" height="42" rx="2"/><path d="M10 42l31 22 31-22"/><circle cx="41" cy="64" r="7"/><polygon points="41,60 41.8,63.2 45,64 41.8,64.8 41,68 40.2,64.8 37,64 40.2,63.2" class="f"/><path d="M62 54L92 14c-8 2-16 8-22 16l-8 12Z"/><path d="M62 54l-3 6"/><line x1="66" y1="40" x2="80" y2="26" class="h"/><line x1="70" y1="44" x2="84" y2="30" class="h"/><path d="M20 90h40" class="g"/></symbol><symbol id="i-moon" viewBox="0 0 100 100"><path d="M60 18a32 32 0 1 0 24 52a26 26 0 0 1-24-52Z"/><path d="M60 18a32 32 0 1 0 24 52" class="g"/><line x1="29" y1="36" x2="24" y2="41" class="h"/><line x1="34" y1="36" x2="24" y2="46" class="h"/><line x1="39" y1="36" x2="24" y2="51" class="h"/><line x1="44" y1="36" x2="24" y2="56" class="h"/><line x1="49" y1="36" x2="24" y2="61" class="h"/><line x1="52" y1="38" x2="24" y2="66" class="h"/><line x1="52" y1="43" x2="24" y2="71" class="h"/><line x1="52" y1="48" x2="28" y2="72" class="h"/><line x1="52" y1="53" x2="33" y2="72" class="h"/><line x1="52" y1="58" x2="38" y2="72" class="h"/><line x1="52" y1="63" x2="43" y2="72" class="h"/><line x1="52" y1="68" x2="48" y2="72" class="h"/><polygon points="78,21 79.5,26.5 85,28 79.5,29.5 78,35 76.5,29.5 71,28 76.5,26.5" class="f"/><polygon points="88,46 88.8,49.2 92,50 88.8,50.8 88,54 87.2,50.8 84,50 87.2,49.2" class="f"/><polygon points="70,11 70.6,13.4 73,14 70.6,14.6 70,17 69.4,14.6 67,14 69.4,13.4" class="f"/></symbol><symbol id="i-astro" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="18" class="h"/><line x1="68" y1="50" x2="84" y2="50" class="h"/><line x1="65.6" y1="59" x2="79.4" y2="67" class="h"/><line x1="59" y1="65.6" x2="67" y2="79.4" class="h"/><line x1="50" y1="68" x2="50" y2="84" class="h"/><line x1="41" y1="65.6" x2="33" y2="79.4" class="h"/><line x1="34.4" y1="59" x2="20.6" y2="67" class="h"/><line x1="32" y1="50" x2="16" y2="50" class="h"/><line x1="34.4" y1="41" x2="20.6" y2="33" class="h"/><line x1="41" y1="34.4" x2="33" y2="20.6" class="h"/><line x1="50" y1="32" x2="50" y2="16" class="h"/><line x1="59" y1="34.4" x2="67" y2="20.6" class="h"/><line x1="65.6" y1="41" x2="79.4" y2="33" class="h"/><line x1="90" y1="50" x2="93" y2="50" class="h"/><line x1="89.8" y1="53.5" x2="91.3" y2="53.6" class="h"/><line x1="89.4" y1="56.9" x2="90.9" y2="57.2" class="h"/><line x1="88.6" y1="60.4" x2="90.1" y2="60.7" class="h"/><line x1="87.6" y1="63.7" x2="89" y2="64.2" class="h"/><line x1="86.3" y1="66.9" x2="87.6" y2="67.5" class="h"/><line x1="84.6" y1="70" x2="87.2" y2="71.5" class="h"/><line x1="82.8" y1="72.9" x2="84" y2="73.8" class="h"/><line x1="80.6" y1="75.7" x2="81.8" y2="76.7" class="h"/><line x1="78.3" y1="78.3" x2="79.3" y2="79.3" class="h"/><line x1="75.7" y1="80.6" x2="76.7" y2="81.8" class="h"/><line x1="72.9" y1="82.8" x2="73.8" y2="84" class="h"/><line x1="70" y1="84.6" x2="71.5" y2="87.2" class="h"/><line x1="66.9" y1="86.3" x2="67.5" y2="87.6" class="h"/><line x1="63.7" y1="87.6" x2="64.2" y2="89" class="h"/><line x1="60.4" y1="88.6" x2="60.7" y2="90.1" class="h"/><line x1="56.9" y1="89.4" x2="57.2" y2="90.9" class="h"/><line x1="53.5" y1="89.8" x2="53.6" y2="91.3" class="h"/><line x1="50" y1="90" x2="50" y2="93" class="h"/><line x1="46.5" y1="89.8" x2="46.4" y2="91.3" class="h"/><line x1="43.1" y1="89.4" x2="42.8" y2="90.9" class="h"/><line x1="39.6" y1="88.6" x2="39.3" y2="90.1" class="h"/><line x1="36.3" y1="87.6" x2="35.8" y2="89" class="h"/><line x1="33.1" y1="86.3" x2="32.5" y2="87.6" class="h"/><line x1="30" y1="84.6" x2="28.5" y2="87.2" class="h"/><line x1="27.1" y1="82.8" x2="26.2" y2="84" class="h"/><line x1="24.3" y1="80.6" x2="23.3" y2="81.8" class="h"/><line x1="21.7" y1="78.3" x2="20.7" y2="79.3" class="h"/><line x1="19.4" y1="75.7" x2="18.2" y2="76.7" class="h"/><line x1="17.2" y1="72.9" x2="16" y2="73.8" class="h"/><line x1="15.4" y1="70" x2="12.8" y2="71.5" class="h"/><line x1="13.7" y1="66.9" x2="12.4" y2="67.5" class="h"/><line x1="12.4" y1="63.7" x2="11" y2="64.2" class="h"/><line x1="11.4" y1="60.4" x2="9.9" y2="60.7" class="h"/><line x1="10.6" y1="56.9" x2="9.1" y2="57.2" class="h"/><line x1="10.2" y1="53.5" x2="8.7" y2="53.6" class="h"/><line x1="10" y1="50" x2="7" y2="50" class="h"/><line x1="10.2" y1="46.5" x2="8.7" y2="46.4" class="h"/><line x1="10.6" y1="43.1" x2="9.1" y2="42.8" class="h"/><line x1="11.4" y1="39.6" x2="9.9" y2="39.3" class="h"/><line x1="12.4" y1="36.3" x2="11" y2="35.8" class="h"/><line x1="13.7" y1="33.1" x2="12.4" y2="32.5" class="h"/><line x1="15.4" y1="30" x2="12.8" y2="28.5" class="h"/><line x1="17.2" y1="27.1" x2="16" y2="26.2" class="h"/><line x1="19.4" y1="24.3" x2="18.2" y2="23.3" class="h"/><line x1="21.7" y1="21.7" x2="20.7" y2="20.7" class="h"/><line x1="24.3" y1="19.4" x2="23.3" y2="18.2" class="h"/><line x1="27.1" y1="17.2" x2="26.2" y2="16" class="h"/><line x1="30" y1="15.4" x2="28.5" y2="12.8" class="h"/><line x1="33.1" y1="13.7" x2="32.5" y2="12.4" class="h"/><line x1="36.3" y1="12.4" x2="35.8" y2="11" class="h"/><line x1="39.6" y1="11.4" x2="39.3" y2="9.9" class="h"/><line x1="43.1" y1="10.6" x2="42.8" y2="9.1" class="h"/><line x1="46.5" y1="10.2" x2="46.4" y2="8.7" class="h"/><line x1="50" y1="10" x2="50" y2="7" class="h"/><line x1="53.5" y1="10.2" x2="53.6" y2="8.7" class="h"/><line x1="56.9" y1="10.6" x2="57.2" y2="9.1" class="h"/><line x1="60.4" y1="11.4" x2="60.7" y2="9.9" class="h"/><line x1="63.7" y1="12.4" x2="64.2" y2="11" class="h"/><line x1="66.9" y1="13.7" x2="67.5" y2="12.4" class="h"/><line x1="70" y1="15.4" x2="71.5" y2="12.8" class="h"/><line x1="72.9" y1="17.2" x2="73.8" y2="16" class="h"/><line x1="75.7" y1="19.4" x2="76.7" y2="18.2" class="h"/><line x1="78.3" y1="21.7" x2="79.3" y2="20.7" class="h"/><line x1="80.6" y1="24.3" x2="81.8" y2="23.3" class="h"/><line x1="82.8" y1="27.1" x2="84" y2="26.2" class="h"/><line x1="84.6" y1="30" x2="87.2" y2="28.5" class="h"/><line x1="86.3" y1="33.1" x2="87.6" y2="32.5" class="h"/><line x1="87.6" y1="36.3" x2="89" y2="35.8" class="h"/><line x1="88.6" y1="39.6" x2="90.1" y2="39.3" class="h"/><line x1="89.4" y1="43.1" x2="90.9" y2="42.8" class="h"/><line x1="89.8" y1="46.5" x2="91.3" y2="46.4" class="h"/><polygon points="50,16 79.4,67 20.6,67" class="g"/><polygon points="50,84 20.6,33 79.4,33" class="g"/><polygon points="50,42 51.7,48.3 58,50 51.7,51.7 50,58 48.3,51.7 42,50 48.3,48.3" class="f"/></symbol><symbol id="i-stone" viewBox="0 0 100 100"><path d="M14 62l22-26h52L66 62Z"/><path d="M14 62v10h52V62M66 62l22-26v10L66 72"/><path d="M24 56c10-6 14 4 24-2s14-4 22-8" class="g"/><path d="M34 66c8-4 14 2 22-2" class="g"/><line x1="14" y1="68" x2="18" y2="72" class="h"/><line x1="14" y1="64" x2="22" y2="72" class="h"/><line x1="16" y1="62" x2="26" y2="72" class="h"/><line x1="20" y1="62" x2="30" y2="72" class="h"/><line x1="24" y1="62" x2="34" y2="72" class="h"/><line x1="28" y1="62" x2="38" y2="72" class="h"/><line x1="32" y1="62" x2="42" y2="72" class="h"/><line x1="36" y1="62" x2="46" y2="72" class="h"/><line x1="40" y1="62" x2="50" y2="72" class="h"/><line x1="44" y1="62" x2="54" y2="72" class="h"/><line x1="48" y1="62" x2="58" y2="72" class="h"/><line x1="52" y1="62" x2="62" y2="72" class="h"/><line x1="56" y1="62" x2="66" y2="72" class="h"/><line x1="60" y1="62" x2="66" y2="68" class="h"/><line x1="64" y1="62" x2="66" y2="64" class="h"/><polygon points="80,19 81.1,22.9 85,24 81.1,25.1 80,29 78.9,25.1 75,24 78.9,22.9" class="f"/></symbol><symbol id="i-planks" viewBox="0 0 100 100"><rect x="14" y="16" width="22" height="70"/><rect x="38" y="16" width="22" height="70"/><rect x="62" y="16" width="22" height="70"/><path d="M22 24c4 10-4 16 0 26s-4 14 0 26" class="h"/><path d="M32 24c4 10-4 16 0 26s-4 14 0 26" class="h"/><path d="M46 24c4 10-4 16 0 26s-4 14 0 26" class="h"/><path d="M56 24c4 10-4 16 0 26s-4 14 0 26" class="h"/><path d="M70 24c4 10-4 16 0 26s-4 14 0 26" class="h"/><path d="M80 24c4 10-4 16 0 26s-4 14 0 26" class="h"/><circle cx="18" cy="22" r="1.2" class="f"/><circle cx="18" cy="80" r="1.2" class="f"/><circle cx="42" cy="22" r="1.2" class="f"/><circle cx="42" cy="80" r="1.2" class="f"/><circle cx="66" cy="22" r="1.2" class="f"/><circle cx="66" cy="80" r="1.2" class="f"/></symbol><symbol id="i-mattress" viewBox="0 0 100 100"><rect x="14" y="34" width="72" height="34" rx="4"/><rect x="14" y="26" width="72" height="8" rx="3"/><line x1="18" y1="58" x2="26" y2="66" class="h"/><line x1="18" y1="50" x2="34" y2="66" class="h"/><line x1="18" y1="42" x2="42" y2="66" class="h"/><line x1="20" y1="36" x2="50" y2="66" class="h"/><line x1="28" y1="36" x2="58" y2="66" class="h"/><line x1="36" y1="36" x2="66" y2="66" class="h"/><line x1="44" y1="36" x2="74" y2="66" class="h"/><line x1="52" y1="36" x2="82" y2="66" class="h"/><line x1="60" y1="36" x2="82" y2="58" class="h"/><line x1="68" y1="36" x2="82" y2="50" class="h"/><line x1="76" y1="36" x2="82" y2="42" class="h"/><line x1="26" y1="36" x2="18" y2="44" class="h"/><line x1="34" y1="36" x2="18" y2="52" class="h"/><line x1="42" y1="36" x2="18" y2="60" class="h"/><line x1="50" y1="36" x2="20" y2="66" class="h"/><line x1="58" y1="36" x2="28" y2="66" class="h"/><line x1="66" y1="36" x2="36" y2="66" class="h"/><line x1="74" y1="36" x2="44" y2="66" class="h"/><line x1="82" y1="36" x2="52" y2="66" class="h"/><line x1="82" y1="44" x2="60" y2="66" class="h"/><line x1="82" y1="52" x2="68" y2="66" class="h"/><line x1="82" y1="60" x2="76" y2="66" class="h"/><path d="M20 68v8M80 68v8M20 76h6M74 76h6"/><polygon points="78,11 79.1,14.9 83,16 79.1,17.1 78,21 76.9,17.1 73,16 76.9,14.9" class="f"/></symbol><symbol id="i-bucket" viewBox="0 0 100 100"><path d="M26 38h48l-6 46H32Z"/><ellipse cx="50" cy="38" rx="24" ry="4"/><path d="M26 38c0-30 48-30 48 0" class="g"/><line x1="34" y1="52" x2="66" y2="52" class="h"/><line x1="34" y1="60" x2="66" y2="60" class="h"/><line x1="34" y1="68" x2="66" y2="68" class="h"/><line x1="34" y1="76" x2="66" y2="76" class="h"/><circle cx="40" cy="28" r="3"/><circle cx="52" cy="22" r="4"/><circle cx="62" cy="28" r="2.5"/><polygon points="84,59 85.1,62.9 89,64 85.1,65.1 84,69 82.9,65.1 79,64 82.9,62.9" class="f"/></symbol><symbol id="i-lemon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="32"/><circle cx="50" cy="50" r="27"/><line x1="50" y1="50" x2="76" y2="50" class="h"/><line x1="50" y1="50" x2="68.4" y2="68.4" class="h"/><line x1="50" y1="50" x2="50" y2="76" class="h"/><line x1="50" y1="50" x2="31.6" y2="68.4" class="h"/><line x1="50" y1="50" x2="24" y2="50" class="h"/><line x1="50" y1="50" x2="31.6" y2="31.6" class="h"/><line x1="50" y1="50" x2="50" y2="24" class="h"/><line x1="50" y1="50" x2="68.4" y2="31.6" class="h"/><circle cx="50" cy="50" r="4"/><ellipse cx="64.8" cy="56" rx="3" ry="1.5" transform="rotate(22 64.8 56)" class="h"/><ellipse cx="56.3" cy="64.7" rx="3" ry="1.5" transform="rotate(67 56.3 64.7)" class="h"/><ellipse cx="44" cy="64.8" rx="3" ry="1.5" transform="rotate(112 44 64.8)" class="h"/><ellipse cx="35.3" cy="56.3" rx="3" ry="1.5" transform="rotate(157 35.3 56.3)" class="h"/><ellipse cx="35.2" cy="44" rx="3" ry="1.5" transform="rotate(202 35.2 44)" class="h"/><ellipse cx="43.7" cy="35.3" rx="3" ry="1.5" transform="rotate(247 43.7 35.3)" class="h"/><ellipse cx="56" cy="35.2" rx="3" ry="1.5" transform="rotate(292 56 35.2)" class="h"/><ellipse cx="64.7" cy="43.7" rx="3" ry="1.5" transform="rotate(337 64.7 43.7)" class="h"/></symbol><symbol id="i-bottle" viewBox="0 0 100 100"><path d="M44 14h12v10l8 10v52H36V34l8-10Z"/><rect x="36" y="50" width="28" height="22" rx="1"/><line x1="40" y1="56" x2="60" y2="56" class="h"/><line x1="40" y1="61" x2="60" y2="61" class="h"/><line x1="40" y1="66" x2="60" y2="66" class="h"/><path d="M44 14h12" class="g"/><circle cx="76" cy="30" r="3"/><circle cx="82" cy="40" r="2"/><polygon points="22,56 22.8,59.2 26,60 22.8,60.8 22,64 21.2,60.8 18,60 21.2,59.2" class="f"/></symbol><symbol id="i-broom" viewBox="0 0 100 100"><path d="M62 10L40 56M66 12L44 58"/><path d="M34 56h20l10 34H24Z"/><line x1="30" y1="62" x2="25" y2="90" class="h"/><line x1="33.2" y1="62" x2="30" y2="90" class="h"/><line x1="36.4" y1="62" x2="35" y2="90" class="h"/><line x1="39.6" y1="62" x2="40" y2="90" class="h"/><line x1="42.8" y1="62" x2="45" y2="90" class="h"/><line x1="46" y1="62" x2="50" y2="90" class="h"/><line x1="49.2" y1="62" x2="55" y2="90" class="h"/><line x1="52.4" y1="62" x2="60" y2="90" class="h"/><path d="M33 60h22" class="g"/><polygon points="82,65 83.1,68.9 87,70 83.1,71.1 82,75 80.9,71.1 77,70 80.9,68.9" class="f"/></symbol><symbol id="i-sheet" viewBox="0 0 100 100"><rect x="22" y="26" width="56" height="52" rx="1"/><path d="M22 40h56M22 54h56M22 66h56" class="h"/><path d="M30 26v52M70 26v52" class="g"/><polygon points="84,15 85.1,18.9 89,20 85.1,21.1 84,25 82.9,21.1 79,20 82.9,18.9" class="f"/></symbol><symbol id="i-scales" viewBox="0 0 100 100"><line x1="50" y1="22" x2="50" y2="84"/><path d="M36 88h28M40 84h20"/><line x1="26" y1="34" x2="74" y2="34"/><polygon points="50,11 51.1,14.9 55,16 51.1,17.1 50,21 48.9,17.1 45,16 48.9,14.9" class="f"/><path d="M26 34l-12 26h24ZM74 34l-12 26h24Z" class="h"/><path d="M14 60a12 6 0 0 0 24 0ZM62 60a12 6 0 0 0 24 0Z"/><circle cx="50" cy="34" r="3"/></symbol><symbol id="i-bath" viewBox="0 0 100 100"><path d="M12 52h76v8a14 14 0 0 1-14 14H26a14 14 0 0 1-14-14Z"/><path d="M20 74l-4 12M80 74l4 12"/><path d="M20 52V32a8 8 0 0 1 16 0"/><circle cx="28" cy="24" r="1.6" class="f"/><line x1="20" y1="60" x2="80" y2="60" class="h"/><line x1="20" y1="65" x2="80" y2="65" class="h"/><circle cx="60" cy="38" r="5"/><circle cx="70" cy="30" r="3"/><circle cx="78" cy="40" r="4"/><polygon points="46,16 46.8,19.2 50,20 46.8,20.8 46,24 45.2,20.8 42,20 45.2,19.2" class="f"/></symbol><symbol id="i-hands" viewBox="0 0 100 100"><path d="M30 88V50c0-4 6-4 6 0V34c0-4 6-4 6 0v-4c0-4 6-4 6 0v4c0-4 6-4 6 0v16l8-8c3-3 8 1 5 5L54 74v14Z"/><line x1="34" y1="60" x2="56" y2="60" class="h"/><line x1="34" y1="65" x2="56" y2="65" class="h"/><line x1="34" y1="70" x2="56" y2="70" class="h"/><line x1="34" y1="75" x2="56" y2="75" class="h"/><line x1="34" y1="80" x2="56" y2="80" class="h"/><circle cx="70" cy="30" r="4"/><circle cx="78" cy="20" r="3"/><circle cx="22" cy="30" r="3"/><polygon points="80,51 81.1,54.9 85,56 81.1,57.1 80,61 78.9,57.1 75,56 78.9,54.9" class="f"/></symbol><symbol id="i-house" viewBox="0 0 100 100"><path d="M14 52L50 20l36 32"/><rect x="24" y="50" width="52" height="38"/><rect x="42" y="64" width="16" height="24"/><rect x="30" y="58" width="8" height="8"/><rect x="62" y="58" width="8" height="8"/><path d="M70 28V16h8v18"/><polygon points="50,5 51.1,8.9 55,10 51.1,11.1 50,15 48.9,11.1 45,10 48.9,8.9" class="f"/></symbol><symbol id="i-fridge" viewBox="0 0 100 100"><rect x="30" y="12" width="40" height="76" rx="3"/><line x1="30" y1="44" x2="70" y2="44"/><line x1="36" y1="22" x2="36" y2="36" class="g"/><line x1="36" y1="52" x2="36" y2="66" class="g"/><line x1="42" y1="20" x2="64" y2="20" class="h"/><line x1="42" y1="26" x2="64" y2="26" class="h"/><line x1="42" y1="32" x2="64" y2="32" class="h"/><polygon points="82,25 83.1,28.9 87,30 83.1,31.1 82,35 80.9,31.1 77,30 80.9,28.9" class="f"/><path d="M16 88C13 76.8 19 68.4 16 60"/><path d="M16 82.4q6.3 -1.8 9 -4.5 q-1.8 3.1 -9 4.5"/><line x1="16" y1="82.4" x2="24.1" y2="78.4" class="h"/><path d="M16 78.2q-5.6 -1.6 -8 -4 q1.6 2.8 8 4"/><line x1="16" y1="78.2" x2="8.8" y2="74.6" class="h"/><path d="M16 74q4.9 -1.4 7 -3.5 q-1.4 2.4 -7 3.5"/><line x1="16" y1="74" x2="22.3" y2="70.8" class="h"/></symbol><symbol id="i-laundry" viewBox="0 0 100 100"><rect x="22" y="18" width="56" height="66" rx="5"/><circle cx="50" cy="56" r="18"/><circle cx="50" cy="56" r="13" class="h"/><path d="M38 56q6-6 12 0t12 0" class="g"/><circle cx="34" cy="28" r="2"/><circle cx="42" cy="28" r="2"/><line x1="56" y1="28" x2="70" y2="28"/><polygon points="86,16 86.8,19.2 90,20 86.8,20.8 86,24 85.2,20.8 82,20 85.2,19.2" class="f"/></symbol><symbol id="i-family" viewBox="0 0 100 100"><circle cx="32" cy="32" r="8"/><path d="M20 70V50a12 12 0 0 1 24 0v20Z"/><circle cx="62" cy="40" r="6"/><path d="M52 70V56a10 10 0 0 1 20 0v14Z"/><circle cx="80" cy="52" r="4.5"/><path d="M72 70V62a8 8 0 0 1 16 0v8Z"/><line x1="14" y1="70" x2="90" y2="70"/><polygon points="50,9 51.1,12.9 55,14 51.1,15.1 50,19 48.9,15.1 45,14 48.9,12.9" class="f"/></symbol><symbol id="i-list" viewBox="0 0 100 100"><rect x="24" y="12" width="52" height="76" rx="2"/><rect x="32" y="24" width="7" height="7"/><line x1="46" y1="28" x2="68" y2="28" class="h"/><rect x="32" y="38" width="7" height="7"/><line x1="46" y1="42" x2="68" y2="42" class="h"/><rect x="32" y="52" width="7" height="7"/><line x1="46" y1="56" x2="68" y2="56" class="h"/><rect x="32" y="66" width="7" height="7"/><line x1="46" y1="70" x2="68" y2="70" class="h"/><rect x="32" y="80" width="7" height="7"/><line x1="46" y1="84" x2="68" y2="84" class="h"/><path d="M33 27l2 3 5-6" class="g"/><polygon points="84,15 85.1,18.9 89,20 85.1,21.1 84,25 82.9,21.1 79,20 82.9,18.9" class="f"/></symbol></defs></svg>
@@ -1595,6 +1667,837 @@ function anaPage(){
  arcShell('The Anatomy of a Mess','Tap a mess to see what it is, where it comes from, and exactly what to use on it.','<div class="orm">'+ANA.map(function(a,i){return'<button class="byc anb" data-i="'+i+'">'+esc(a[0])+'</button>'}).join('')+'</div><div id="anx"></div>','THE ALMANAC · SCIENCE');
  function show(i){var a=ANA[i];$$('.anb').forEach(function(b,k){b.classList.toggle('on',k===i)});$('#anx').innerHTML='<div class="orread" style="text-align:left;margin-top:12px"><svg viewBox="0 0 120 80" class="anv" aria-hidden="true"><circle cx="60" cy="40" r="38" fill="rgba(10,4,36,.6)" stroke="#FFD98A" stroke-width="1.4"/><path d="M22 68h76" stroke="#8c80b0" stroke-width="6" stroke-linecap="round"/>'+a[4]+'</svg><span class="kick">'+esc(a[0])+'</span><p class="anh">'+esc(a[5])+'</p><p class="orp"><b>What it is.</b> '+esc(a[1])+'</p><p class="orp"><b>Where it comes from.</b> '+esc(a[2])+'</p><p class="orp"><b>What breaks it down.</b> '+esc(a[3])+'</p><p class="orp" style="margin-bottom:4px"><b>What to reach for.</b></p><ul class="rsl prd">'+a[6].map(function(p){return'<li><b>'+esc(p[0])+'.</b> '+esc(p[1])+'</li>'}).join('')+'</ul><p class="orp"><b>Careful.</b> '+esc(a[7])+'</p><p class="orp"><b>Keep it from coming back.</b> '+esc(a[8])+'</p><p class="anf">Start with the gentlest option that works. Always read the product label, test on a hidden spot first, and never mix cleaners.</p>'+arcShare('From the StellarClean Anatomy of a Mess: '+a[0]+'. '+a[5])+'</div>';arcWire()}
  $$('.anb').forEach(function(b){b.onclick=function(){show(+b.getAttribute('data-i'))}});show(0)}
+/*WELL:START*/
+/* Stellar Wellness: guide-figure engine. Simplified jointed figure, angles in degrees.
+   Side view ('s'): facing right. Front view ('f'): facing the viewer, screen-right = a1/l1 side.
+   Limb angles are measured from straight DOWN, positive toward screen-right (so 180 = straight up).
+   Torso t is measured from straight UP, positive toward screen-right. */
+var WF=(function(){
+ var G=94,TH=19,SH=19,UA=13,FA=12,TO=28,HR=5.5,NK=3;
+ function rad(d){return d*Math.PI/180}
+ function dv(a){return[Math.sin(rad(a)),Math.cos(rad(a))]}
+ function lerp(a,b,k){return a+(b-a)*k}
+ var DEF={v:'s',t:0,n:0,c:0,tw:0,a:[4,6,2,4],l:[0,0,0,0],fx:48,prop:'',sw:7,hw:4};
+ function fill(p){var o={},k;for(k in DEF)o[k]=DEF[k];for(k in p)o[k]=p[k];return o}
+ function mix(A,B,k){var o={},key;A=fill(A);B=fill(B);
+  for(key in A){var x=A[key],y=B[key];
+   if(key==='a'||key==='l'){o[key]=x.map(function(v,i){return lerp(v,y[i],k)})}
+   else if(typeof x==='number'&&typeof y==='number')o[key]=lerp(x,y,k);
+   else o[key]=k<.5?x:y}
+  if(A.px!=null||B.px!=null){o.px=lerp(A.px!=null?A.px:B.px,B.px!=null?B.px:A.px,k);o.py=lerp(A.py!=null?A.py:B.py,B.py!=null?B.py:A.py,k)}
+  return o}
+ function solve(p){p=fill(p);var f=p.v==='f',L=p.l,P;
+  if(p.px!=null)P=[p.px,p.py];
+  else{var hw=f?p.hw:0,fx=p.fx;
+   var kn=[fx-SH*dv(L[1])[0],G-SH*dv(L[1])[1]];
+   var hp=[kn[0]-TH*dv(L[0])[0],kn[1]-TH*dv(L[0])[1]];
+   P=[hp[0]-(f?p.hw:0),hp[1]]}
+  var tv=[Math.sin(rad(p.t)),-Math.cos(rad(p.t))];
+  var neck=[P[0]+TO*tv[0],P[1]+TO*tv[1]];
+  var bn=[-Math.cos(rad(p.t)),-Math.sin(rad(p.t))];
+  var mid=[P[0]+TO/2*tv[0]+p.c*bn[0],P[1]+TO/2*tv[1]+p.c*bn[1]];
+  var ha=p.t+p.n,hv=[Math.sin(rad(ha)),-Math.cos(rad(ha))];
+  var head=[neck[0]+(NK+HR)*hv[0],neck[1]+(NK+HR)*hv[1]];
+  var perp=[Math.cos(rad(p.t)),Math.sin(rad(p.t))];
+  var sh1,sh2,hp1,hp2;
+  if(f){var sw=p.sw*Math.cos(rad(p.tw));sh1=[neck[0]+sw*perp[0],neck[1]+sw*perp[1]];sh2=[neck[0]-sw*perp[0],neck[1]-sw*perp[1]];
+   hp1=[P[0]+p.hw*perp[0],P[1]+p.hw*perp[1]];hp2=[P[0]-p.hw*perp[0],P[1]-p.hw*perp[1]]}
+  else{var o=4*Math.sin(rad(p.tw));sh1=[neck[0]-o,neck[1]];sh2=[neck[0]+o,neck[1]];hp1=P;hp2=P}
+  function limb(s,a,b,la,lb){var e=[s[0]+la*dv(a)[0],s[1]+la*dv(a)[1]];return[s,e,[e[0]+lb*dv(b)[0],e[1]+lb*dv(b)[1]]]}
+  var A=p.a,arm1=limb(sh1,A[0],A[1],UA,FA),arm2=limb(sh2,A[2],A[3],UA,FA),
+      leg1=limb(hp1,L[0],L[1],TH,SH),leg2=limb(hp2,L[2],L[3],TH,SH);
+  return{p:p,P:P,neck:neck,mid:mid,head:head,arm1:arm1,arm2:arm2,leg1:leg1,leg2:leg2,sh1:sh1,sh2:sh2}}
+ function pt(a){return a[0].toFixed(1)+' '+a[1].toFixed(1)}
+ function line(j,col,w,op){return'<path d="M'+pt(j[0])+'L'+pt(j[1])+'L'+pt(j[2])+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" opacity="'+op+'"/>'}
+ function prop(S){var p=S.p,k=p.prop,h='',P=S.P,g='#8c80b0';
+  h+='<path d="M4 '+(G+1.5)+'H96" stroke="rgba(255,217,138,.35)" stroke-width="1"/>';
+  if(k==='mat')h+='<rect x="6" y="'+(G+.5)+'" width="88" height="2.6" rx="1.3" fill="rgba(157,108,255,.55)"/>';
+  if(k==='wall')h+='<rect x="88" y="6" width="6" height="'+(G-4)+'" fill="rgba(255,217,138,.16)" stroke="rgba(255,217,138,.5)" stroke-width=".6"/>';
+  if(k==='chair'||k==='chairfront'){var sy=P[1]+2.5,sx=P[0]-9;h+='<path d="M'+(sx)+' '+sy+'H'+(sx+24)+'M'+(sx+2)+' '+sy+'V'+G+'M'+(sx+22)+' '+sy+'V'+G+'M'+(sx)+' '+(sy-20)+'V'+sy+'" stroke="'+g+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}
+  if(k==='chairend'){h+='<path d="M52 70H82M54 70V94M80 70V94" stroke="'+g+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}
+  if(k==='counter')h+='<rect x="62" y="56" width="32" height="4" rx="1.5" fill="'+g+'"/><path d="M66 60V94M90 60V94" stroke="'+g+'" stroke-width="2" opacity=".6"/>';
+  if(k==='bolster')h+='<rect x="34" y="82" width="22" height="9" rx="4.5" fill="rgba(157,108,255,.5)" stroke="#FFD98A" stroke-width=".6"/>';
+  if(k==='door')h+='<path d="M10 8V94M90 8V94" stroke="'+g+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  if(k==='step')h+='<rect x="30" y="86" width="40" height="8" rx="1.5" fill="rgba(157,108,255,.4)" stroke="#FFD98A" stroke-width=".5"/>';
+  return h}
+ function draw(S){var p=S.p,gold='#FFD98A',plum='#1a0a45',out='',H=S.head;
+  var farC='#C9B5FF',op=.62;
+  function both(j,c,o){return line(j,plum,5.2,o)+line(j,c,2.7,o)}
+  out+=prop(S);
+  out+=both(S.leg2,farC,op)+both(S.arm2,farC,op);
+  var sp='M'+pt(S.P)+'Q'+pt(S.mid)+' '+pt(S.neck);
+  out+='<path d="'+sp+'" fill="none" stroke="'+plum+'" stroke-width="6.4" stroke-linecap="round"/><path d="'+sp+'" fill="none" stroke="'+gold+'" stroke-width="3.6" stroke-linecap="round"/>';
+  out+='<circle cx="'+H[0].toFixed(1)+'" cy="'+H[1].toFixed(1)+'" r="'+HR+'" fill="#2a1466" stroke="'+gold+'" stroke-width="1.5"/>';
+  if(p.v==='s'){var hv=[Math.sin(rad(p.t+p.n)),-Math.cos(rad(p.t+p.n))];out+='<circle cx="'+(H[0]+2.2*Math.cos(rad(p.t+p.n))+hv[0]*0).toFixed(1)+'" cy="'+(H[1]+2.2*Math.sin(rad(p.t+p.n))).toFixed(1)+'" r=".9" fill="'+gold+'"/>'}
+  out+=both(S.leg1,'#F4EAFF',1)+both(S.arm1,'#F4EAFF',1);
+  [S.arm1,S.arm2,S.leg1,S.leg2].forEach(function(j,i){out+='<circle cx="'+j[1][0].toFixed(1)+'" cy="'+j[1][1].toFixed(1)+'" r="1.5" fill="'+gold+'"/>'});
+  out+='<circle cx="'+S.P[0].toFixed(1)+'" cy="'+S.P[1].toFixed(1)+'" r="1.8" fill="'+gold+'"/>';
+  return out}
+ function svg(p){return'<svg viewBox="0 0 100 100" class="wfig" role="img" aria-label="Guide figure">'+draw(solve(p))+'</svg>'}
+ function animate(el,keys,opts){opts=opts||{};var reduce=false;try{reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)}catch(e){}
+  var cur=0,st=0,raf=0,dead=false,hold=opts.hold||900,mv=opts.move||1400;
+  function show(p){el.innerHTML='<svg viewBox="0 0 100 100" class="wfig" role="img" aria-label="Guide figure">'+draw(solve(p))+'</svg>'}
+  show(keys[0]);
+  if(reduce||keys.length<2)return{stop:function(){},set:function(i){show(keys[i%keys.length])}};
+  var from=keys[0],to=keys[1],ph=0,t0=0;
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function step(ts){if(dead)return;if(!el.isConnected){dead=true;return}
+   if(!t0)t0=ts;var e=ts-t0,tot=mv+hold;
+   if(e<mv)show(mix(from,to,ease(e/mv)));else if(e<tot)show(to);else{t0=ts;cur=(cur+1)%keys.length;from=keys[cur];to=keys[(cur+1)%keys.length]}
+   raf=requestAnimationFrame(step)}
+  raf=requestAnimationFrame(step);
+  return{stop:function(){dead=true;cancelAnimationFrame(raf)},set:function(i){show(keys[i%keys.length])}}}
+ return{svg:svg,solve:solve,mix:mix,animate:animate,fill:fill}
+})();
+
+var WP={
+ stand:{},
+ reach:{a:[172,175,170,174]},
+ reachR:{v:'f',a:[172,176,176,172],t:0},
+ fstand:{v:'f',a:[8,8,-8,-8],l:[3,3,-3,-3],fx:56},
+ flean:{v:'f',t:18,a:[170,172,-4,-6],l:[3,3,-3,-3],fx:56},
+ fleanL:{v:'f',t:-18,a:[6,8,-170,-172],l:[3,3,-3,-3],fx:56},
+ hinge:{t:62,a:[18,10,14,6],l:[14,-8,14,-8],fx:44,c:2},
+ hingeHands:{t:58,a:[22,34,18,30],l:[16,-10,16,-10],fx:44},
+ fold:{t:118,n:18,a:[4,0,2,-2],l:[10,-4,10,-4],fx:40,c:6},
+ foldBent:{t:105,n:12,a:[18,4,14,0],l:[34,-14,34,-14],fx:38,c:5},
+ foldChair:{t:92,n:0,a:[88,90,86,88],l:[8,-4,8,-4],fx:30,prop:'counter'},
+ squat:{t:22,a:[84,86,80,84],l:[74,-8,74,-8],fx:40},
+ squatLow:{t:34,a:[84,86,80,84],l:[84,-6,84,-6],fx:40,prop:'chair'},
+ sit:{px:50,py:72,t:0,a:[18,66,14,62],l:[88,0,88,0],prop:'chair'},
+ sitFwd:{px:50,py:72,t:20,a:[40,70,36,66],l:[88,0,88,0],prop:'chair'},
+ sitTwistA:{px:50,py:72,t:0,tw:60,a:[70,110,-20,-60],l:[88,0,88,0],prop:'chair'},
+ sitTwistB:{px:50,py:72,t:0,tw:-60,a:[-20,-60,70,110],l:[88,0,88,0],prop:'chair'},
+ heel:{a:[4,6,2,4],l:[0,0,0,0],fx:50},
+ heelUp:{a:[4,6,2,4],l:[0,0,0,0],fx:50,py:null},
+ march:{l:[60,-30,0,0],a:[-30,-20,30,20],fx:50},
+ mountainArms:{a:[4,6,2,4]},
+ crescent:{v:'f',t:14,a:[176,178,-170,-176],l:[3,3,-3,-3],fx:56},
+ w1:{t:0,a:[172,176,170,174],l:[62,0,-42,-42],fx:60},
+ w1prop:{t:0,a:[172,176,170,174],l:[62,0,-42,-42],fx:60},
+ w1wall:{t:0,a:[80,88,78,86],l:[62,0,-42,-42],fx:60,prop:'wall'},
+ w2:{v:'f',t:0,a:[90,92,-90,-92],l:[70,0,-48,-48],fx:72,hw:4},
+ w2s:{v:'f',t:0,a:[90,92,-90,-92],l:[55,0,-40,-40],fx:68,hw:4,prop:'chairfront'},
+ tri:{v:'f',t:48,n:-24,a:[16,6,180,180],l:[28,28,-28,-28],fx:74,hw:4},
+ triHigh:{v:'f',t:30,n:-10,a:[40,20,180,180],l:[28,28,-28,-28],fx:74,hw:4},
+ quad:{px:28,py:73,t:82,n:0,a:[0,0,2,2],l:[0,-90,0,-90],c:0},
+ cat:{px:28,py:73,t:82,n:42,a:[0,0,2,2],l:[0,-90,0,-90],c:10},
+ cow:{px:28,py:73,t:82,n:-34,a:[0,0,2,2],l:[0,-90,0,-90],c:-8},
+ thread:{px:28,py:73,t:104,n:30,a:[0,0,90,96],l:[0,-90,0,-90],c:3,tw:40},
+ threadReach:{px:28,py:73,t:90,n:-10,a:[170,176,90,96],l:[0,-90,0,-90],c:0,tw:-30},
+ child:{px:22,py:80,t:98,n:-4,a:[80,86,78,84],l:[62,-85,62,-85],c:5},
+ childSup:{px:22,py:78,t:90,n:-4,a:[70,80,68,78],l:[62,-85,62,-85],c:3,prop:'bolster'},
+ fig4:{px:56,py:88,t:-90,n:0,a:[88,90,86,88],l:[150,-30,140,-95]},
+ supine:{px:50,py:88,t:-90,a:[86,88,84,86],l:[90,90,88,88]},
+ supineKnees:{px:52,py:88,t:-90,a:[86,88,84,86],l:[150,28,150,28]},
+ butterfly:{v:'f',t:0,px:50,py:52,a:[8,6,-8,-6],l:[48,-46,-48,46],hw:4},
+ legsChair:{px:34,py:88,t:-90,a:[86,88,84,86],l:[178,90,176,90],prop:'chairend'},
+ lunge:{px:42,py:72,t:0,a:[30,40,24,34],l:[80,0,-20,-90]},
+ lungeArmsUp:{px:42,py:72,t:6,a:[172,176,170,174],l:[80,0,-20,-90]},
+ bridgeDown:{px:56,py:88,t:-90,a:[86,88,84,86],l:[150,25,150,25]},
+ bridgeUp:{px:56,py:80,t:-106,a:[86,88,84,86],l:[105,0,105,0]},
+ slideA:{px:50,py:88,t:-90,a:[86,88,84,86],l:[150,28,150,28]},
+ slideB:{px:50,py:88,t:-90,a:[86,88,84,86],l:[150,28,90,90]},
+ tiltA:{px:50,py:88,t:-90,a:[86,88,84,86],l:[150,28,150,28],c:-3},
+ tiltB:{px:50,py:88,t:-90,a:[86,88,84,86],l:[150,28,150,28],c:2.5},
+ clamA:{v:'f',px:50,py:84,t:90,a:[-4,0,-6,2],l:[150,-60,150,-60],hw:2,sw:5},
+ clamB:{v:'f',px:50,py:84,t:90,a:[-4,0,-6,2],l:[150,-60,178,-30],hw:2,sw:5},
+ sideLegA:{v:'f',px:50,py:84,t:90,a:[-4,0,-6,2],l:[88,88,88,88],hw:2,sw:5},
+ sideLegB:{v:'f',px:50,py:84,t:90,a:[-4,0,-6,2],l:[88,88,120,120],hw:2,sw:5},
+ birdA:{px:40,py:73,t:82,a:[0,0,0,0],l:[0,-90,0,-90]},
+ birdB:{px:40,py:73,t:84,a:[0,0,170,172],l:[0,-90,-96,-100],c:0},
+ deadA:{px:50,py:86,t:-90,a:[178,178,178,178],l:[178,90,178,90]},
+ deadB:{px:50,py:86,t:-90,a:[178,178,150,160],l:[178,90,100,100]},
+ wpA:{t:6,a:[88,88,86,86],l:[0,0,0,0],fx:36,prop:'wall'},
+ wpB:{t:22,a:[80,44,78,42],l:[0,0,0,0],fx:36,prop:'wall'},
+ heelsD:{prop:'chair',fx:50,a:[30,50,24,44]},
+ mermA:{v:'f',t:0,a:[176,178,6,4],l:[3,3,-3,-3],fx:56,hw:4},
+ mermB:{v:'f',t:-26,a:[-176,-178,-6,-8],l:[3,3,-3,-3],fx:56,hw:4},
+ breath:{t:0,a:[26,40,22,36],l:[0,0,0,0]},
+ sitRelax:{px:50,py:72,t:0,a:[18,66,14,62],l:[88,0,88,0],prop:'chair'},
+ shrugA:{v:'f',a:[8,8,-8,-8],l:[3,3,-3,-3],fx:56},
+ circles:{v:'f',a:[110,150,-110,-150],l:[3,3,-3,-3],fx:56},
+ circlesB:{v:'f',a:[80,40,-80,-40],l:[3,3,-3,-3],fx:56},
+ wristA:{v:'f',a:[40,90,-40,-90],l:[3,3,-3,-3],fx:56},
+ wristB:{v:'f',a:[40,150,-40,-150],l:[3,3,-3,-3],fx:56},
+ sqzA:{v:'f',a:[60,92,-60,-92],l:[3,3,-3,-3],fx:56},
+ sqzB:{v:'f',a:[40,60,-40,-60],l:[3,3,-3,-3],fx:56},
+ crossA:{v:'f',a:[96,100,-10,-40],l:[3,3,-3,-3],fx:56},
+ doorA:{v:'f',a:[90,170,-90,-170],l:[3,3,-3,-3],fx:50,prop:'door',hw:4},
+ neckA:{v:'f',n:0,a:[8,8,-8,-8],l:[3,3,-3,-3],fx:56},
+ neckB:{v:'f',n:-26,a:[8,8,-8,-8],l:[3,3,-3,-3],fx:56},
+ neckC:{v:'f',n:26,a:[8,8,-8,-8],l:[3,3,-3,-3],fx:56},
+ calfA:{t:8,a:[84,88,80,84],l:[62,0,-22,-22],fx:58,prop:'wall'},
+ hipFlex:{px:42,py:72,t:0,a:[8,10,6,8],l:[80,0,-20,-90]},
+ stepOut:{v:'f',a:[8,8,-8,-8],l:[22,22,-22,-22],fx:68,hw:4},
+ shiftR:{v:'f',a:[6,10,-6,-10],l:[38,-12,-24,-24],fx:70,hw:4,t:3},
+ shiftL:{v:'f',a:[6,10,-6,-10],l:[24,24,-38,12],fx:62,hw:4,t:-3},
+ tcOpen:{a:[6,10,4,8],l:[0,0,0,0]},
+ tcOpen2:{a:[84,90,82,88],l:[8,-6,8,-6]},
+ ball:{a:[36,96,32,92],l:[10,-8,10,-8]},
+ cloudA:{v:'f',a:[40,150,-70,-40],l:[26,-20,-26,20],fx:66,hw:4,t:6},
+ cloudB:{v:'f',a:[70,40,-40,-150],l:[26,-20,-26,20],fx:66,hw:4,t:-6},
+ mane:{t:0,a:[120,120,-20,-10],l:[60,0,-42,-42],fx:62},
+ maneB:{t:0,a:[-20,-10,120,120],l:[60,0,-42,-42],fx:62},
+ brushA:{t:0,a:[88,90,22,14],l:[62,0,-42,-42],fx:62},
+ rooster:{t:0,a:[84,90,170,176],l:[0,0,98,-12],fx:44,prop:'wall'},
+ swingF:{a:[60,60,60,60],l:[3,3,-3,-3],fx:50},
+ swingB:{a:[-50,-50,-50,-50],l:[3,3,-3,-3],fx:50},
+ heavensA:{a:[4,6,2,4],l:[0,0,0,0]},
+ heavensB:{a:[176,178,174,176],l:[0,0,0,0]},
+ close:{a:[82,100,78,96],l:[0,0,0,0]},
+ sq:{t:20,a:[84,86,80,84],l:[72,-12,72,-12],fx:40},
+ lift:{t:50,a:[14,6,10,4],l:[40,-26,40,-26],fx:38},
+ liftB:{t:6,a:[14,26,10,22],l:[40,-26,40,-26],fx:44},
+ kneel:{px:40,py:72,t:20,a:[60,80,56,76],l:[8,-90,8,-90]},
+ reachFar:{t:44,n:0,a:[110,112,106,108],l:[8,-4,8,-4],fx:40},
+ reachClose:{t:14,a:[56,70,52,66],l:[8,-4,8,-4],fx:48}
+};
+
+/* Stellar Wellness movement library (part 1: yoga, tai chi and qigong). General education only. */
+var WM={};
+function WA(o){WM[o.id]=o}
+WA({id:'mountain',n:'Mountain Pose (Tadasana)',c:'yoga',f:['stand','reach'],cap:['Stand tall','Lift the arms'],pos:'stand',eq:'none',pr:['yoga'],ar:['upperback','lowerback','feet','hips'],ds:40,
+ st:['Stand with feet hip-width apart and weight spread evenly across both feet.','Soften the knees slightly. Let the tailbone drop and the crown of the head reach gently up.','Let the shoulders roll back and down. Arms rest at your sides, palms facing forward.','Stay here for several slow breaths. On an inhale, you may sweep the arms overhead, then lower them on the exhale.'],
+ br:'Breathe in through the nose for about four counts and out slowly for about six. Feel the ribs widen on the inhale.',mu:'Deep postural muscles of the trunk, glutes, quadriceps, calves; shoulder stabilizers.',dose:'5 slow breaths, or 30 to 60 seconds',
+ why:'Standing tall is the opposite of hours spent bent over tubs, floors and beds. It is a quick way to notice how you are standing before the next room.',
+ mod:'Stand with your back near a wall if balance feels uncertain. Keep the feet wider apart for more stability.',sf:'Stop if you feel dizzy. Skip the overhead reach if it bothers the shoulders.',ben:'Builds body awareness. Standing posture practice is a common first step in yoga.'});
+WA({id:'crescent',n:'Standing Crescent (side bend)',c:'yoga',f:['fstand','flean','fstand','fleanL'],cap:['Stand tall','Reach and lean'],pos:'stand',eq:'none',pr:['yoga','mobility'],ar:['shoulders','upperback','lowerback'],ds:40,
+ st:['Stand with feet hip-width apart, knees soft.','Inhale and reach one arm up along the ear.','Exhale and lean gently away from the reaching arm, as if between two panes of glass.','Hold for two or three breaths, return to center on an inhale, then switch sides.'],
+ br:'Inhale as you reach up. Exhale slowly as you lean. Keep the breath smooth and unforced.',mu:'Obliques, quadratus lumborum, latissimus dorsi, intercostals, shoulder muscles.',dose:'3 breaths each side, repeated 2 times',
+ why:'Reaching overhead to dust, wipe walls and change bulbs shortens one side of the body. This lengthens the sides of the trunk in a pain-free range.',
+ mod:'Keep the lower hand on your hip. Reach only to shoulder height, or do it seated in a chair.',sf:'Lean only to a comfortable stretch. Do not push into pinching or sharp pain.',ben:'A gentle stretch for the side of the trunk and shoulder.'});
+WA({id:'catcow',n:'Cat-Cow (Marjaryasana-Bitilasana)',c:'yoga',f:['cat','cow'],cap:['Round the back','Lift the chest'],pos:'floor',eq:'mat',pr:['yoga','mobility'],ar:['lowerback','upperback','neck','wrists'],ds:50,
+ st:['Come onto hands and knees with wrists under shoulders and knees under hips. Pad the knees with a folded towel if needed.','Inhale: let the belly soften and lift the chest and tailbone slightly (Cow).','Exhale: gently round the back toward the ceiling and drop the head (Cat).','Move slowly with the breath, within a comfortable range, for 6 to 8 rounds.'],
+ br:'Inhale as the spine extends. Exhale as it rounds. One full breath per movement.',mu:'Spinal extensors and flexors, abdominals, serratus anterior, shoulder stabilizers.',dose:'6 to 8 slow rounds',
+ why:'Gently moves the spine through the opposite of the long bent-over positions of scrubbing tubs, making beds and vacuuming.',
+ mod:'Seated version: sit tall on a chair with hands on knees. Round forward on the exhale and lift the chest on the inhale. If wrists complain, make fists or use forearms on a sofa cushion.',sf:'Skip if kneeling or wrist weight-bearing causes pain. Keep the movement small and smooth, not forced.',ben:'Gentle spinal mobility paired with breathing.'});
+WA({id:'w1',n:'Supported Warrior I',c:'yoga',f:['w1wall','w1'],cap:['Hands on wall','Arms overhead'],pos:'stand',eq:'wall',pr:['yoga','strength'],ar:['hips','knees','shoulders','calves'],ds:45,
+ st:['Face a wall about an arm’s length away, step one foot back about a leg’s length, and place both hands on the wall at shoulder height.','Bend the front knee over the ankle, not past the toes. Keep the back leg long with the back heel pressing down.','Square the hips toward the wall and lengthen the spine.','Hold for 3 to 5 breaths. Switch sides. To progress, lift the arms away from the wall.'],
+ br:'Inhale to lengthen the spine. Exhale as you settle into the front leg.',mu:'Quadriceps, glutes, hip flexors of the back leg, calves, shoulder stabilizers.',dose:'3 to 5 breaths each side',
+ why:'Builds the leg strength used for lunging into corners, kneeling and standing up from the floor, and stretches the front of the back hip.',
+ mod:'Shorten the stance and bend the front knee less. Keep hands on the wall the whole time.',sf:'Keep the front knee tracking in line with the second toe. Stop with any knee pain.',ben:'Strengthens legs and challenges balance.'});
+WA({id:'w2',n:'Supported Warrior II',c:'yoga',f:['w2s','w2'],cap:['Hand on chair','Arms wide'],pos:'stand',eq:'chair',pr:['yoga','strength'],ar:['hips','knees','shoulders'],ds:45,
+ st:['Stand beside a sturdy chair with feet wide apart, front foot turned out and the back foot slightly turned in.','Bend the front knee toward a right angle, keeping it over the ankle.','Rest one hand lightly on the chair if you wish and extend the other arm out to the side at shoulder height.','Look over the front hand, hold 3 to 5 breaths, then switch sides.'],
+ br:'Slow, even breaths. Let the shoulders stay soft as the arm floats.',mu:'Quadriceps, glutes, inner thighs, deltoids, core stabilizers.',dose:'3 to 5 breaths each side',
+ why:'Trains leg endurance for long periods of standing and gives the shoulders a gentle, supported reach.',
+ mod:'Use a shorter stance, bend the knee less, or keep both hands on a counter.',sf:'Keep the knee in line with the toes. Stop if the hip or knee pinches.',ben:'Builds leg endurance and balance.'});
+WA({id:'triangle',n:'Modified Triangle Pose',c:'yoga',f:['triHigh','tri'],cap:['Hand on thigh','Reach up'],pos:'stand',eq:'none',pr:['yoga','mobility'],ar:['hips','lowerback','shoulders'],ds:45,
+ st:['Stand with feet about a leg’s length apart, one foot turned out.','Reach the arm on the turned-out side forward, then hinge from the hip, resting the lower hand on the thigh or a chair seat.','Reach the other arm toward the ceiling if comfortable, or rest it on the hip.','Hold 3 breaths. Press into the feet to rise, then switch sides.'],
+ br:'Inhale to lengthen. Exhale to deepen the hinge, never forcing the stretch.',mu:'Hamstrings, adductors, obliques, glutes.',dose:'3 breaths each side',
+ why:'Stretches the hamstrings and sides of the trunk used when reaching low corners and leaning across beds and tubs.',
+ mod:'Place a hand on the thigh, a chair, or a block. Keep the top hand on the hip.',sf:'Keep a long spine and a soft front knee. Do not hang on the knee joint.',ben:'Gentle lengthening of the legs and trunk.'});
+WA({id:'thread',n:'Thread the Needle',c:'yoga',f:['threadReach','thread'],cap:['Reach up','Thread under'],pos:'floor',eq:'mat',pr:['yoga','mobility'],ar:['shoulders','upperback','neck'],ds:50,
+ st:['Start on hands and knees.','Slide one arm under the body, palm up, and rest the shoulder and the side of the head on the floor or a cushion.','Keep the hips over the knees and breathe into the upper back.','Hold 3 to 5 breaths, then press up and switch sides. For a variation, reach the top arm toward the ceiling.'],
+ br:'Long exhales into the shoulder blade area.',mu:'Rhomboids, posterior deltoid, thoracic spine rotators.',dose:'3 to 5 breaths each side',
+ why:'Opens the upper back and shoulders after reaching, wiping and pushing a mop or vacuum.',
+ mod:'Use a cushion under the head. A seated version: reach one arm across the body and look over the opposite shoulder.',sf:'Avoid if shoulder or neck pain increases. Skip if kneeling bothers you.',ben:'Gentle upper-back and shoulder mobility.'});
+WA({id:'child',n:'Supported Child’s Pose',c:'yoga',f:['quad','childSup'],cap:['Come to knees','Fold forward'],pos:'floor',eq:'mat',pr:['yoga','relax'],ar:['lowerback','hips','shoulders','knees'],ds:60,
+ st:['Kneel with knees wide apart and big toes together. Place a pillow or folded blanket lengthwise in front of you.','Sit back toward your heels and fold forward over the support, turning the head to one side.','Rest the arms alongside the support or forward.','Stay for 5 to 10 slow breaths, turning the head halfway through.'],
+ br:'Breathe into the back ribs. Slow and low.',mu:'Spinal extensors (stretch), hip and knee flexors, latissimus dorsi.',dose:'5 to 10 breaths',
+ why:'A comfortable rest for the low back and hips after hours of bending.',
+ mod:'Place a folded towel behind the knees or between thighs and calves. Seated version: fold forward over a table with a pillow.',sf:'Skip if deep knee bending is painful. Come out slowly to avoid dizziness.',ben:'A restful pose that may encourage relaxation.'});
+WA({id:'fig4',n:'Reclined Figure Four',c:'yoga',f:['supineKnees','fig4'],cap:['Knees bent','Cross one ankle over'],pos:'floor',eq:'mat',pr:['yoga','mobility'],ar:['hips','glutes','lowerback'],ds:60,
+ st:['Lie on your back with knees bent and feet flat.','Cross one ankle just above the opposite knee, flexing the foot to protect the knee.','For a deeper stretch, draw the lower thigh gently toward the chest.','Hold 5 slow breaths, then switch sides.'],
+ br:'Exhale and let the hip soften a little more each time.',mu:'Piriformis, glutes, deep hip rotators.',dose:'5 breaths each side',
+ why:'Stretches the outer hips and glutes that tighten from squatting, kneeling and long hours on your feet.',
+ mod:'Seated version: cross an ankle over the opposite knee while sitting tall in a chair and lean slightly forward.',sf:'Keep the top foot flexed. Stop if you feel pinching in the knee.',ben:'A gentle hip stretch.'});
+WA({id:'lowlunge',n:'Supported Low Lunge',c:'yoga',f:['lunge','lungeArmsUp'],cap:['Hands on thigh','Lift the arms'],pos:'floor',eq:'mat',pr:['yoga','mobility'],ar:['hips','knees','lowerback'],ds:45,
+ st:['Kneel on a padded surface. Step one foot forward so the knee is over the ankle.','Rest both hands on the front thigh and gently press the hips forward.','Keep the ribs stacked over the hips. Lift the arms overhead only if comfortable.','Hold 3 to 5 breaths. Switch sides.'],
+ br:'Inhale to lift tall. Exhale to settle the hips forward.',mu:'Hip flexors, quadriceps, glutes.',dose:'3 to 5 breaths each side',
+ why:'Lengthens the front of the hips, which shorten from kneeling, stepping up and long periods of walking.',
+ mod:'Use extra padding under the knee. Do it standing with the back heel lifted, using a counter for support.',sf:'Avoid if kneeling is painful. Do not arch the low back.',ben:'A gentle stretch for the hip flexors.'});
+WA({id:'twist',n:'Gentle Seated Twist',c:'yoga',f:['sit','sitTwistA','sit','sitTwistB'],cap:['Sit tall','Turn gently'],pos:'seat',eq:'chair',pr:['yoga','mobility'],ar:['lowerback','upperback','hips'],ds:50,
+ st:['Sit tall on a chair with both feet flat on the floor.','Place your right hand on your left knee and your left hand on the back of the chair or your seat.','On an exhale, turn gently from the middle of the back, leading with the chest.','Hold 3 breaths, return to center, then switch sides.'],
+ br:'Inhale to sit taller, exhale to turn a little further without strain.',mu:'Obliques, multifidus, rotators of the spine.',dose:'3 breaths each side',
+ why:'Eases stiffness after twisting to wring a mop, reach into a car trunk or lift a bag to the side.',
+ mod:'Keep the turn small and look straight ahead. Place the back hand on your lap.',sf:'Do not force the twist with your arms. Stop if you feel sharp or radiating pain.',ben:'Gentle trunk mobility.'});
+WA({id:'fold',n:'Standing Forward Fold (with modifications)',c:'yoga',f:['hinge','foldBent','fold'],cap:['Hinge','Soft knees','Hang'],pos:'stand',eq:'none',pr:['yoga','mobility'],ar:['lowerback','hips','neck'],ds:40,
+ st:['Stand with feet hip-width apart. Bend the knees generously.','Hinge forward from the hips with a long spine.','Rest the hands on the thighs, a counter or a chair seat. For a deeper fold, let the torso hang over the thighs.','Hold 3 to 5 breaths. To come up, bend the knees, press into the feet and roll up slowly with the head last.'],
+ br:'Exhale as you fold. Let the head and neck be heavy.',mu:'Hamstrings, spinal extensors, calves.',dose:'3 to 5 breaths',
+ why:'Gives the back a restful change after long hours of forward bending when you fold slowly and keep the knees soft.',
+ mod:'Keep the knees well bent, hands on a countertop with the back flat, or rest forearms on a chair seat.',sf:'Roll up slowly to avoid lightheadedness. Skip a deep fold if it pulls on the low back or you feel dizzy.',ben:'A restful stretch for the back of the legs.'});
+WA({id:'butterfly',n:'Supine Butterfly',c:'yoga',f:['supine','butterfly'],cap:['Lie back','Soles together'],pos:'floor',eq:'mat',pr:['yoga','relax'],ar:['hips','lowerback'],ds:60,
+ st:['Lie on your back with knees bent and feet flat.','Bring the soles of the feet together and let the knees fall open to the sides, supported by pillows if needed.','Rest the arms comfortably at your sides or on the belly.','Stay for 5 to 10 slow breaths.'],
+ br:'Slow belly breaths. Let each exhale release the hips.',mu:'Hip adductors, gentle hip opening.',dose:'5 to 10 breaths',
+ why:'A restful inner-thigh and hip stretch for tired legs.',
+ mod:'Put a pillow under each knee for support. Do it on a bed if the floor is uncomfortable.',sf:'Stop if the groin or knees feel strained. Bring the feet farther from the hips for less stretch.',ben:'A restful hip-opening position.'});
+WA({id:'legschair',n:'Legs on a Chair',c:'yoga',f:['legsChair'],cap:['Rest'],pos:'floor',eq:'chair',pr:['yoga','relax'],ar:['lowerback','calves','feet'],ds:90,
+ st:['Lie on your back and rest your calves on the seat of a chair, with knees bent at about a right angle.','Rest your arms by your sides, palms up if comfortable.','Let the lower back feel heavy and supported. Close the eyes if you like.','Stay for 2 to 5 minutes.'],
+ br:'Slow, quiet breathing. Let the belly rise and fall.',mu:'Passive rest for the back and legs.',dose:'2 to 5 minutes',
+ why:'A rest position for tired legs and a long back after being on your feet.',
+ mod:'Use a folded blanket under the head. Put a pillow under the hips if the low back feels uncomfortable.',sf:'Come out slowly to the side. Skip if lying on the back is uncomfortable for any reason.',ben:'A calm rest position.'});
+WA({id:'savasana',n:'Savasana (Final Relaxation)',c:'yoga',f:['supine'],cap:['Rest'],pos:'floor',eq:'mat',pr:['yoga','relax'],ar:['lowerback','neck','shoulders'],ds:120,
+ st:['Lie on your back with legs comfortably apart and arms resting at your sides, palms up.','Close the eyes or soften the gaze. Let the whole body be supported by the floor.','Mentally scan from the feet to the face, releasing any effort you notice.','Stay for 2 to 10 minutes. Roll to one side before sitting up slowly.'],
+ br:'Let the breath return to its natural rhythm. No effort.',mu:'Whole body, resting.',dose:'2 to 10 minutes',
+ why:'Rest is part of the work. This is a few quiet minutes to let the body settle.',
+ mod:'Put a pillow under the knees or head. Use a blanket for warmth. A seated chair version works too.',sf:'Sit up slowly. Skip lying down if it is uncomfortable.',ben:'Many people find final relaxation calming.'});
+WA({id:'tc_open',n:'Opening the Form (Qi Shi)',c:'taichi',f:['tcOpen','tcOpen2','tcOpen'],cap:['Stand quietly','Lift to shoulder height'],pos:'stand',eq:'none',pr:['taichi'],ar:['shoulders','knees','feet'],ds:50,
+ st:['Stand with feet shoulder-width apart, knees soft, weight evenly spread between both feet.','Slowly lift both arms forward to shoulder height, palms facing down, wrists relaxed.','Gently bend the knees as you lower the hands to hip height.','Repeat slowly 5 to 8 times, moving as if through water.'],
+ br:'Inhale as the arms rise, exhale as they lower and the knees soften.',mu:'Deltoids, quadriceps, postural muscles of the trunk.',dose:'5 to 8 slow repetitions',
+ why:'A calm way to start the day or a house, with slow breath and steady stance before the work begins.',
+ mod:'Do it seated in a chair, leaving the legs out of the movement. Keep the knees nearly straight if bending is difficult.',sf:'Move within a comfortable range. Stop if dizziness occurs.',ben:'Practice in balance, breath and relaxed movement.',orig:'Tai chi began in China as a martial art and is today widely practiced for health. Many forms begin with a version of this opening.'});
+WA({id:'cloud',n:'Cloud Hands',c:'taichi',f:['cloudA','cloudB'],cap:['Shift right','Shift left'],pos:'stand',eq:'none',pr:['taichi','mobility'],ar:['shoulders','hips','lowerback','knees'],ds:60,
+ st:['Stand with feet slightly wider than the shoulders, knees soft.','Shift weight to the right while the right hand floats up at chest height and the left hand moves down at belly height, as if holding a ball.','Slowly shift weight to the left while the hands trade places, passing in front of the body like drifting clouds.','Keep moving smoothly side to side for 8 to 10 rounds, letting the waist turn gently.'],
+ br:'Breathe naturally and deeply. Let the breath follow the shifting of weight.',mu:'Obliques, hip abductors and adductors, quadriceps, shoulders.',dose:'8 to 10 rounds',
+ why:'Trains smooth sideways weight shifting and gentle waist rotation, useful while reaching across beds, counters and tubs.',
+ mod:'Make the stance narrower and the knee bend smaller. Do it holding a chair back with one hand.',sf:'Keep knees pointing the way the toes point. Stop if the knees feel strained.',ben:'Tai chi may improve balance and stability according to NCCIH.'});
+WA({id:'mane',n:'Parting the Wild Horse’s Mane',c:'taichi',f:['mane','maneB'],cap:['One hand rises','Switch'],pos:'stand',eq:'none',pr:['taichi'],ar:['shoulders','hips','knees'],ds:60,
+ st:['Stand with feet hip-width apart. Hold the hands as if holding a ball at the left side, right hand on top.','Step the right foot forward on its heel and turn it down as you shift weight forward into a gentle lunge.','As you shift, the right hand rises to eye level while the left hand presses down beside the hip, parting the “mane.”','Shift back, bring the feet together, and repeat on the other side. Do 3 to 5 each side.'],
+ br:'Inhale as you gather the ball, exhale as you step and part.',mu:'Quadriceps, glutes, calves, deltoids, trunk rotators.',dose:'3 to 5 each side',
+ why:'A slow lunging step that practices balance and weight shifting like stepping into a bathroom corner or around furniture.',
+ mod:'Take a small step with no weight on the front foot. Keep a chair beside you.',sf:'Make sure there is plenty of clear space. Do not lock the knees.',ben:'Practices balance and coordination.'});
+WA({id:'brushknee',n:'Brush Knee and Push',c:'taichi',f:['stand','brushA'],cap:['Gather','Step and push'],pos:'stand',eq:'none',pr:['taichi'],ar:['shoulders','hips','knees','wrists'],ds:60,
+ st:['Stand with feet hip-width apart. Lift the right hand to ear height, palm forward, as the left hand sweeps down.','Step the left foot forward on its heel while the left hand brushes past the left knee and settles by the hip.','Shift weight forward as the right hand pushes slowly out at chest height.','Shift back, return to start and repeat on the other side. Do 3 to 5 each side.'],
+ br:'Inhale as you gather, exhale as you step and push.',mu:'Quadriceps, glutes, triceps, pectoralis, core.',dose:'3 to 5 each side',
+ why:'Coordinates stepping with arm reach and push, like pushing a vacuum forward or wiping a wall.',
+ mod:'Leave the foot on the floor and shift weight only. Use a counter for support.',sf:'Keep the pushing hand relaxed, not stiff. Stop with any pain in knees or wrists.',ben:'Trains coordination and weight shifting.'});
+WA({id:'rooster',n:'Supported Golden Rooster (standing on one leg)',c:'taichi',f:['rooster','tcOpen'],cap:['Lift a knee','Lower'],pos:'stand',eq:'wall',pr:['taichi','strength'],ar:['hips','ankles','knees','feet'],ds:45,
+ st:['Stand beside a wall or counter and hold it lightly with one hand.','Shift weight onto the leg nearest the support and slowly lift the other knee to a comfortable height.','Keep the standing knee soft and the pelvis level. Lift the free arm gently.','Hold 3 breaths, lower with control and switch sides.'],
+ br:'Steady, relaxed breaths. Look at a fixed point ahead.',mu:'Glute medius, quadriceps, ankle stabilizers, core.',dose:'3 breaths each side, 3 times',
+ why:'Single-leg balance is used with every step onto a stair, step stool or into a tub.',
+ mod:'Keep the toes of the lifted foot on the floor. Use two hands on a counter.',sf:'Always stand next to something sturdy. Do not practice on slippery floors or in socks.',ben:'Tai chi may help with balance, according to NCCIH.'});
+WA({id:'ball',n:'Holding the Ball',c:'taichi',f:['ball','tcOpen'],cap:['Hold the ball','Release'],pos:'stand',eq:'none',pr:['taichi','qigong'],ar:['shoulders','upperback','knees'],ds:60,
+ st:['Stand with feet shoulder-width apart and knees soft.','Raise the arms to chest height as if holding a large beach ball, elbows slightly bent and fingers loose.','Relax the shoulders and sink the weight slightly into the legs.','Stay for 5 to 10 slow breaths, then lower the arms.'],
+ br:'Slow, even breaths into the lower belly.',mu:'Deltoids, serratus anterior, postural muscles.',dose:'5 to 10 breaths',
+ why:'A calm standing practice for breath and posture that you can do in a hallway before the next client.',
+ mod:'Do it seated. Keep the arms lower, at belly height.',sf:'If the shoulders tire, lower the arms and rest.',ben:'Standing practices like this are used in qigong for relaxation and focus.',orig:'Standing “holding the ball” postures are part of traditional qigong practice (zhan zhuang).'});
+WA({id:'armswing',n:'Gentle Qigong Arm Swings',c:'qigong',f:['swingB','swingF'],cap:['Swing back','Swing forward'],pos:'stand',eq:'none',pr:['qigong','mobility'],ar:['shoulders','lowerback','upperback'],ds:50,
+ st:['Stand with feet shoulder-width apart and knees soft.','Let both arms swing forward and up to about shoulder height, then back down and slightly behind you.','Let the knees bend and straighten slightly with each swing and keep the shoulders relaxed.','Continue for 20 to 30 swings.'],
+ br:'Breathe naturally. Exhale as the arms drop.',mu:'Deltoids, trapezius, trunk and leg muscles.',dose:'20 to 30 swings',
+ why:'Loosens the shoulders and back between rooms after a lot of reaching.',
+ mod:'Make the swing smaller. Do it seated with only the arms moving.',sf:'Keep the swing within a pain-free range. Do not swing the arms violently.',ben:'Easy rhythmic mobility.'});
+WA({id:'heavens',n:'Raising the Heavens',c:'qigong',f:['heavensA','heavensB'],cap:['Palms low','Palms up and overhead'],pos:'stand',eq:'none',pr:['qigong','mobility'],ar:['shoulders','upperback','lowerback'],ds:50,
+ st:['Stand with feet shoulder-width apart. Interlace the fingers in front of the belly, palms facing up.','Inhale and slowly raise the hands up the front of the body, turning the palms toward the ceiling overhead.','Gently press the palms up and lift the chest. Keep the shoulders relaxed.','Exhale and release the hands out and down in a wide arc. Repeat 6 to 8 times.'],
+ br:'Inhale as the hands rise, exhale as they float down.',mu:'Deltoids, trapezius, spinal extensors, latissimus dorsi.',dose:'6 to 8 repetitions',
+ why:'A full-body stretch after hours of bending and working below chest height.',
+ mod:'Raise the hands only to shoulder or chest height. Do it seated.',sf:'Skip overhead reaching if you have shoulder pain.',ben:'A gentle full-body stretch connected to the breath.'});
+WA({id:'shift',n:'Gentle Weight Shifting',c:'taichi',f:['shiftL','shiftR'],cap:['Shift left','Shift right'],pos:'stand',eq:'none',pr:['taichi','strength'],ar:['hips','knees','ankles','feet'],ds:50,
+ st:['Stand with feet wider than the hips and hands resting on your hips or at your sides.','Slowly shift weight onto the right foot, bending the right knee slightly while the left leg stays long.','Return through the center and shift to the left.','Continue for 8 to 10 shifts, each taking about 4 seconds.'],
+ br:'Inhale in the center, exhale as you shift.',mu:'Glute medius, quadriceps, ankle stabilizers.',dose:'8 to 10 shifts',
+ why:'Controlled weight shifting is the basis of balance on stairs, ladders and slippery bathroom floors.',
+ mod:'Stand next to a counter. Make the shift smaller.',sf:'Keep the knees tracking over the toes. Stop if dizziness occurs.',ben:'Practices controlled weight transfer and balance.'});
+WA({id:'tc_close',n:'Closing the Form',c:'taichi',f:['close','tcOpen'],cap:['Hands at the belly','Rest'],pos:'stand',eq:'none',pr:['taichi','relax'],ar:['shoulders','feet'],ds:40,
+ st:['Stand with feet together or shoulder-width apart.','Slowly raise the arms in front, palms down, to shoulder height.','Sink the hands to the belly, one over the other, and let the weight settle into the legs.','Stand for 3 to 5 breaths, then let the arms drop to your sides.'],
+ br:'Quiet, slow breaths with the hands resting on the belly.',mu:'Whole body, relaxed.',dose:'3 to 5 breaths',
+ why:'A short ritual to leave one house behind before entering the next.',
+ mod:'Do it seated with hands on the belly.',sf:'Come back to ordinary activity slowly.',ben:'A calm way to end a practice.'});
+
+/* part 2: Pilates, functional strength, reset, recovery */
+WA({id:'latbreath',n:'Lateral Rib-Cage Breathing',c:'pilates',f:['breath','sitRelax'],cap:['Breathe wide','Release'],pos:'seat',eq:'none',pr:['pilates','relax'],ar:['upperback','lowerback','shoulders'],ds:60,
+ st:['Sit or stand tall. Place the hands on the sides of the lower ribs.','Inhale through the nose and feel the ribs widen into your hands.','Exhale through softly pursed lips and feel the ribs knit together and the lower belly draw gently in.','Repeat for 6 to 10 breaths without lifting the shoulders.'],
+ br:'This is the exercise: in for about 4, out for about 6.',mu:'Diaphragm, intercostals, deep abdominals.',dose:'6 to 10 breaths',
+ why:'Rib-cage breathing is the base for controlling the core, which helps when lifting buckets and bags.',
+ mod:'Do it lying on your back with knees bent. Wrap a scarf around the ribs for feedback.',sf:'Stay relaxed. Stop if you feel dizzy or lightheaded.',ben:'Pilates breath is used to coordinate core control with movement.',orig:'Pilates was developed by Joseph Pilates in the early 20th century and was originally called Contrology.'});
+WA({id:'heelslide',n:'Heel Slides',c:'pilates',f:['slideA','slideB'],cap:['Knees bent','Slide one heel away'],pos:'floor',eq:'mat',pr:['pilates','strength'],ar:['lowerback','hips'],ds:50,
+ st:['Lie on your back with knees bent and feet flat. Find a neutral spine.','Exhale and gently draw the lower belly in. Slowly slide one heel away along the floor until the leg is long.','Inhale at the end of the reach. Exhale and slide the heel back.','Alternate legs for 6 to 8 on each side without rocking the pelvis.'],
+ br:'Exhale as the heel slides away, inhale to return.',mu:'Transversus abdominis, hip flexors, quadriceps.',dose:'6 to 8 each leg',
+ why:'Trains the core to hold steady while the legs move, as when you step and reach at the same time.',
+ mod:'Slide only partway out. Keep a small towel under the heel to reduce friction.',sf:'Keep the movement slow. Stop if the low back strains.',ben:'Practice in trunk control.'});
+WA({id:'pelvtilt',n:'Pelvic Tilts',c:'pilates',f:['tiltA','tiltB'],cap:['Flatten the low back','Soft curve'],pos:'floor',eq:'mat',pr:['pilates','mobility'],ar:['lowerback','hips'],ds:50,
+ st:['Lie on your back with knees bent and feet flat.','Exhale and tilt the pelvis so the low back gently presses toward the floor.','Inhale and let the low back return to its natural curve.','Repeat 8 to 10 times with small, smooth movements.'],
+ br:'Exhale as you tilt, inhale as you return.',mu:'Abdominals, glutes, lumbar spine muscles.',dose:'8 to 10 tilts',
+ why:'Wakes up the low back and abdominals after long hours bent forward.',
+ mod:'Make the tilt tiny. Try it standing against a wall.',sf:'Keep it gentle. Stop if you feel pain.',ben:'Gentle low-back mobility.'});
+WA({id:'bridge',n:'Shoulder Bridges / Glute Bridges',c:'pilates',f:['bridgeDown','bridgeUp'],cap:['Lie back','Lift the hips'],pos:'floor',eq:'mat',pr:['pilates','strength'],ar:['glutes','hips','lowerback'],ds:60,
+ st:['Lie on your back with knees bent, feet flat and hip-width apart.','Exhale and press through the feet to lift the hips until knees, hips and shoulders form a line.','Hold for a breath, then slowly lower, one vertebra at a time.','Repeat 8 to 10 times.'],
+ br:'Exhale as you lift, inhale at the top or as you lower.',mu:'Glutes, hamstrings, abdominals, spinal extensors.',dose:'8 to 10 repetitions',
+ why:'Strengthens the glutes used to push up from kneeling and to lift supplies from low shelves.',
+ mod:'Lift only a few inches. Place a rolled towel between the knees.',sf:'Do not arch the back strongly. Skip if you feel hamstring cramping or low-back pain.',ben:'Glute strengthening.'});
+WA({id:'clam',n:'Clamshells',c:'pilates',f:['clamA','clamB'],cap:['Knees stacked','Open the top knee'],pos:'floor',eq:'mat',pr:['pilates','strength'],ar:['hips','glutes'],ds:50,
+ st:['Lie on one side with hips and knees bent, feet together, head resting on your arm.','Keeping the feet together and the pelvis steady, exhale and lift the top knee.','Inhale and lower slowly.','Repeat 8 to 12 times, then switch sides.'],
+ br:'Exhale as the knee opens.',mu:'Gluteus medius, deep hip rotators.',dose:'8 to 12 each side',
+ why:'Builds the outer hip strength used for stable steps and for getting up from the floor.',
+ mod:'Rest the top hand on the hip to feel the muscle work. Place a pillow between the knees if needed.',sf:'Do not roll the pelvis back. Stop with hip pain.',ben:'Targets hip stabilizer muscles.'});
+WA({id:'sideleg',n:'Side-Lying Leg Lifts',c:'pilates',f:['sideLegA','sideLegB'],cap:['Legs together','Lift the top leg'],pos:'floor',eq:'mat',pr:['pilates','strength'],ar:['hips','glutes'],ds:50,
+ st:['Lie on one side with the legs stacked and straight, bottom arm under the head.','Keep the top foot level and exhale as you lift the top leg to hip height.','Inhale and lower with control.','Do 8 to 10 repetitions, then switch sides.'],
+ br:'Exhale as you lift.',mu:'Gluteus medius and minimus, tensor fasciae latae.',dose:'8 to 10 each side',
+ why:'Supports the hip stability needed for long periods of standing and walking up stairs.',
+ mod:'Bend the bottom knee for more stability. Lift less high.',sf:'Do not let the hips roll backward. Stop if the hip or low back hurts.',ben:'Hip strengthening.'});
+WA({id:'birddog',n:'Bird Dog (modified and full)',c:'strength',f:['birdA','birdB'],cap:['Hands and knees','Reach one arm and the opposite leg'],pos:'floor',eq:'mat',pr:['pilates','strength'],ar:['lowerback','glutes','shoulders'],ds:60,
+ st:['Start on hands and knees, spine neutral.','Modified: slide one leg straight back along the floor, keeping the toes down. Full: lift that leg to hip height.','Add the opposite arm reaching forward only when steady.','Hold 2 to 3 breaths and return. Alternate for 6 to 8 reps each side.'],
+ br:'Exhale as you extend, inhale as you return.',mu:'Spinal extensors, glutes, deltoids, deep core.',dose:'6 to 8 each side',
+ why:'Trains the back and core to stay steady while you reach, as when lifting a vacuum with one hand and reaching with the other.',
+ mod:'Begin with only the leg or only the arm. Put a cushion under the knees.',sf:'Keep the back level and the neck long. Stop with wrist, knee or back pain.',ben:'Core and back endurance.'});
+WA({id:'deadbug',n:'Dead Bug (modified and full)',c:'strength',f:['deadA','deadB'],cap:['Hands and knees up','Lower an arm and opposite leg'],pos:'floor',eq:'mat',pr:['pilates','strength'],ar:['lowerback','hips'],ds:60,
+ st:['Lie on your back with arms toward the ceiling and knees bent over the hips.','Modified: tap one foot to the floor while keeping the other knee up. Full: extend the opposite arm overhead as that leg lowers.','Keep the low back gently supported.','Return and alternate for 6 to 8 reps each side.'],
+ br:'Exhale as the limbs lower.',mu:'Transversus abdominis, rectus abdominis, hip flexors.',dose:'6 to 8 each side',
+ why:'Trains the abdominals to protect the back while the arms and legs move.',
+ mod:'Keep both feet on the floor and move only the arms or the legs.',sf:'If the low back arches, make the movement smaller. Stop if you feel pain.',ben:'Core control.'});
+WA({id:'wallpush',n:'Wall Push-Ups (Wall Pilates Push-Ups)',c:'pilates',f:['wpA','wpB'],cap:['Hands on wall','Lower the chest'],pos:'stand',eq:'wall',pr:['pilates','strength'],ar:['shoulders','elbows','wrists','upperback'],ds:50,
+ st:['Stand an arm’s length from a wall with hands on the wall at shoulder height.','Keep the body in a straight line and bend the elbows to bring the chest toward the wall.','Press back to the start without locking the elbows.','Do 6 to 10 repetitions.'],
+ br:'Inhale as you lower, exhale as you press away.',mu:'Pectoralis, triceps, serratus anterior, core.',dose:'6 to 10 reps',
+ why:'Builds the pushing strength used for mopping, scrubbing and pushing a vacuum.',
+ mod:'Stand closer to the wall for less load. Make fists if wrists complain.',sf:'Stop if shoulders, elbows or wrists hurt.',ben:'Upper-body strengthening.'});
+WA({id:'heelraise',n:'Standing / Supported Heel Raises',c:'pilates',f:['stand','heelUp'],cap:['Stand','Rise onto the toes'],pos:'stand',eq:'wall',pr:['pilates','strength'],ar:['calves','ankles','feet'],ds:50,
+ st:['Stand holding a counter or chair back, feet hip-width apart.','Exhale and slowly rise onto the balls of the feet.','Pause for a breath and lower with control.','Repeat 8 to 12 times.'],
+ br:'Exhale as you rise.',mu:'Gastrocnemius, soleus, intrinsic foot muscles.',dose:'8 to 12 repetitions',
+ why:'Helps the calves and ankles that carry you through long days on your feet.',
+ mod:'Hold with both hands and rise only partway. Do it seated.',sf:'Stop with cramping or pain in the calf or heel.',ben:'Calf strengthening.'});
+WA({id:'mermaid',n:'Mermaid Stretch',c:'pilates',f:['mermA','mermB'],cap:['Reach up','Reach over'],pos:'seat',eq:'none',pr:['pilates','mobility'],ar:['shoulders','upperback','lowerback'],ds:50,
+ st:['Sit tall on a chair or cross-legged on the floor.','Inhale and reach one arm overhead.','Exhale and lean sideways, keeping both hips down and the chest open.','Return on an inhale. Repeat 4 to 6 times each side.'],
+ br:'Inhale to lengthen, exhale to lean.',mu:'Obliques, latissimus dorsi, quadratus lumborum, intercostals.',dose:'4 to 6 each side',
+ why:'Opens the side body after hours of one-sided reaching and lifting.',
+ mod:'Keep the lower hand on the chair seat. Smaller range.',sf:'Do not collapse forward. Stop with pain.',ben:'Side-body mobility.'});
+WA({id:'chairsquat',n:'Chair Squats',c:'strength',f:['sit','squatLow'],cap:['Sit tall','Hover and stand'],pos:'stand',eq:'chair',pr:['strength'],ar:['hips','knees','glutes'],ds:60,
+ st:['Stand in front of a sturdy chair with feet hip-width apart.','Hinge at the hips and bend the knees, lowering as if to sit.','Lightly touch the seat, or hover, then press through the feet to stand.','Do 8 to 10 repetitions.'],
+ br:'Inhale as you lower, exhale as you stand.',mu:'Quadriceps, glutes, hamstrings, core.',dose:'8 to 10 reps',
+ why:'Practice for getting up from kneeling, from low surfaces and lifting from the ground.',
+ mod:'Use a higher seat or add a pillow. Hold a counter for balance.',sf:'Keep the knees in line with the toes. Stop with knee or hip pain.',ben:'Leg and hip strengthening.'});
+WA({id:'hinge',n:'Standing Hip Hinges',c:'strength',f:['stand','hingeHands'],cap:['Stand tall','Hinge back'],pos:'stand',eq:'none',pr:['strength','mobility'],ar:['lowerback','hips','glutes'],ds:50,
+ st:['Stand with feet hip-width apart, knees soft, hands on the front of the thighs.','Push the hips back as if closing a car door with them, keeping the back long.','Slide the hands toward the knees until you feel the back of the thighs.','Press through the feet to stand tall. Do 8 to 10 reps.'],
+ br:'Inhale as you hinge, exhale as you rise.',mu:'Hamstrings, glutes, spinal extensors.',dose:'8 to 10 reps',
+ why:'The foundation of lifting buckets, laundry baskets and supplies without rounding the back.',
+ mod:'Hold a wall or counter. Use a shorter range.',sf:'Keep the back long, not rounded. Stop with low-back pain.',ben:'Teaches a safer lifting pattern.'});
+WA({id:'bandrow',n:'Resistance Band Rows',c:'strength',f:['sitRelax','sitFwd'],cap:['Arms forward','Pull back'],pos:'seat',eq:'band',pr:['strength'],ar:['upperback','shoulders','elbows'],ds:60,
+ st:['Sit or stand and anchor a light band at chest height or around a sturdy post, holding the ends.','Draw the shoulder blades back and down and pull elbows back toward the ribs.','Slowly return the arms forward.','Do 8 to 12 repetitions.'],
+ br:'Exhale as you pull.',mu:'Rhomboids, middle trapezius, latissimus dorsi, biceps.',dose:'8 to 12 reps',
+ why:'Balances the pushing and reaching of the day by strengthening the back and shoulders.',
+ mod:'Use a lighter band or no band. Keep the range small.',sf:'Check the band for tears before use. Stop with shoulder or neck pain.',ben:'Upper-back strengthening.'});
+WA({id:'standside',n:'Standing Side Leg Raises',c:'strength',f:['fstand','stepOut'],cap:['Stand','Lift the leg to the side'],pos:'stand',eq:'wall',pr:['strength'],ar:['hips','glutes'],ds:50,
+ st:['Stand holding a counter with feet together.','Keeping the toes forward, lift one leg a short distance out to the side.','Lower with control.','Do 8 to 10 reps each side.'],
+ br:'Exhale as you lift.',mu:'Gluteus medius, tensor fasciae latae.',dose:'8 to 10 each side',
+ why:'Supports the hip stability needed for stairs and uneven ground.',
+ mod:'Lift just a few inches. Hold both hands.',sf:'Keep the torso upright. Stop with hip pain.',ben:'Hip stability.'});
+WA({id:'balance',n:'Supported Balance Exercise',c:'strength',f:['stand','rooster'],cap:['Stand tall','Lift a heel'],pos:'stand',eq:'wall',pr:['strength','taichi'],ar:['ankles','feet','hips'],ds:50,
+ st:['Stand beside a counter or wall and rest one hand on it lightly.','Shift weight onto one foot and lift the other heel off the floor or the foot a little.','Hold for 10 to 20 seconds, looking at a fixed point.','Switch sides. Do 2 to 3 rounds.'],
+ br:'Slow, steady breaths.',mu:'Ankle stabilizers, glutes, core.',dose:'10 to 20 seconds each side, 2 to 3 rounds',
+ why:'Everyday balance is used on stairs, ladders and wet floors.',
+ mod:'Keep both hands on the counter. Keep the toes touching the floor.',sf:'Always have something sturdy to hold. Wear shoes with grip.',ben:'Balance practice.'});
+WA({id:'march',n:'Marching in Place',c:'reset',f:['march','stand'],cap:['Lift a knee','Switch'],pos:'stand',eq:'none',pr:['mobility'],ar:['hips','knees','ankles'],ds:45,
+ st:['Stand tall with hands on the hips or swinging gently.','March in place, lifting the knees comfortably.','Let the arms swing naturally.','Continue for 30 to 60 seconds.'],
+ br:'Breathe naturally.',mu:'Hip flexors, quadriceps, calves, core.',dose:'30 to 60 seconds',
+ why:'Gently warms up the legs before a day of walking, bending and standing.',
+ mod:'Do it seated, lifting alternate knees.',sf:'Stay near support if balance is a concern.',ben:'A gentle warm-up.'});
+WA({id:'shcircle',n:'Shoulder Circles',c:'reset',f:['circles','circlesB'],cap:['Circle up','Circle back'],pos:'stand',eq:'none',pr:['mobility'],ar:['shoulders','neck','upperback'],ds:40,
+ st:['Stand or sit tall with arms relaxed.','Lift the shoulders toward the ears, then roll them back and down.','Do 6 to 8 circles, then reverse.','Keep the neck long.'],
+ br:'Inhale as the shoulders lift, exhale as they drop.',mu:'Trapezius, levator scapulae, rhomboids.',dose:'6 to 8 each direction',
+ why:'Eases the shoulders before reaching, scrubbing and vacuuming.',
+ mod:'Keep the circles small. Do it seated.',sf:'Stop if the neck or shoulder hurts.',ben:'Gentle shoulder mobility.'});
+WA({id:'wristcircle',n:'Wrist Circles',c:'reset',f:['wristA','wristB'],cap:['Flex','Extend'],pos:'stand',eq:'none',pr:['mobility'],ar:['wrists','hands','elbows'],ds:40,
+ st:['Hold the arms in front with elbows bent.','Make loose fists and draw slow circles with the wrists.','Do 8 circles in each direction.','Shake the hands out gently.'],
+ br:'Breathe naturally.',mu:'Forearm flexors and extensors.',dose:'8 each direction',
+ why:'Prepares the wrists for scrubbing, wringing and gripping tools.',
+ mod:'Keep the circles small. Do it seated with forearms on your thighs.',sf:'Stop if you feel pain, tingling or numbness.',ben:'Gentle wrist mobility.'});
+WA({id:'handopen',n:'Opening and Closing the Hands',c:'reset',f:['wristA','sqzA'],cap:['Open wide','Close softly'],pos:'stand',eq:'none',pr:['mobility'],ar:['hands','wrists'],ds:40,
+ st:['Hold the hands in front of you.','Spread the fingers as wide as comfortable, then close them into a soft fist.','Move slowly for 10 to 15 repetitions.','Finish by shaking out the hands.'],
+ br:'Inhale as the fingers open, exhale as they close.',mu:'Intrinsic hand muscles, finger flexors and extensors.',dose:'10 to 15 reps',
+ why:'Breaks up long periods of gripping spray bottles, cloths and handles.',
+ mod:'Make the motion smaller. Soak the hands in warm water first if it feels good.',sf:'Stop with pain, tingling or numbness.',ben:'Gentle hand mobility.'});
+WA({id:'scapsqueeze',n:'Shoulder Blade Squeezes',c:'reset',f:['sqzB','sqzA'],cap:['Open','Squeeze the blades'],pos:'stand',eq:'none',pr:['mobility','strength'],ar:['upperback','shoulders'],ds:40,
+ st:['Stand or sit tall with elbows bent at your sides.','Gently draw the shoulder blades toward each other and down.','Hold for 2 to 3 seconds and relax.','Repeat 8 to 10 times.'],
+ br:'Exhale as you squeeze.',mu:'Rhomboids, middle and lower trapezius.',dose:'8 to 10 reps',
+ why:'Counters the forward-rounded posture of hours of cleaning in front of you.',
+ mod:'Make the squeeze gentle. Do it seated.',sf:'Do not pinch hard. Stop with neck pain.',ben:'Postural muscle activation.'});
+WA({id:'anklemob',n:'Ankle Circles and Mobility',c:'reset',f:['stand','heelUp'],cap:['Flat','Point and flex'],pos:'stand',eq:'wall',pr:['mobility'],ar:['ankles','feet','calves'],ds:40,
+ st:['Hold a counter and lift one foot slightly.','Slowly draw circles with the toes, 8 in each direction.','Then point and flex the foot 8 times.','Switch feet.'],
+ br:'Breathe naturally.',mu:'Ankle and foot stabilizers, shin muscles.',dose:'8 circles each direction, each foot',
+ why:'Keeps the ankles moving after hours of standing.',
+ mod:'Do it seated with one ankle across the knee or with the foot lifted.',sf:'Stay supported. Stop if pain occurs.',ben:'Ankle mobility.'});
+WA({id:'shallowsq',n:'Shallow Squats',c:'reset',f:['stand','sq'],cap:['Stand','Sit back a little'],pos:'stand',eq:'none',pr:['strength','mobility'],ar:['knees','hips','glutes'],ds:40,
+ st:['Stand with feet hip-width apart.','Sit the hips back and bend the knees a small amount, as if starting to sit.','Press through the feet to stand.','Do 6 to 8 reps.'],
+ br:'Inhale as you lower, exhale as you rise.',mu:'Quadriceps, glutes, hamstrings.',dose:'6 to 8 reps',
+ why:'Wakes up the legs for lifting, kneeling and standing back up.',
+ mod:'Hold a counter. Keep the range small.',sf:'Knees stay in line with the toes. Stop with knee pain.',ben:'Warms up the legs.'});
+WA({id:'scrubstretch',n:'The Scrubber’s Stretch',c:'reset',f:['wristA','wristB'],cap:['Palm up','Gently draw fingers back'],pos:'stand',eq:'none',pr:['mobility'],ar:['wrists','elbows','hands'],ds:45,
+ st:['Extend one arm forward with the elbow nearly straight and palm up.','With the other hand, gently draw the fingers toward the floor until you feel a mild stretch in the forearm.','Hold for 15 to 20 seconds. Then turn the palm down and gently draw the hand toward you.','Switch arms. Repeat once.'],
+ br:'Breathe slowly through each hold.',mu:'Forearm flexors and extensors.',dose:'15 to 20 seconds each position, each arm',
+ why:'Relieves the forearms after scrubbing showers, tubs, grout and sinks.',
+ mod:'Bend the elbow slightly. Do it seated.',sf:'Gentle only. Stop with pain, numbness or tingling.',ben:'A forearm stretch.'});
+WA({id:'neckrelease',n:'The Tension Release (neck)',c:'reset',f:['neckA','neckB','neckA','neckC'],cap:['Center','Ear toward shoulder'],pos:'stand',eq:'none',pr:['mobility','relax'],ar:['neck','shoulders','jaw'],ds:45,
+ st:['Sit or stand tall with shoulders relaxed.','Slowly tilt one ear toward the same shoulder until you feel a mild stretch.','Hold for 15 to 20 seconds.','Return to center and repeat on the other side. Then slowly turn the head to look over each shoulder.'],
+ br:'Exhale slowly as the head settles.',mu:'Upper trapezius, levator scapulae, scalenes.',dose:'15 to 20 seconds each side',
+ why:'Releases the neck after looking down at floors, tubs and low shelves.',
+ mod:'Keep the tilt small. Rest the hand lightly on the head only if comfortable, with no pulling.',sf:'No forceful stretching or full neck circles. Stop with dizziness, tingling or arm numbness.',ben:'Gentle neck mobility.'});
+WA({id:'crossbody',n:'The Duster’s Reset (cross-body shoulder stretch)',c:'reset',f:['stand','crossA'],cap:['Stand','Arm across'],pos:'stand',eq:'none',pr:['mobility'],ar:['shoulders','upperback'],ds:45,
+ st:['Bring one arm across the chest.','Use the other hand to gently hold it just above the elbow.','Keep the shoulders down and hold for 15 to 20 seconds.','Switch arms.'],
+ br:'Slow, even breaths.',mu:'Posterior deltoid, rhomboids, infraspinatus.',dose:'15 to 20 seconds each side',
+ why:'Relieves the back of the shoulders after dusting and wiping at height.',
+ mod:'Hold at the forearm. Do it seated.',sf:'Do not pull on the elbow joint. Stop with shoulder pain.',ben:'A shoulder stretch.'});
+WA({id:'doorchest',n:'The Mop & Bucket Reset (doorway chest stretch)',c:'reset',f:['doorA'],cap:['Hold'],pos:'stand',eq:'wall',pr:['mobility'],ar:['shoulders','upperback','neck'],ds:45,
+ st:['Stand in a doorway with forearms on the frame, elbows at or below shoulder height.','Step one foot slightly through the doorway.','Lean gently forward until you feel a mild stretch across the chest.','Hold 15 to 20 seconds. Keep the neck long.'],
+ br:'Breathe into the chest.',mu:'Pectoralis major and minor, anterior deltoid.',dose:'15 to 20 seconds, 2 times',
+ why:'Opens the chest after pushing a mop, vacuum or cart.',
+ mod:'Rest one arm at a time. Step back and use a wall corner.',sf:'Keep elbows below shoulder height if it pinches. Stop with numbness or tingling.',ben:'A chest stretch.'});
+WA({id:'fingerext',n:'The Grip Release (finger extensions)',c:'reset',f:['wristA','sqzA'],cap:['Fingers wide','Soft fist'],pos:'stand',eq:'none',pr:['mobility'],ar:['hands','wrists','elbows'],ds:40,
+ st:['Place one hand flat on a table.','Gently press the palm down and spread the fingers.','With the other hand, lightly lift each finger and hold for a count of 3.','Switch hands and shake them out.'],
+ br:'Breathe naturally.',mu:'Finger extensors, intrinsic hand muscles.',dose:'3 seconds per finger, each hand',
+ why:'Releases the hands after gripping tools and bottles.',
+ mod:'Do it with warm hands. Use only the lightest touch.',sf:'Gentle only. Stop with pain, tingling or numbness.',ben:'A gentle hand stretch.'});
+WA({id:'calfstretch',n:'The Tired Feet Reset (calf stretch)',c:'reset',f:['stand','calfA'],cap:['Stand','Step back and lean'],pos:'stand',eq:'wall',pr:['mobility'],ar:['calves','ankles','feet'],ds:45,
+ st:['Stand facing a wall with hands on it at chest height.','Step one foot back, keeping the heel down and the back leg straight.','Bend the front knee and lean forward until you feel a stretch in the back calf.','Hold 20 to 30 seconds. Switch sides.'],
+ br:'Slow breaths as the calf softens.',mu:'Gastrocnemius, soleus, Achilles tendon.',dose:'20 to 30 seconds each leg',
+ why:'Relieves the lower leg after long hours standing and walking.',
+ mod:'Take a smaller step. Do it with the toes of the back foot on a step.',sf:'No bouncing. Stop with heel or Achilles pain.',ben:'A calf stretch.'});
+WA({id:'backopen',n:'The Vacuuming Reset (upper-back and hip opener)',c:'reset',f:['stand','reach','hinge'],cap:['Reach up','Hinge and rest'],pos:'stand',eq:'none',pr:['mobility'],ar:['upperback','lowerback','hips','shoulders'],ds:50,
+ st:['Stand tall and interlace the fingers, palms facing out in front.','Round gently and push the hands away to open the upper back.','Release, lift the arms overhead, then hinge and let the arms hang.','Roll back up slowly. Repeat 3 to 4 times.'],
+ br:'Inhale as you reach up, exhale as you fold.',mu:'Rhomboids, trapezius, spinal extensors, hamstrings.',dose:'3 to 4 rounds',
+ why:'Reverses the bent, one-sided posture of pushing a vacuum.',
+ mod:'Do the arm movements only. Hold a counter when folding.',sf:'Roll up slowly. Stop with dizziness or back pain.',ben:'A quick whole-back refresh.'});
+WA({id:'hipflex',n:'Standing Hip Flexor Stretch',c:'reset',f:['stand','hipFlex'],cap:['Stand','Step back'],pos:'stand',eq:'wall',pr:['mobility'],ar:['hips','lowerback'],ds:45,
+ st:['Stand with one hand on a counter. Step one foot back and bend the front knee.','Tuck the tailbone gently and shift the hips forward until you feel a stretch at the front of the back hip.','Hold 20 to 30 seconds.','Switch sides.'],
+ br:'Slow breaths as the hip softens.',mu:'Hip flexors (iliopsoas), quadriceps.',dose:'20 to 30 seconds each side',
+ why:'Eases the front of the hips after stepping, lunging and kneeling.',
+ mod:'Take a shorter step. Hold with both hands.',sf:'Do not arch the low back. Stop with hip or knee pain.',ben:'A hip stretch.'});
+WA({id:'diaph',n:'Diaphragmatic (Belly) Breathing',c:'recovery',f:['sitRelax','breath'],cap:['Settle','Breathe low'],pos:'seat',eq:'none',pr:['relax'],ar:['neck','shoulders','jaw'],ds:90,
+ st:['Sit or lie comfortably. Place one hand on the belly and one on the chest.','Breathe in slowly through the nose so the belly hand rises more than the chest hand.','Breathe out slowly through the mouth or nose.','Continue for 2 to 5 minutes, never forcing the breath and with no breath-holding.'],
+ br:'In for about 4, out for about 6. Pause only if it is natural.',mu:'Diaphragm.',dose:'2 to 5 minutes',
+ why:'A simple reset between houses, in the car or at the end of the day.',
+ mod:'Use a gentler count. Close the eyes if comfortable.',sf:'Stop if you feel lightheaded. Return to natural breathing.',ben:'Slow breathing is commonly used for relaxation.'});
+WA({id:'pmr',n:'Progressive Muscle Relaxation',c:'recovery',f:['supine'],cap:['Rest'],pos:'floor',eq:'none',pr:['relax'],ar:['neck','shoulders','jaw','hands','feet'],ds:180,
+ st:['Lie down or sit comfortably.','Starting with the feet, gently tense a muscle group for about 5 seconds at low effort, then release for 10 to 15 seconds.','Work up through the calves, thighs, belly, hands, arms, shoulders and face.','Finish with a few slow breaths.'],
+ br:'Inhale lightly as you tense, exhale as you release.',mu:'Whole body.',dose:'5 to 10 minutes',
+ why:'Helps you notice where you hold tension after a physical day.',
+ mod:'Use very light tension. Skip any area that is painful.',sf:'Do not tense to the point of cramping. Skip areas with an injury.',ben:'A widely used relaxation technique.'});
+WA({id:'bodyscan',n:'Guided Body Scan',c:'recovery',f:['supine'],cap:['Rest'],pos:'floor',eq:'none',pr:['relax'],ar:['neck','shoulders','lowerback','feet'],ds:180,
+ st:['Lie down or sit comfortably and close the eyes if you like.','Bring attention to the feet and notice sensations without trying to change them.','Slowly move attention up through the legs, hips, belly, chest, arms, neck and face.','Finish with a few slow breaths and a gentle stretch.'],
+ br:'Natural breathing.',mu:'Whole body awareness.',dose:'5 to 10 minutes',
+ why:'A quiet way to notice what your body is telling you at the end of the day.',
+ mod:'Shorten it. Do it seated.',sf:'Stop if it makes you uncomfortable. It is not a medical assessment.',ben:'A mindfulness practice.'});
+WA({id:'jaw',n:'Gentle Jaw Relaxation',c:'recovery',f:['neckA'],cap:['Soften'],pos:'seat',eq:'none',pr:['relax'],ar:['jaw','neck'],ds:60,
+ st:['Rest the tongue gently on the floor of the mouth with the lips closed and the teeth slightly apart.','Place your fingertips on the cheeks and soften the jaw.','Slowly open the mouth a comfortable amount, then close it.','Repeat 5 times, then breathe quietly.'],
+ br:'Exhale as the jaw drops.',mu:'Masseter, temporalis.',dose:'5 slow repeats',
+ why:'Many people clench while concentrating or lifting.',
+ mod:'Make the movement tiny. Use a warm cloth on the cheeks first.',sf:'Stop if the jaw clicks painfully or hurts. Persistent jaw pain deserves a medical or dental check.',ben:'A gentle relaxation cue.'});
+WA({id:'handrecover',n:'Hand and Forearm Recovery',c:'recovery',f:['wristA','wristB'],cap:['Palm up','Palm down'],pos:'seat',eq:'none',pr:['relax','mobility'],ar:['hands','wrists','elbows'],ds:90,
+ st:['Warm the hands in comfortable warm water or with a warm towel.','Gently stroke each forearm from wrist to elbow using the opposite hand.','Do slow wrist flexion and extension stretches 15 seconds each.','Finish with slow finger spreads and a soft shake.'],
+ br:'Slow breaths.',mu:'Forearm flexors and extensors, hand muscles.',dose:'3 to 5 minutes',
+ why:'Gives the hands care after scrubbing, gripping and wringing.',
+ mod:'Lighter pressure. Skip the stroking if there is irritation.',sf:'Stop with pain, tingling or numbness. See a clinician for persistent symptoms.',ben:'Self-care for the hands.'});
+WA({id:'footmob',n:'Foot and Ankle Mobility',c:'recovery',f:['sitRelax'],cap:['Settle'],pos:'seat',eq:'none',pr:['relax','mobility'],ar:['feet','ankles','calves'],ds:90,
+ st:['Sit and place one ankle on the opposite knee.','Slowly draw circles with the foot, 8 each direction.','Spread and curl the toes 10 times.','Gently press the thumb along the sole of the foot, then switch feet.'],
+ br:'Breathe slowly.',mu:'Foot intrinsics, ankle muscles.',dose:'2 to 3 minutes each foot',
+ why:'Gives the feet a kind end to a day on your feet.',
+ mod:'Keep the foot on the floor and just curl and spread the toes.',sf:'Stop with pain. Foot pain that persists deserves a clinician’s attention.',ben:'Foot comfort.'});
+WA({id:'restwalk',n:'Rest-Day Easy Walk',c:'recovery',f:['march','stand'],cap:['Step','Step'],pos:'stand',eq:'none',pr:['mobility'],ar:['hips','knees','feet'],ds:300,
+ st:['Choose a comfortable pace you can talk at.','Walk for 10 to 20 minutes on a flat route.','Let the arms swing naturally and enjoy something around you.','Finish with a few slow breaths and a gentle calf stretch.'],
+ br:'Breathe naturally.',mu:'Legs, hips, core.',dose:'10 to 20 minutes',
+ why:'On a rest day, gentle movement can feel better than doing nothing, and it is not another job.',
+ mod:'Shorten the walk or walk indoors.',sf:'Wear supportive shoes. Stop with pain or unusual shortness of breath.',ben:'Easy walking counts as physical activity.'});
+
+/* part 3: routines, body map, ergonomics, oracle, sources */
+var WCATS=[
+ {k:'yoga',ic:'☀',n:'Solar Flow',s:'Yoga',d:'Gentle, beginner yoga shaped for bending, reaching and standing all day.',test:function(m){return m.c==='yoga'}},
+ {k:'taichi',ic:'☯',n:'Moving Meditation',s:'Tai Chi & Qigong',d:'Slow, flowing movement for balance, breath and calm.',test:function(m){return m.c==='taichi'||m.c==='qigong'}},
+ {k:'strength',ic:'✧',n:'Stellar Strength',s:'Pilates & functional strength',d:'Core, hips and back strength for the lifting and carrying you actually do.',test:function(m){return m.c==='pilates'||m.c==='strength'}},
+ {k:'reset',ic:'✦',n:'The Housekeeper’s Reset',s:'Stretches, mobility & ergonomics',d:'Before, during and after cleaning: quick, practical and realistic.',test:function(m){return m.c==='reset'}},
+ {k:'recovery',ic:'☾',n:'Lunar Recovery',s:'Restorative movement, breathing & rest',d:'Unwind, breathe and let the body settle after a physical day.',test:function(m){return m.c==='recovery'}}];
+var WBEFORE=['march','shcircle','wristcircle','handopen','hinge','shallowsq','heelraise','scapsqueeze','shift','anklemob'];
+var WDURING=['scrubstretch','neckrelease','crossbody','doorchest','fingerext','calfstretch','backopen'];
+var WAFTER=['catcow','child','hipflex','fig4','doorchest','calfstretch','neckrelease','legschair','diaph'];
+var WAREAS={jaw:'Jaw',neck:'Neck',shoulders:'Shoulders',upperback:'Upper back',lowerback:'Lower back',elbows:'Elbows',wrists:'Wrists',hands:'Hands and fingers',hips:'Hips',glutes:'Glutes',knees:'Knees',calves:'Calves',ankles:'Ankles',feet:'Feet'};
+/* routines: [id,name,mins,when,tagline,[moves]] when: b=before d=during a=after r=rest/recovery */
+var WR=[
+ ['rise','Rise & Shine',7,'b','Dynamic yoga and mobility',['mountain','crescent','catcow','fold','w1','twist','child']],
+ ['ground','Ground Before the Grime',5,'b','Five-minute morning tai chi',['tc_open','shift','cloud','ball','tc_close']],
+ ['broom','Before the Broom',5,'b','Full-body warm-up',['march','shcircle','wristcircle','handopen','hinge','shallowsq','heelraise','scapsqueeze','shift','anklemob']],
+ ['bath','Between the Bathrooms',2,'d','Wrist and shoulder mobility',['wristcircle','shcircle','scapsqueeze','backopen']],
+ ['houses','Between-Houses Reset',5,'d','Gentle standing qigong you can do beside your car',['tc_open','armswing','heavens','ball','diaph']],
+ ['hips','The Housekeeper’s Hips',10,'a','Yoga and hip mobility',['fig4','lowlunge','butterfly','triangle','hipflex','clam','bridge']],
+ ['core','The Housekeeper’s Core',15,'r','Pilates core work',['latbreath','pelvtilt','heelslide','deadbug','birddog','bridge','sideleg','mermaid']],
+ ['built','Built for the Broom',15,'r','Functional strengthening',['hinge','chairsquat','bridge','bandrow','wallpush','heelraise','standside','balance']],
+ ['leave','Leave the Day Behind',10,'a','Restorative yoga',['child','fig4','butterfly','legschair','diaph','savasana']],
+ ['moon','Under the Moon',10,'a','Stretching and breathing',['neckrelease','crossbody','catcow','twist','fold','diaph']],
+ ['sunday','The Sunday Recovery',20,'r','A longer, gentle recovery session',['catcow','thread','child','lowlunge','fig4','butterfly','twist','legschair','bodyscan','savasana']],
+ ['unwind','The Housekeeper’s Unwind',10,'a','After-cleaning stretch sequence',['catcow','child','hipflex','fig4','doorchest','calfstretch','neckrelease','legschair','diaph']],
+ ['pre','The Pre-Clean Warm-Up',6,'b','Gentle dynamic movement before physical work',['march','shcircle','wristcircle','handopen','hinge','shallowsq','heelraise','scapsqueeze','shift','anklemob']],
+ ['wrist2','Two-Minute Wrist Rescue',2,'d','Hands and forearms',['handopen','wristcircle','scrubstretch','fingerext']],
+ ['breath2','Two-Minute Breath Reset',2,'d','Slow breathing',['diaph']],
+ ['neck2','Two-Minute Neck and Shoulders',2,'d','Quick tension release',['shcircle','neckrelease','crossbody']],
+ ['feet5','Five-Minute Tired Feet',5,'d','Calves, ankles and feet',['anklemob','calfstretch','heelraise','footmob']],
+ ['stand5','Five-Minute Standing Stretch',5,'d','Mid-clean standing stretches',['backopen','crescent','doorchest','calfstretch','neckrelease']],
+ ['morn','Morning Sun Flow',10,'b','Gentle movement before beginning the workday',['mountain','crescent','catcow','fold','w1','w2','twist']],
+ ['btwyoga','Between-Houses Yoga',5,'d','Standing movements between appointments',['mountain','crescent','fold','triangle','hipflex']],
+ ['hipsy','The Housekeeper’s Hips (Yoga)',10,'a','Hip mobility and flexibility',['fig4','lowlunge','butterfly','triangle','twist']],
+ ['shoulders','Shoulders Under the Stars',10,'a','Shoulder and upper-back mobility',['thread','catcow','crossbody','doorchest','mermaid','neckrelease']],
+ ['groundflow','The Grounding Flow',10,'b','Balance and body awareness',['mountain','shift','rooster','balance','w1','tc_close']],
+ ['moonlight','Moonlight Unwind',15,'a','Restorative evening yoga',['catcow','child','twist','fig4','butterfly','legschair','savasana']],
+ ['stillness','Stillness in Motion',10,'b','Slow, intentional movement',['tc_open','ball','mane','cloud','tc_close']],
+ ['center','Find Your Center',8,'b','Supported balance exercises',['shift','rooster','balance','brushknee','tc_close']],
+ ['celestial','The Celestial Flow',10,'b','Coordinated breathing and movement',['heavens','armswing','cloud','mane','ball','tc_close']],
+ ['release','Release the Day',10,'a','Gentle evening movement meditation',['tc_open','armswing','heavens','ball','diaph','tc_close']],
+ ['strongscrub','Strong Enough to Scrub',15,'r','Pushing and pulling strength',['wallpush','bandrow','bridge','hinge','birddog']],
+ ['align','The Art of Alignment',10,'r','Posture and mobility',['pelvtilt','latbreath','scapsqueeze','mermaid','hinge']],
+ ['foundation','The Housekeeper’s Foundation',15,'r','Legs, hips and balance',['chairsquat','bridge','clam','standside','heelraise','balance']],
+ ['tall','Standing Tall',10,'r','Upright strength and posture',['mountain','scapsqueeze','heelraise','hinge','wallpush']],
+ ['stability','Stellar Stability',12,'r','Balance and core control',['deadbug','birddog','balance','rooster','shift']],
+ ['chaos','From Chaos to Calm',10,'a','Slow down after a hectic day',['neckrelease','shcircle','diaph','pmr']],
+ ['recroom','The Housekeeper’s Recovery Room',15,'a','Hands, feet and whole-body relaxation',['handrecover','footmob','legschair','bodyscan']],
+ ['lunar','The Lunar Unwind',10,'a','Evening restorative movement',['catcow','child','butterfly','legschair','diaph']],
+ ['still','A Moment of Stillness',5,'a','Quiet breathing',['diaph','jaw']],
+ ['restday','Rest-Day Movement',20,'r','Easy walking and soft stretching',['restwalk','catcow','calfstretch']],
+ ['tai20','Moving Meditation (20)',20,'r','A fuller tai chi and qigong practice',['tc_open','armswing','heavens','cloud','mane','brushknee','rooster','shift','ball','tc_close']],
+ ['strength10','Ten-Minute Strength Starter',10,'r','Simple full-body strength',['chairsquat','hinge','wallpush','bridge','bandrow']]
+];
+var WBODY={
+ jaw:{m:'Masseter and temporalis muscles; temporomandibular joint (TMJ).',dem:'Clenching while concentrating or lifting, holding the head forward over work.',mob:['jaw','neckrelease'],str:[],yoga:['savasana'],pil:[],tc:[],erg:['Notice clenching while scrubbing or lifting and let the teeth part.','Keep the head over the shoulders rather than craned forward.'],care:'Jaw pain with locking, severe pain, or pain with chewing for more than a few days deserves a dental or medical check.'},
+ neck:{m:'Upper trapezius, levator scapulae, scalenes, cervical spine.',dem:'Looking down at tubs and low surfaces, looking up for high shelves and ceilings.',mob:['neckrelease','shcircle'],str:['scapsqueeze'],yoga:['child','thread'],pil:['latbreath'],tc:['ball'],erg:['Use a long-handled tool for high corners instead of craning the neck.','Move the whole body down to work low, not just the head.','Take short breaks from looking up or down.'],care:'Neck pain with arm numbness or tingling, weakness, severe headache, or after a fall needs prompt medical attention.'},
+ shoulders:{m:'Rotator cuff, deltoids, trapezius, serratus anterior, rhomboids.',dem:'Reaching overhead to dust, wiping walls and windows, pushing a mop, vacuuming.',mob:['shcircle','crossbody','armswing','doorchest'],str:['wallpush','bandrow','scapsqueeze'],yoga:['thread','crescent','w2'],pil:['wallpush','mermaid'],tc:['heavens','armswing','ball'],erg:['Use an extension pole for high surfaces so the elbows stay below shoulder height.','Alternate arms during repetitive wiping.','Keep tools close to your body.'],care:'Sudden weakness, a pop followed by pain, or night pain that keeps waking you needs medical attention.'},
+ upperback:{m:'Rhomboids, middle and lower trapezius, thoracic spine and ribs.',dem:'Leaning forward over tubs, beds and counters; pushing carts and vacuums.',mob:['backopen','crescent','mermaid'],str:['bandrow','scapsqueeze'],yoga:['catcow','thread','child'],pil:['mermaid','latbreath'],tc:['heavens'],erg:['Raise low work to a comfortable height where possible.','Avoid long periods bent forward without a break.'],care:'Chest pain, shortness of breath, or pain after a fall or injury needs immediate medical attention.'},
+ lowerback:{m:'Erector spinae, multifidus, quadratus lumborum, abdominals, glutes.',dem:'Bending over to scrub, lifting loads, making beds, carrying vacuums.',mob:['pelvtilt','hinge','catcow'],str:['bridge','birddog','deadbug','heelslide','hinge'],yoga:['child','catcow','fig4','twist','legschair'],pil:['pelvtilt','heelslide','bridge','birddog','deadbug'],tc:['shift'],erg:['Hinge at the hips, keep the load close, and use legs to lift.','Use a stool or knee pads to avoid prolonged bending.','Split loads and use carts.'],care:'Back pain with leg weakness, numbness, bladder or bowel changes, fever, or after a significant fall needs urgent medical attention.'},
+ elbows:{m:'Forearm flexors and extensors where they attach at the elbow; triceps; biceps.',dem:'Repeated scrubbing, wringing, gripping tools.',mob:['scrubstretch','wristcircle','fingerext'],str:['wallpush','bandrow'],yoga:['child'],pil:['wallpush'],tc:['brushknee'],erg:['Choose tools with larger, cushioned handles.','Alternate hands and tasks.','Avoid hard gripping with a bent wrist.'],care:'Persistent elbow pain, swelling, or pain that wakes you at night deserves a clinician’s check.'},
+ wrists:{m:'Wrist flexors and extensors, carpal bones, median nerve.',dem:'Scrubbing, wringing, gripping spray bottles, vacuum handles.',mob:['wristcircle','scrubstretch','fingerext','handrecover'],str:['wallpush'],yoga:['catcow'],pil:['wallpush'],tc:['brushknee'],erg:['Keep the wrist straight when scrubbing: use the whole arm and body.','Use long-handled brushes and extension tools.','Alternate hands and tasks.'],care:'Numbness, tingling, night symptoms, or weak grip are signs to see a clinician.'},
+ hands:{m:'Intrinsic hand muscles, finger flexors and extensors, tendons.',dem:'Gripping spray bottles, wringing cloths, repetitive pinching and squeezing.',mob:['handopen','fingerext','handrecover'],str:[],yoga:[],pil:[],tc:[],erg:['Use gloves that fit well and have a grip but are not too tight.','Choose spray bottles with easy triggers.','Take micro-breaks to open the hands.'],care:'Numbness, tingling, locking fingers, or persistent pain needs medical attention. Skin cracking or rash deserves care too.'},
+ hips:{m:'Hip flexors, glute medius and minimus, deep hip rotators.',dem:'Stepping on and off stools, kneeling, long hours walking and standing.',mob:['hipflex','fig4','lowlunge','butterfly'],str:['clam','sideleg','standside','bridge'],yoga:['fig4','lowlunge','butterfly','w2','triangle'],pil:['clam','sideleg','bridge'],tc:['shift','cloud'],erg:['Rotate tasks so one hip is not always doing the work.','Step, do not twist, when you change direction while carrying.'],care:'Groin pain with limping, locking, or pain after a fall needs medical attention.'},
+ glutes:{m:'Gluteus maximus, medius and minimus.',dem:'Lifting from the floor, climbing stairs, standing up from kneeling.',mob:['fig4'],str:['bridge','clam','chairsquat','standside'],yoga:['fig4','w1'],pil:['bridge','clam','sideleg'],tc:['shift'],erg:['Use the legs and glutes to lift, not the back.','Keep loads close.'],care:'Pain that runs down the leg with numbness or weakness needs medical attention.'},
+ knees:{m:'Quadriceps, hamstrings, patellar tendon, menisci and ligaments.',dem:'Kneeling to scrub, repeated squatting, stairs.',mob:['calfstretch','hipflex'],str:['chairsquat','shallowsq','heelraise','standside'],yoga:['w1','w2'],pil:['clam','bridge'],tc:['shift','rooster'],erg:['Use good knee pads or a kneeling pad and alternate between kneeling and standing.','Use long-handled tools to reduce kneeling.','Avoid twisting the knee while loaded.'],care:'Knee swelling, locking, giving way, or pain after a twist or fall needs medical attention.'},
+ calves:{m:'Gastrocnemius and soleus.',dem:'Long hours standing and walking, stairs.',mob:['calfstretch','anklemob'],str:['heelraise'],yoga:['fold','legschair'],pil:['heelraise'],tc:['shift'],erg:['Wear supportive footwear.','Take short sits to elevate the feet when you can.'],care:'Calf pain, swelling, warmth or redness, especially in one leg, needs prompt medical attention.'},
+ ankles:{m:'Ankle ligaments, tibialis muscles, peroneal muscles.',dem:'Uneven floors, stairs, stepping on stools.',mob:['anklemob','calfstretch'],str:['heelraise','balance'],yoga:['mountain'],pil:['heelraise'],tc:['rooster','shift'],erg:['Wear shoes with grip and support.','Avoid stools without a firm base.'],care:'An ankle that swells, will not bear weight, or gives way often needs a medical check.'},
+ feet:{m:'Plantar fascia, intrinsic foot muscles, arches.',dem:'Long hours on hard floors, carrying loads.',mob:['footmob','anklemob'],str:['heelraise','balance'],yoga:['mountain'],pil:['heelraise'],tc:['shift'],erg:['Choose supportive, cushioned footwear that fits and replace worn shoes.','Alternate shoes between days.','Use an anti-fatigue mat where you stand a lot.'],care:'Heel pain that does not ease, foot numbness, wounds that do not heal, or swelling needs medical attention.'}
+};
+/* ergonomics: [title, easier, strain, tip, goodPose, badPose] */
+var WERGO=[
+ ['Vacuuming without excessive reaching or twisting','Stagger your feet and step with the vacuum, shifting weight from one leg to the other. Keep the machine close to your body.','Long, one-armed reaching with the trunk twisted for many strokes.','Use short forward and back strokes and move your feet, not your spine.','brushA','reachFar'],
+ ['Mopping with better body mechanics','Face the direction of the push, keep the mop close, and step as you go. Wring with a mop bucket that has a press.','Reaching far to one side with a rounded back and twisting to wring.','Switch sides regularly and use a lighter, adjustable mop.','mane','reachFar'],
+ ['Scrubbing shower walls','Use a long-handled brush or pole and work at chest height. Alternate hands.','Overhead scrubbing with arms high for long periods.','Break the wall into zones and rest the arms between zones.','reachClose','reachFar'],
+ ['Cleaning bathtubs','Kneel on a pad beside the tub or sit on a low stool, and keep the load close.','Leaning deeply over the tub edge with the feet off the floor.','A long-handled tool or a stool lets you stay supported.','kneel','fold'],
+ ['Making beds','Lower the bed to a comfortable working height if possible, and walk around the bed instead of reaching across.','Reaching far across a bed with a rounded back.','Fold in thirds and tuck each corner from a staggered stance.','liftB','reachFar'],
+ ['Changing fitted sheets','Work one corner at a time, lifting the mattress edge slightly with a straight back and bent knees.','Lifting the whole mattress with a twisted trunk.','Use a mattress lifter tool if available.','liftB','lift'],
+ ['Cleaning baseboards','Kneel on a pad or sit on a low stool, and move along the baseboard.','Folding at the waist and holding it.','Use a long-handled tool when you can.','kneel','fold'],
+ ['Lifting and carrying supplies','Keep the load close at waist height. Bend knees, hinge hips, and look ahead. Split heavy loads.','Lifting from the floor with a rounded back and twisting while holding the load.','Use a cart and keep supplies at waist height.','liftB','fold'],
+ ['Carrying vacuum cleaners','Hold it close to the body with both hands, or use a model with a shoulder strap. Carry up stairs in two steps if needed.','Holding a heavy vacuum out to one side.','Consider a lighter vacuum or leaving one upstairs.','liftB','reachFar'],
+ ['Cleaning overhead surfaces','Use an extension pole and keep the arm below shoulder height whenever possible.','Reaching overhead with arms high for long periods.','Use a stable step stool, not a chair.','reachClose','reach'],
+ ['Cleaning toilets','Kneel on a pad or crouch with support, and keep the wrist neutral.','Folding forward at the waist with a bent wrist.','Use a long-handled brush.','kneel','fold'],
+ ['Washing windows','Use a squeegee with an extension pole. Work at chest height.','Reaching high and wide above the head.','Alternate hands every few minutes.','reachClose','reach'],
+ ['Moving appropriate lightweight objects safely','Slide or roll light items rather than lifting. Ask for help with heavy ones.','Lifting awkward loads from low positions.','Know your limit and use a dolly.','liftB','lift'],
+ ['Working on low surfaces','Kneel with a pad or use a low stool. Keep the work in front of you.','Bending over at the waist for long stretches.','Switch positions every few minutes.','kneel','fold'],
+ ['Kneeling and using knee protection','Choose good knee pads or a thick kneeling pad. Alternate between kneeling and standing.','Kneeling on a hard floor for long periods.','Stand up and move regularly.','kneel','fold'],
+ ['Alternating hands and tasks','Switch hands and rotate between heavy, light, standing and kneeling tasks.','Doing the same task with the same hand for an hour.','Plan the day so no one task goes too long.','reachClose','reachFar'],
+ ['Choosing adjustable cleaning tools','Telescoping handles let you stand tall while working low and high.','Short handles that force bending.','Adjust to your height and keep the wrist straight.','reachClose','fold'],
+ ['Reducing excessive gripping and wrist strain','Use larger, cushioned handles, loose relaxed grip, and the whole arm for scrubbing.','Hard gripping with a bent wrist.','Take micro-breaks to open the hands.','reachClose','reachFar'],
+ ['Organizing cleaning supplies to reduce unnecessary lifting','Store heavy items at waist height. Use a caddy for the daily kit and a cart for the rest.','Storing heavy items on the floor or above the shoulders.','Refill small bottles from large containers at a counter.','liftB','lift']
+];
+var WORACLE=[
+ ['The Grounding Moon','Stand with both feet flat and feel the floor. Take five slow breaths before the next room.'],
+ ['The Golden Breath','Breathe in for four, out for six, three times. No holding.'],
+ ['The Resting Star','Sit for two minutes today with nothing in your hands.'],
+ ['The Solar Stretch','Reach both arms overhead and take one long exhale.'],
+ ['The Celestial Balance','Stand on one leg beside a counter for ten seconds, then switch.'],
+ ['The Gentle Reminder','Drink a glass of water and roll your shoulders.'],
+ ['The Keeper of Stillness','Close your eyes for one full minute at the end of the day.']];
+var WSRC=[
+ ['NCCIH: Yoga, effectiveness and safety','https://www.nccih.nih.gov/health/yoga-what-you-need-to-know'],
+ ['NCCIH: Tai chi','https://www.nccih.nih.gov/health/tai-chi-what-you-need-to-know'],
+ ['NCCIH: Qigong','https://www.nccih.nih.gov/health/qigong-what-you-need-to-know'],
+ ['NIOSH: About ergonomics and work-related musculoskeletal disorders','https://www.cdc.gov/niosh/ergonomics/about/index.html'],
+ ['NIOSH: Identify ergonomic risk factors','https://www.cdc.gov/niosh/ergonomics/ergo-programs/risk-factors.html'],
+ ['OSHA: Ergonomics overview','https://www.osha.gov/ergonomics'],
+ ['NHS: How to improve your strength and flexibility','https://www.nhs.uk/live-well/exercise/how-to-improve-strength-flexibility/'],
+ ['NHS: Physical activity guidelines for adults aged 19 to 64','https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/']];
+var WSRCBY={yoga:[0],taichi:[1],qigong:[2],pilates:[6,7],strength:[6,7],reset:[3,4,5],recovery:[0,6]};
+
+/* Stellar Wellness UI. Everything here works offline; nothing is sent anywhere. Journal data stays in this browser. */
+var WS={cat:'yoga',sub:'before',open:{},fil:{time:0,when:'',pr:'',pos:'',area:'',eq:0,seat:0},ro:null,P:null,anims:[],snd:false,ph:'',orb:null,au:null};
+function wEsc(s){return (typeof esc==='function')?esc(String(s==null?'':s)):String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function wToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function wLoad(){try{return JSON.parse(localStorage.getItem('stellar_well')||'{}')}catch(e){return{}}}
+function wSave(o){try{localStorage.setItem('stellar_well',JSON.stringify(o));return true}catch(e){return false}}
+function wDay(o,d){o.days=o.days||{};return o.days[d]=o.days[d]||{r:[],e:0,t:[],w:0,rest:0}}
+var WTABS=[['practice','Practice'],['routines','Routines'],['body','Body Map'],['ergo','Ergonomics'],['breathe','Breathe'],['today','Today'],['journal','Journal'],['about','Sources']];
+function wSeatable(m){return m.pos==='seat'||/seated|chair/i.test(m.mod)}
+function wRoSecs(r){var n=r[5].length,per=Math.round(r[2]*60/n/5)*5;return Math.max(20,Math.min(180,per))}
+function wRoById(id){for(var i=0;i<WR.length;i++)if(WR[i][0]===id)return WR[i];return null}
+function wRoTags(r){var pr={},ar={},pos='',eq=true,seat=true,floor=false;
+ r[5].forEach(function(id){var m=WM[id];m.pr.forEach(function(p){pr[p]=1});m.ar.forEach(function(a){ar[a]=1});if(m.pos==='floor')floor=true;if(m.eq!=='none')eq=false;if(!wSeatable(m))seat=false});
+ return{pr:pr,ar:ar,floor:floor,eq:eq,seat:seat}}
+function wStart(cat){return cat}
+function wWhen(c){return c==='b'?'Before cleaning':c==='d'?'During cleaning':c==='a'?'After cleaning':'Rest day or recovery'}
+/* figures */
+function wFigs(root){WS.anims.forEach(function(a){try{a.stop()}catch(e){}});WS.anims=[];
+ (root||document).querySelectorAll('.w-fig').forEach(function(el){var m=WM[el.getAttribute('data-m')];if(!m)return;
+  var keys=m.f.map(function(k){return WP[k]});el.innerHTML='';WS.anims.push(WF.animate(el,keys,{hold:1100,move:1600}));
+  var cap=el.parentNode.querySelector('.w-cap');if(cap)cap.textContent=m.cap[0]})}
+/* movement detail */
+function wMove(id,mini){var m=WM[id];if(!m)return'';var cat=m.c;
+ var src=(WSRCBY[cat]||[]).map(function(i){return'<a href="'+WSRC[i][1]+'" target="_blank" rel="noopener">'+wEsc(WSRC[i][0])+'</a>'}).join('');
+ var h='<div class="w-mv"><div class="w-figwrap"><div class="w-fig" data-m="'+id+'"></div><div class="w-cap"></div></div>';
+ h+='<p class="w-meta"><b>'+wEsc(m.dose)+'</b> · '+(m.pos==='floor'?'Floor':m.pos==='seat'?'Seated':'Standing')+' · '+(m.eq==='none'?'No equipment':m.eq==='chair'?'Sturdy chair':m.eq==='wall'?'Wall or counter':m.eq==='band'?'Light resistance band':'Mat or towel')+'</p>';
+ h+='<h4>Step by step</h4><ol>'+m.st.map(function(s){return'<li>'+wEsc(s)+'</li>'}).join('')+'</ol>';
+ h+='<h4>Breathing</h4><p>'+wEsc(m.br)+'</p><h4>Muscles and joints</h4><p>'+wEsc(m.mu)+'</p><h4>How it relates to the work</h4><p>'+wEsc(m.why)+'</p>';
+ h+='<h4>Modifications and alternatives</h4><p>'+wEsc(m.mod)+'</p><h4>Safety</h4><p>'+wEsc(m.sf)+' Stop if you feel pain, dizziness, numbness or tingling.</p>';
+ h+='<h4>Potential benefit</h4><p>'+wEsc(m.ben)+'</p>';
+ if(m.orig)h+='<h4>Where it comes from</h4><p>'+wEsc(m.orig)+'</p>';
+ h+='<p class="w-src">'+src+'</p><p class="w-btns"><button class="w-b" data-print="'+id+'">Print card</button></p></div>';return h}
+function wRow(id,key){var m=WM[id],k=(key||'')+id,open=WS.open[k];
+ return'<div class="w-item'+(open?' on':'')+'"><button class="w-row" data-k="'+k+'" data-id="'+id+'" aria-expanded="'+(open?'true':'false')+'"><span>'+wEsc(m.n)+'</span><i>'+wEsc(m.dose)+'</i></button>'+(open?'<div class="w-det">'+wMove(id)+'</div>':'')+'</div>'}
+function wRoCard(rid){var r=wRoById(rid);if(!r)return'';return'<button class="w-ro" data-ro="'+r[0]+'"><b>'+wEsc(r[1])+'</b><span>'+r[2]+' min · '+wEsc(r[4])+'</span></button>'}
+/* shell */
+function wellPage(tab,arg){tab=tab||'practice';
+ if(tab==='play'){return wPlay(arg)}
+ var nav=WTABS.map(function(t){return'<a class="w-tab'+(t[0]===tab?' on':'')+'" href="#wellness/'+t[0]+'">'+t[1]+'</a>'}).join('');
+ app.innerHTML='<div class="wrap w-wrap"><div class="hero2 w-hero"><div class="rn">THE STELLAR ALMANAC</div><h1>Stellar Wellness</h1><p class="t">Mind, Body &amp; Magick</p><p class="d">Care for the body that cares for everything else. Gentle movement, rest and ergonomics for people who spend their days caring for other people’s homes.</p></div>'+
+ '<nav class="w-tabs" aria-label="Stellar Wellness sections">'+nav+'</nav><div id="wbody"></div>'+
+ '<p class="w-note"><b>General wellness education only.</b> Stellar Wellness is not medical advice, diagnosis, treatment or physical therapy, and StellarClean does not provide licensed medical or physical therapy services. These routines and illustrations have not yet been reviewed by a licensed physical therapist or qualified movement instructor. Please check with a clinician before starting if you have an injury, pain, a medical condition or are pregnant, and stop if you feel pain, dizziness, numbness or tingling.</p>'+
+ '<p class="w-foot">Part of The Stellar Almanac by StellarClean Housekeeping · Ascend Beyond Clean · 517-201-2027 · StellarCleanMI.com · Bonded &amp; Insured</p></div>';
+ var fn={practice:wPractice,routines:wRoutines,body:wBody,ergo:wErgo,breathe:wBreathe,today:wTodayTab,journal:wJournal,about:wAbout}[tab]||wPractice;
+ fn(arg);try{window.scrollTo(0,0)}catch(e){}}
+function wWire(root){
+ (root||document).querySelectorAll('.w-row').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-k'),id=b.getAttribute('data-id'),it=b.parentNode;
+  WS.open[k]=!WS.open[k];var d=it.querySelector('.w-det');
+  if(WS.open[k]){it.classList.add('on');b.setAttribute('aria-expanded','true');if(!d){d=document.createElement('div');d.className='w-det';d.innerHTML=wMove(id);it.appendChild(d)}wFigs(d);wWire(d)}
+  else{it.classList.remove('on');b.setAttribute('aria-expanded','false');if(d)d.remove()}}});
+ (root||document).querySelectorAll('[data-print]').forEach(function(b){b.onclick=function(){wPrint([b.getAttribute('data-print')],'')}});
+ (root||document).querySelectorAll('[data-ro]').forEach(function(b){b.onclick=function(){WS.ro=b.getAttribute('data-ro');location.hash='#wellness/routines/'+WS.ro}});
+ (root||document).querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){location.hash=b.getAttribute('data-go')}})}
+/* practice */
+var WCOL={yoga:['morn','btwyoga','hipsy','shoulders','groundflow','moonlight','sunday','rise'],taichi:['ground','houses','stillness','center','celestial','release','tai20'],strength:['built','core','strongscrub','align','foundation','tall','stability','strength10'],reset:['pre','bath','houses','unwind','wrist2','neck2','feet5','stand5'],recovery:['leave','moon','chaos','recroom','lunar','still','sunday','restday']};
+var WORIG={yoga:'Yoga is a mind and body practice with historical origins in ancient Indian philosophy, and classical yoga includes spiritual and ethical teachings. Here we share only the gentle physical postures and breathing as general movement education, with respect for where they come from. Research reviews suggest yoga may help with some kinds of back pain and with stress, and results are modest and varied.',
+ taichi:'Tai chi began in China as a martial art and is now widely practiced for health. Qigong is a family of Chinese breathing and movement practices developed over a very long time, and tai chi done for health is considered a form of it. Traditional ideas such as qi are part of those traditions; here we offer the gentle movements as general education, and research suggests tai chi may help balance in some groups.',
+ strength:'Pilates was developed by Joseph Pilates in the early 20th century and was originally called Contrology. This section pairs Pilates-style control and breathing with simple functional strength. Public health guidance, for example from the NHS, recommends muscle-strengthening activity on at least two days a week for adults, and nothing here needs to be done every day.',
+ reset:'Ergonomics is the science of fitting the job to the worker. Agencies such as NIOSH and OSHA identify force, repetition, awkward postures and long static positions as risk factors for work-related musculoskeletal problems. Short movement breaks can feel good, but they do not replace sensible workloads, good tools and rest, and no stretch can promise to prevent injury.',
+ recovery:'Rest is part of the work. These practices are for winding down after a physical day: slow breathing, easy stretching and quiet. They are for comfort and relaxation, not treatment, and nothing here claims to heal, detoxify or treat any condition.'};
+function wPractice(){var c=WS.cat,C=WCATS.filter(function(x){return x.k===c})[0],b=$('#wbody');
+ var h='<div class="w-cats">'+WCATS.map(function(x){return'<button class="w-cat'+(x.k===c?' on':'')+'" data-c="'+x.k+'"><i>'+x.ic+'</i><b>'+x.n+'</b><span>'+x.s+'</span></button>'}).join('')+'</div>';
+ h+='<div class="w-panel"><p class="w-d">'+wEsc(C.d)+'</p><details class="w-or"><summary>Origins and respect</summary><p>'+wEsc(WORIG[c])+'</p></details>';
+ h+='<h3>Guided routines</h3><div class="w-ros">'+WCOL[c].map(wRoCard).join('')+'</div>';
+ var list=Object.keys(WM).filter(function(k){return C.test(WM[k])});
+ if(c==='reset'){
+  h+='<div class="w-sub">'+[['before','Before'],['during','During'],['after','After']].map(function(s){return'<button class="w-chip'+(WS.sub===s[0]?' on':'')+'" data-s="'+s[0]+'">'+s[1]+' cleaning</button>'}).join('')+'</div>';
+  var L=WS.sub==='before'?WBEFORE:WS.sub==='during'?WDURING:WAFTER;
+  h+='<p class="w-d">'+(WS.sub==='before'?'The Pre-Clean Warm-Up, about 5 to 7 minutes. Gentle movement helps the body shift from rest into physical work, and it can simply feel better.':WS.sub==='during'?'The Mid-Clean Reset, 1 to 3 minutes. Quick breaks between rooms or after a repetitive task.':'The Housekeeper’s Unwind, about 8 to 12 minutes. Seated and standing alternatives are listed in each movement.')+'</p>';
+  h+=L.map(function(i){return wRow(i,'r'+WS.sub)}).join('')+'<p class="w-d"><button class="w-b" data-go="#wellness/ergo">See ergonomics, hands, knees and feet</button></p>'}
+ else{h+='<h3>Movements</h3>'+list.map(function(i){return wRow(i,'c')}).join('')}
+ if(c==='recovery')h+=wEdu();
+ h+='<p class="w-btns"><button class="w-b" data-printcat="1">Print all '+(c==='reset'?'reset':'these')+' cards</button></p></div>';
+ b.innerHTML=h;
+ b.querySelectorAll('.w-cat').forEach(function(x){x.onclick=function(){WS.cat=x.getAttribute('data-c');wPractice()}});
+ b.querySelectorAll('[data-s]').forEach(function(x){x.onclick=function(){WS.sub=x.getAttribute('data-s');wPractice()}});
+ b.querySelectorAll('[data-printcat]').forEach(function(x){x.onclick=function(){wPrint(c==='reset'?(WS.sub==='before'?WBEFORE:WS.sub==='during'?WDURING:WAFTER):list,C.n)}});
+ wWire(b);wFigs(b);wSoundUI(b)}
+function wEdu(){return'<h3>Sleep, hydration and rest</h3><div class="w-edu"><p><b>Sleep.</b> A regular wind-down and a consistent bedtime can make sleep easier for many people. Dim the lights, put down the phone, and use a slow breathing practice. If sleep problems last, talk to a clinician.</p><p><b>Hydration.</b> Drink water regularly through a physical workday, and more when it is hot or you sweat a lot. You do not need to hit a perfect number. Keep a water bottle where you can see it.</p><p><b>Rest days.</b> Rest is not laziness. Gentle walking or stretching can be a nice rest-day option, and doing nothing is also fine.</p></div><h3>Optional ambient sounds</h3><div class="w-snd"><p class="w-d">Original, simple sounds made right in your browser. They are for comfort only and do not do anything medical.</p><button class="w-b" data-snd="rain">Rainfall</button> <button class="w-b" data-snd="ocean">Ocean swell</button> <button class="w-b" data-snd="star">Starlight pad</button> <button class="w-b" data-snd="off">Stop</button></div>'}
+/* routines */
+function wRoutines(arg){var b=$('#wbody');if(arg){var r=wRoById(arg);if(r)return wRoDetail(r)}
+ var F=WS.fil,areas=Object.keys(WAREAS);
+ var h='<details class="w-fil" open><summary>Filters</summary><div class="w-chips"><span>Time</span>'+[0,2,5,10,15,20].map(function(t){return'<button class="w-chip'+(F.time===t?' on':'')+'" data-f="time" data-v="'+t+'">'+(t?t+' min':'Any')+'</button>'}).join('')+'</div>'+
+ '<div class="w-chips"><span>When</span>'+[['','Any'],['b','Before'],['d','During'],['a','After'],['r','Rest day']].map(function(t){return'<button class="w-chip'+(F.when===t[0]?' on':'')+'" data-f="when" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'+
+ '<div class="w-chips"><span>Practice</span>'+[['','Any'],['yoga','Yoga'],['taichi','Tai Chi'],['qigong','Qigong'],['pilates','Pilates'],['strength','Strength'],['mobility','Mobility'],['relax','Relaxation']].map(function(t){return'<button class="w-chip'+(F.pr===t[0]?' on':'')+'" data-f="pr" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'+
+ '<div class="w-chips"><span>Body area</span><button class="w-chip'+(F.area===''?' on':'')+'" data-f="area" data-v="">Any</button>'+areas.map(function(a){return'<button class="w-chip'+(F.area===a?' on':'')+'" data-f="area" data-v="'+a+'">'+WAREAS[a]+'</button>'}).join('')+'</div>'+
+ '<div class="w-chips"><span>Position</span>'+[['','Any'],['seat','Seated'],['stand','Standing, no floor']].map(function(t){return'<button class="w-chip'+(F.pos===t[0]?' on':'')+'" data-f="pos" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'<button class="w-chip'+(F.eq?' on':'')+'" data-f="eq" data-v="'+(F.eq?0:1)+'">No equipment</button><span class="w-chip on" style="cursor:default">Beginner</span></div></details>';
+ var list=WR.filter(function(r){var t=wRoTags(r);
+  if(F.time&&Math.abs(r[2]-F.time)>(F.time<=5?1:3))return false;if(F.when&&r[3]!==F.when)return false;if(F.pr&&!t.pr[F.pr])return false;if(F.area&&!t.ar[F.area])return false;
+  if(F.pos==='seat'&&!t.seat)return false;if(F.pos==='stand'&&t.floor)return false;if(F.eq&&!t.eq)return false;return true}).sort(function(a,b){return a[2]-b[2]});
+ h+='<p class="w-d">'+list.length+' routine'+(list.length===1?'':'s')+'</p><div class="w-ros">'+(list.length?list.map(function(r){return wRoCard(r[0])}).join(''):'<p class="w-d">Nothing matches all of those filters. Try loosening one.</p>')+'</div>';
+ b.innerHTML=h;b.querySelectorAll('[data-f]').forEach(function(x){x.onclick=function(){var k=x.getAttribute('data-f'),v=x.getAttribute('data-v');F[k]=(k==='time'||k==='eq')?+v:v;wRoutines()}});wWire(b)}
+function wRoDetail(r){var b=$('#wbody'),sec=wRoSecs(r),t=wRoTags(r);
+ var h='<div class="w-panel"><p class="w-back"><a href="#wellness/routines">‹ All routines</a></p><h3>'+wEsc(r[1])+'</h3><p class="w-d">'+r[2]+' minutes · '+wWhen(r[3])+' · '+wEsc(r[4])+'</p><p class="w-d">'+(t.seat?'Every movement here has a seated option. ':'')+(t.eq?'No equipment needed. ':'')+(t.floor?'Includes floor work: choose a chair or bed alternative if the floor is uncomfortable.':'')+'</p>';
+ h+='<p class="w-btns"><a class="w-b fill" href="#wellness/play/'+r[0]+'">Start guided routine</a> <button class="w-b" data-printro="'+r[0]+'">Print routine</button></p><h3>In this routine</h3>'+r[5].map(function(i,k){return wRow(i,'ro'+r[0])}).join('')+'</div>';
+ b.innerHTML=h;b.querySelector('[data-printro]').onclick=function(){wPrint(r[5],r[1],r)};wWire(b);wFigs(b)}
+/* player */
+function wPlay(id){var r=wRoById(id);if(!r){location.hash='#wellness/routines';return}
+ if(WS.P&&WS.P.timer)clearInterval(WS.P.timer);
+ WS.P={r:r,i:0,left:0,paused:false,secs:wRoSecs(r),timer:null,reps:0};
+ app.innerHTML='<div class="wrap w-wrap"><p class="w-back"><a href="#wellness/routines/'+r[0]+'">‹ '+wEsc(r[1])+'</a></p><div class="w-panel" id="wplay"></div><p class="w-note">Move gently and only within a comfortable range. Stop if you feel pain, dizziness, numbness or tingling. This is general wellness education, not medical advice.</p></div>';
+ wPlayStep(0);try{window.scrollTo(0,0)}catch(e){}}
+function wBeep(){if(!WS.snd)return;try{var c=wCtx(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=660;g.gain.value=.0001;o.connect(g);g.connect(c.destination);var t=c.currentTime;g.gain.exponentialRampToValueAtTime(.12,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.start(t);o.stop(t+.55)}catch(e){}}
+function wPlayStep(i){var P=WS.P,r=P.r;if(P.timer)clearInterval(P.timer);
+ if(i>=r[5].length)return wPlayDone();if(i<0)i=0;P.i=i;P.reps=0;var id=r[5][i],m=WM[id];P.left=Math.min(P.secs,Math.max(20,m.ds||P.secs));P.left=P.secs;P.paused=false;
+ var pct=Math.round(i/r[5].length*100);
+ var h='<div class="w-prog"><i style="width:'+pct+'%"></i></div><p class="w-d">Move '+(i+1)+' of '+r[5].length+'</p><h3>'+wEsc(m.n)+'</h3><div class="w-figwrap"><div class="w-fig" data-m="'+id+'"></div><div class="w-cap"></div></div>'+
+ '<div class="w-timer"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" class="w-tr0"/><circle cx="30" cy="30" r="26" class="w-tr1" id="wring"/></svg><b id="wleft">'+P.left+'</b></div>'+
+ '<div class="w-ctl"><button class="w-b" id="wback" aria-label="Previous">⏮</button><button class="w-b fill" id="wpause">Pause</button><button class="w-b" id="wskip" aria-label="Next">⏭</button><button class="w-b" id="wrest">Restart</button></div>'+
+ '<p class="w-meta"><b>'+wEsc(m.dose)+'</b></p><p><b>Breathe:</b> '+wEsc(m.br)+'</p><div class="w-ctl"><button class="w-b" id="wrep">Rep count: <span id="wrc">0</span> +1</button><button class="w-b'+(WS.snd?' fill':'')+'" id="wsnd">Sound cues: '+(WS.snd?'on':'off')+'</button></div>'+
+ '<details open><summary>Steps</summary><ol>'+m.st.map(function(s){return'<li>'+wEsc(s)+'</li>'}).join('')+'</ol></details><details><summary>Seated, standing and other options</summary><p>'+wEsc(m.mod)+'</p></details><details><summary>Safety</summary><p>'+wEsc(m.sf)+'</p></details>';
+ $('#wplay').innerHTML=h;wFigs($('#wplay'));wBeep();
+ $('#wpause').onclick=function(){P.paused=!P.paused;this.textContent=P.paused?'Resume':'Pause'};
+ $('#wskip').onclick=function(){wPlayStep(P.i+1)};$('#wback').onclick=function(){wPlayStep(P.i-1)};$('#wrest').onclick=function(){wPlayStep(P.i)};
+ $('#wrep').onclick=function(){P.reps++;$('#wrc').textContent=P.reps};$('#wsnd').onclick=function(){WS.snd=!WS.snd;this.textContent='Sound cues: '+(WS.snd?'on':'off');this.classList.toggle('fill',WS.snd);if(WS.snd)wBeep()};
+ var ring=$('#wring'),C=2*Math.PI*26;ring.style.strokeDasharray=C;ring.style.strokeDashoffset=0;var total=P.left;
+ P.timer=setInterval(function(){if(P.paused)return;if(!$('#wleft')){clearInterval(P.timer);return}P.left--;$('#wleft').textContent=Math.max(0,P.left);ring.style.strokeDashoffset=C*(1-P.left/total);if(P.left<=0){clearInterval(P.timer);wPlayStep(P.i+1)}},1000)}
+function wPlayDone(){var P=WS.P,r=P.r;$('#wplay').innerHTML='<div class="w-prog"><i style="width:100%"></i></div><h3>You did something kind for your body.</h3><p class="w-d">'+wEsc(r[1])+' is complete. Take a slow breath. There is no score and nothing to catch up on.</p><p class="w-btns"><button class="w-b fill" id="wlog">Log it in my private journal</button> <a class="w-b" href="#wellness/routines">More routines</a></p><p class="w-d" id="wlogm"></p>';
+ $('#wlog').onclick=function(){var o=wLoad(),d=wDay(o,wToday());d.r.push(r[0]);var ok=wSave(o);$('#wlogm').textContent=ok?'Saved in this browser only.':'Could not save here. That is okay.'}}
+/* body map */
+function wBodySvg(view){var gold='#FFD98A';
+ var sil='<g stroke="'+gold+'" stroke-width="1" fill="rgba(70,40,150,.35)" stroke-linejoin="round"><ellipse cx="100" cy="34" rx="17" ry="21"/><path d="M92 54h16v14H92z"/><path d="M66 76Q100 66 134 76L128 188Q100 202 72 188Z"/><g fill="none" stroke-linecap="round"><path d="M66 78Q44 120 40 200M134 78Q156 120 160 200M84 190L78 396M116 190L122 396" stroke="'+gold+'" stroke-width="15"/><path d="M66 78Q44 120 40 200M134 78Q156 120 160 200M84 190L78 396M116 190L122 396" stroke="#2c1a6e" stroke-width="13"/></g></g><g fill="none" stroke="'+gold+'" stroke-width=".4" opacity=".4"><circle cx="100" cy="150" r="60"/><circle cx="100" cy="150" r="104"/><circle cx="62" cy="150" r="42"/><circle cx="138" cy="150" r="42"/><circle cx="100" cy="98" r="42"/><circle cx="100" cy="202" r="42"/></g>';
+ var F=[['jaw',100,50],['neck',100,66],['shoulders',66,84],['shoulders',134,84],['elbows',46,150],['elbows',154,150],['wrists',40,206],['wrists',160,206],['hands',36,226],['hands',164,226],['hips',84,186],['hips',116,186],['knees',80,290],['knees',120,290],['ankles',78,372],['ankles',122,372],['feet',76,394],['feet',124,394]];
+ var B=[['neck',100,66],['shoulders',66,84],['shoulders',134,84],['upperback',100,104],['lowerback',100,158],['glutes',86,206],['glutes',114,206],['calves',80,330],['calves',120,330],['ankles',78,372],['ankles',122,372]];
+ var pts=view==='back'?B:F;return'<svg viewBox="0 0 200 420" class="w-bsvg" role="group" aria-label="Interactive body map, '+view+' view">'+sil+pts.map(function(p){return'<g class="w-hot" data-a="'+p[0]+'" tabindex="0" role="button" aria-label="'+WAREAS[p[0]]+'"><circle cx="'+p[1]+'" cy="'+p[2]+'" r="10" class="w-hh"/><circle cx="'+p[1]+'" cy="'+p[2]+'" r="3.4" fill="'+gold+'"/></g>'}).join('')+'</svg>'}
+function wBody(arg){var b=$('#wbody'),view=WS.view||'front',sel=WS.area||'';
+ var h='<div class="w-panel"><h3>Where Are You Feeling It Today?</h3><p class="w-d">Tap an area to see general, educational ideas. This is not a diagnosis or treatment.</p><div class="w-sub"><button class="w-chip'+(view==='front'?' on':'')+'" data-v="front">Front</button><button class="w-chip'+(view==='back'?' on':'')+'" data-v="back">Back</button></div><div class="w-bmap">'+wBodySvg(view)+'</div><div class="w-chips">'+Object.keys(WAREAS).map(function(a){return'<button class="w-chip'+(sel===a?' on':'')+'" data-a="'+a+'">'+WAREAS[a]+'</button>'}).join('')+'</div><div id="warea"></div></div>';
+ b.innerHTML=h;
+ function pick(a){WS.area=a;b.querySelectorAll('[data-a]').forEach(function(x){if(x.tagName==='BUTTON')x.classList.toggle('on',x.getAttribute('data-a')===a)});b.querySelectorAll('.w-hot').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-a')===a)});$('#warea').innerHTML=wAreaHTML(a);wWire($('#warea'))}
+ b.querySelectorAll('[data-a]').forEach(function(x){x.onclick=function(){pick(x.getAttribute('data-a'))};x.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(x.getAttribute('data-a'))}}});
+ b.querySelectorAll('[data-v]').forEach(function(x){x.onclick=function(){WS.view=x.getAttribute('data-v');wBody()}});
+ if(sel)pick(sel)}
+function wAreaHTML(a){var d=WBODY[a];if(!d)return'';var g=function(t,l){return l.length?'<h4>'+t+'</h4>'+l.map(function(i){return wRow(i,'ba'+a)}).join(''):''};
+ return'<div class="w-area"><h3>'+WAREAS[a]+'</h3><h4>Muscles and joints</h4><p>'+wEsc(d.m)+'</p><h4>Housekeeping movements that place demands here</h4><p>'+wEsc(d.dem)+'</p>'+g('General mobility and gentle stretches',d.mob)+g('Appropriate strengthening',d.str)+g('Yoga poses',d.yoga)+g('Pilates exercises',d.pil)+g('Tai chi or qigong',d.tc)+'<h4>Ergonomic suggestions</h4><ul>'+d.erg.map(function(e){return'<li>'+wEsc(e)+'</li>'}).join('')+'</ul><h4>Safety and when to seek care</h4><p>'+wEsc(d.care)+' Stop any movement that increases pain, and ask a clinician about injuries or symptoms that last.</p></div>'}
+/* ergonomics */
+function wErgo(){var b=$('#wbody');
+ var h='<div class="w-panel"><h3>Scrub Smarter, Not Harder</h3><p class="w-d">Ergonomics means fitting the job to the person. NIOSH and OSHA point to force, repetition, awkward postures and long static positions as the main risk factors, so the biggest wins are usually in your tools, your workload, how you set up the task and how much recovery you get. No posture or exercise can promise to remove every risk of injury.</p>';
+ h+=WERGO.map(function(e,i){var open=WS.open['eg'+i];return'<div class="w-item'+(open?' on':'')+'"><button class="w-row" data-eg="'+i+'" aria-expanded="'+(open?'true':'false')+'"><span>'+wEsc(e[0])+'</span><i>+</i></button>'+(open?'<div class="w-det"><div class="w-pair"><div><div class="w-fgs" data-p="'+e[4]+'"></div><b class="ok">Easier on the body</b><p>'+wEsc(e[1])+'</p></div><div><div class="w-fgs" data-p="'+e[5]+'"></div><b class="hi">Higher strain</b><p>'+wEsc(e[2])+'</p></div></div><p><b>Tip:</b> '+wEsc(e[3])+'</p></div>':'')+'</div>'}).join('');
+ h+='<h3>The Cleaning Lady’s Hands</h3><div class="w-edu"><p>Gentle moves: <a href="#wellness/routines/wrist2">Two-Minute Wrist Rescue</a>, wrist circles, finger extensions, forearm stretches, grip relaxation and the hand recovery practice. Tendon-gliding exercises are best learned from a hand therapist.</p><p><b>Skin and gloves.</b> Choose well-fitting gloves with some grip that are not too tight, change them if they get wet inside, and moisturize after work. Cracked, itchy or red skin that does not settle is worth a clinician’s check.</p><p><b>Tools.</b> Larger, cushioned handles can ask for less gripping force. Keep the wrist straight when you scrub.</p><p><b>See a clinician</b> for persistent pain, numbness or tingling, night symptoms, or a weakening grip.</p></div>';
+ h+='<h3>Happy Knees &amp; Tired Feet</h3><div class="w-edu"><p><b>Kneeling.</b> Use good knee pads or a thick pad, alternate between kneeling and standing, or use a low stool or long-handled tools.</p><p><b>Footwear.</b> Choose supportive shoes with a grip that fit well, replace them when worn, and consider an anti-fatigue mat where you stand a lot.</p><p><b>Recovery.</b> Elevate the feet when you can: <a href="#wellness/routines/feet5">Five-Minute Tired Feet</a>, supported squats and heel raises are good places to start.</p></div></div>';
+ b.innerHTML=h;
+ b.querySelectorAll('[data-eg]').forEach(function(x){x.onclick=function(){var k='eg'+x.getAttribute('data-eg');WS.open[k]=!WS.open[k];wErgo()}});
+ b.querySelectorAll('.w-fgs').forEach(function(el){el.innerHTML=WF.svg(WP[el.getAttribute('data-p')])})}
+/* breathing */
+var WPAT={gentle:['Gentle 4 in, 6 out',4,6],even:['Even 5 in, 5 out',5,5],long:['Long exhale 4 in, 8 out',4,8]};
+function wBreathe(){var b=$('#wbody');
+ var petals='';for(var i=0;i<8;i++)petals+='<ellipse cx="0" cy="-26" rx="12" ry="26" transform="rotate('+i*45+')"/>';
+ b.innerHTML='<div class="w-panel"><h3>The Celestial Breath</h3><p class="w-d">Breathe with the glowing orb. There is no breath-holding and no wrong way. If you feel lightheaded, return to ordinary breathing.</p><div class="w-orb"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g id="worb"><circle r="50" fill="rgba(120,80,255,.22)" stroke="#FFD98A" stroke-width=".8"/><g fill="rgba(255,217,138,.10)" stroke="#FFD98A" stroke-width=".5">'+petals+'</g><circle r="20" fill="rgba(255,233,184,.35)"/></g></svg><div class="w-ot" id="wot">Ready</div></div><div class="w-chips"><span>Pattern</span>'+Object.keys(WPAT).map(function(k){return'<button class="w-chip'+((WS.pat||'gentle')===k?' on':'')+'" data-pat="'+k+'">'+WPAT[k][0]+'</button>'}).join('')+'</div><div class="w-chips"><span>Pace</span><input type="range" id="wpace" min="70" max="160" value="'+(WS.pace||100)+'" aria-label="Breathing pace"><em id="wpl"></em></div><p class="w-btns"><button class="w-b fill" id="wgo">Begin</button></p><h3>Ambient sounds</h3><div class="w-snd"><button class="w-b" data-snd="rain">Rainfall</button> <button class="w-b" data-snd="ocean">Ocean swell</button> <button class="w-b" data-snd="star">Starlight pad</button> <button class="w-b" data-snd="off">Stop</button></div></div>';
+ function lab(){$('#wpl').textContent=(WS.pace||100)+'% length'}lab();
+ b.querySelectorAll('[data-pat]').forEach(function(x){x.onclick=function(){WS.pat=x.getAttribute('data-pat');wBreathe()}});
+ $('#wpace').oninput=function(){WS.pace=+this.value;lab()};
+ $('#wgo').onclick=function(){if(WS.orb){wOrbStop();this.textContent='Begin';return}this.textContent='Stop';wOrbStart()};wSoundUI(b)}
+function wOrbStop(){if(WS.orb)cancelAnimationFrame(WS.orb);WS.orb=null;var t=$('#wot');if(t)t.textContent='Ready';var o=$('#worb');if(o)o.setAttribute('transform','scale(.7)')}
+function wOrbStart(){var P=WPAT[WS.pat||'gentle'],k=(WS.pace||100)/100,tin=P[1]*k,tout=P[2]*k,tot=tin+tout,t0=null,o=$('#worb'),tx=$('#wot');
+ function f(ts){if(!$('#worb')){WS.orb=null;return}if(!t0)t0=ts;var e=((ts-t0)/1000)%tot,s,lbl;
+  if(e<tin){var x=e/tin;s=.55+.45*(x*x*(3-2*x));lbl='Breathe in'}else{var y=(e-tin)/tout;s=1-.45*(y*y*(3-2*y));lbl='Breathe out'}
+  o.setAttribute('transform','scale('+s.toFixed(3)+')');if(tx.textContent!==lbl)tx.textContent=lbl;WS.orb=requestAnimationFrame(f)}
+ WS.orb=requestAnimationFrame(f)}
+/* sounds */
+function wCtx(){if(!WS.ac){var C=window.AudioContext||window.webkitAudioContext;WS.ac=new C()}if(WS.ac.state==='suspended')WS.ac.resume();return WS.ac}
+function wNoise(c,sec){var n=c.sampleRate*sec,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0),l=0;for(var i=0;i<n;i++){var w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=(w*.5+l*3.5)*.5}return b}
+function wSoundStop(){if(WS.au){try{WS.au.nodes.forEach(function(n){try{n.stop&&n.stop()}catch(e){}try{n.disconnect()}catch(e){}})}catch(e){}WS.au=null}}
+function wSoundPlay(kind){wSoundStop();if(kind==='off')return;var c=wCtx(),nodes=[],out=c.createGain();out.gain.value=.0001;out.connect(c.destination);out.gain.exponentialRampToValueAtTime(.5,c.currentTime+2);nodes.push(out);
+ function src(){var s=c.createBufferSource();s.buffer=wNoise(c,4);s.loop=true;nodes.push(s);return s}
+ if(kind==='rain'){var s=src(),hp=c.createBiquadFilter(),lp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;lp.type='lowpass';lp.frequency.value=7000;s.connect(hp);hp.connect(lp);lp.connect(out);s.start();nodes.push(hp,lp)}
+ else if(kind==='ocean'){var s2=src(),lp2=c.createBiquadFilter(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();lp2.type='lowpass';lp2.frequency.value=700;g.gain.value=.5;lfo.frequency.value=.09;lg.gain.value=.4;lfo.connect(lg);lg.connect(g.gain);s2.connect(lp2);lp2.connect(g);g.connect(out);s2.start();lfo.start();nodes.push(lp2,g,lfo,lg)}
+ else{[220,277.18,329.63,440].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain(),lf=c.createOscillator(),lg=c.createGain();o.type='sine';o.frequency.value=f;o.detune.value=(i-1.5)*4;g.gain.value=.08;lf.frequency.value=.05+i*.03;lg.gain.value=.05;lf.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(out);o.start();lf.start();nodes.push(o,g,lf,lg)})}
+ WS.au={nodes:nodes,kind:kind}}
+function wSoundUI(root){(root||document).querySelectorAll('[data-snd]').forEach(function(b){b.onclick=function(){try{wSoundPlay(b.getAttribute('data-snd'))}catch(e){}}})}
+/* today */
+function wTodayTab(){var b=$('#wbody'),d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),pool=Object.keys(WM).filter(function(k){return WM[k].c!=='recovery'||WM[k].ds<=100}),id=pool[doy%pool.length];
+ var h='<div class="w-panel"><h3>Daily Stellar Movement</h3><p class="w-d">One gentle movement for today.</p><div class="w-det on">'+wMove(id)+'</div><h3>The Stellar Wellness Oracle</h3><p class="w-d">Choose a card. A gentle suggestion for today, with nothing to prove.</p><div class="w-cards">'+[0,1,2].map(function(i){return'<button class="w-card" data-c="'+i+'" aria-label="Face-down card"><span>✦</span></button>'}).join('')+'</div><p class="w-d" id="wor"></p><h3>The Stellar Hourglass</h3><p class="w-d">A quiet timer for a movement break or a rest.</p><div class="w-chips">'+[2,5,10,15,20].map(function(m){return'<button class="w-chip" data-hg="'+m+'">'+m+' min</button>'}).join('')+'</div><div class="w-timer big"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" class="w-tr0"/><circle cx="30" cy="30" r="26" class="w-tr1" id="hgring"/></svg><b id="hgt">0:00</b></div><p class="w-btns"><button class="w-b" id="hgstop">Stop</button></p></div>';
+ b.innerHTML=h;wWire(b);wFigs(b);
+ b.querySelectorAll('.w-card').forEach(function(x){x.onclick=function(){var c=WORACLE[Math.floor(Math.random()*WORACLE.length)];b.querySelectorAll('.w-card').forEach(function(y){y.classList.remove('on')});x.classList.add('on');x.innerHTML='<span>☾</span>';$('#wor').innerHTML='<b>'+wEsc(c[0])+'.</b> '+wEsc(c[1])}});
+ var tm=null;function stop(){if(tm)clearInterval(tm);tm=null}
+ b.querySelectorAll('[data-hg]').forEach(function(x){x.onclick=function(){stop();var tot=+x.getAttribute('data-hg')*60,left=tot,r=$('#hgring'),C=2*Math.PI*26;r.style.strokeDasharray=C;function upd(){$('#hgt').textContent=Math.floor(left/60)+':'+('0'+(left%60)).slice(-2);r.style.strokeDashoffset=C*(1-left/tot)}upd();
+  tm=setInterval(function(){if(!$('#hgt')){stop();return}left--;upd();if(left<=0){stop();$('#hgt').textContent='Done';WS.snd=true;wBeep();WS.snd=false}},1000)}});
+ $('#hgstop').onclick=function(){stop();$('#hgt').textContent='0:00'}}
+/* journal + reminders */
+function wJournal(){var b=$('#wbody'),o=wLoad(),d=wDay(o,wToday()),mon=wToday().slice(0,7),n=0,rest=0;
+ Object.keys(o.days||{}).forEach(function(k){if(k.indexOf(mon)===0){if((o.days[k].r||[]).length)n++;if(o.days[k].rest)rest++}});
+ var h='<div class="w-panel"><h3>The Stellar Wellness Journal</h3><p class="w-d">Private, optional and kind. It stays only in this browser on this device, nothing is sent anywhere, and there are no streaks, scores or goals you can fail.</p>'+
+ '<h4>Energy today</h4><div class="w-chips">'+[1,2,3,4,5].map(function(i){return'<button class="w-chip'+(d.e===i?' on':'')+'" data-e="'+i+'">'+['Low','Easing','Okay','Good','Bright'][i-1]+'</button>'}).join('')+'</div>'+
+ '<h4>Where I felt tension</h4><div class="w-chips">'+Object.keys(WAREAS).map(function(a){return'<button class="w-chip'+((d.t||[]).indexOf(a)>-1?' on':'')+'" data-t="'+a+'">'+WAREAS[a]+'</button>'}).join('')+'</div>'+
+ '<h4>Water</h4><p class="w-btns"><button class="w-b" data-w="-1">−</button> <b>'+(d.w||0)+' glass'+(d.w===1?'':'es')+'</b> <button class="w-b" data-w="1">+</button></p>'+
+ '<h4>Rest</h4><p><button class="w-chip'+(d.rest?' on':'')+'" data-rest="1">Today is a rest day</button></p>'+
+ '<h4>A wellness goal in my own words</h4><textarea id="wgoal" rows="2" maxlength="200" placeholder="For example: stretch my hands after bathrooms">'+wEsc(o.goal||'')+'</textarea>'+
+ '<h4>Routines I have done today</h4><p class="w-d">'+((d.r||[]).length?d.r.map(function(r){var x=wRoById(r);return wEsc(x?x[1]:r)}).join(', '):'Log one from any guided routine when you finish.')+'</p>'+
+ '<p class="w-d">'+(n?'This month you moved on '+n+' day'+(n===1?'':'s')+(rest?' and rested on '+rest:'')+'. That is plenty.':'Nothing to show yet, and that is fine.')+'</p><p class="w-btns"><button class="w-b" id="wclear">Erase my journal</button></p>'+
+ '<h3>Optional daily movement reminder</h3><p class="w-d">Websites cannot reliably send reminders while closed, so this makes a calendar reminder file you can add to your phone’s calendar. It repeats on its own.</p><div class="w-chips"><span>Time</span><input type="time" id="rt" value="07:30"></div><div class="w-chips"><span>Days</span><button class="w-chip on" data-rd="d">Every day</button><button class="w-chip" data-rd="w">Weekdays</button></div><div class="w-chips"><span>Note</span><input type="text" id="rm" maxlength="60" value="Stellar movement break"></div><p class="w-btns"><button class="w-b fill" id="rgo">Download reminder (.ics)</button></p></div>';
+ b.innerHTML=h;
+ function save(){wSave(o)}
+ b.querySelectorAll('[data-e]').forEach(function(x){x.onclick=function(){d.e=d.e===+x.getAttribute('data-e')?0:+x.getAttribute('data-e');save();wJournal()}});
+ b.querySelectorAll('[data-t]').forEach(function(x){x.onclick=function(){var a=x.getAttribute('data-t'),i=d.t.indexOf(a);if(i>-1)d.t.splice(i,1);else d.t.push(a);save();wJournal()}});
+ b.querySelectorAll('[data-w]').forEach(function(x){x.onclick=function(){d.w=Math.max(0,(d.w||0)+(+x.getAttribute('data-w')));save();wJournal()}});
+ b.querySelector('[data-rest]').onclick=function(){d.rest=d.rest?0:1;save();wJournal()};
+ $('#wgoal').onchange=function(){o.goal=this.value;save()};
+ $('#wclear').onclick=function(){if(confirm('Erase everything in your wellness journal on this device?')){try{localStorage.removeItem('stellar_well')}catch(e){}wJournal()}};
+ var rd='d';b.querySelectorAll('[data-rd]').forEach(function(x){x.onclick=function(){rd=x.getAttribute('data-rd');b.querySelectorAll('[data-rd]').forEach(function(y){y.classList.toggle('on',y===x)})}});
+ $('#rgo').onclick=function(){var t=($('#rt').value||'07:30').split(':'),dt=new Date(),ymd=dt.getFullYear()+('0'+(dt.getMonth()+1)).slice(-2)+('0'+dt.getDate()).slice(-2),hm=t[0]+t[1]+'00',msg=($('#rm').value||'Stellar movement break').replace(/[\r\n,;]/g,' ');
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//StellarClean//Stellar Wellness//EN','BEGIN:VEVENT','UID:wellness-'+Date.now()+'@stellarcleanmi.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+ymd+'T'+hm,'DURATION:PT10M','RRULE:FREQ=DAILY'+(rd==='w'?';BYDAY=MO,TU,WE,TH,FR':''),'SUMMARY:'+msg,'DESCRIPTION:Open stellarcleanmi.com#wellness for a gentle movement.','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+msg,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='stellar-wellness-reminder.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}}
+/* sources */
+function wAbout(){$('#wbody').innerHTML='<div class="w-panel"><h3>Sources and safety</h3><p class="w-d">These movements are common, gentle exercises described in general terms. We checked the general guidance and research summaries below. We did not invent medical benefits, and research summaries about yoga and tai chi are modest and varied. Exercise descriptions are not individualized instruction.</p><ul class="w-src2">'+WSRC.map(function(s){return'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+wEsc(s[0])+'</a></li>'}).join('')+'</ul><h4>What this is and is not</h4><p>Stellar Wellness offers general wellness education. It does not diagnose, treat or prevent any condition. It is not licensed physical therapy, and stretching or exercise alone does not guarantee that you will avoid injury. Sensible workloads, good tools, rest and recovery matter most.</p><h4>Review status</h4><p>The exercise instructions and the simplified guide figures have not yet been reviewed by a licensed physical therapist or qualified movement instructor. Treat them as an educational draft.</p><h4>Stop and get help</h4><p>Stop if you feel pain, dizziness, numbness or tingling. See a clinician for existing injuries, symptoms that last, or medical conditions. In an emergency, call 911.</p></div>'}
+/* print */
+function wPrint(ids,title,ro){var h='';ids.forEach(function(id){var m=WM[id];if(!m)return;
+  h+='<section class="pc"><div class="pch"><b>StellarClean Housekeeping</b><span>Ascend Beyond Clean</span></div><h2>'+wEsc(m.n)+'</h2><p class="pm">'+wEsc(m.dose)+' · '+(m.pos==='floor'?'Floor':m.pos==='seat'?'Seated':'Standing')+'</p><div class="pf">'+WF.svg(WP[m.f[0]])+(m.f.length>1?WF.svg(WP[m.f[m.f.length>2?1:1]]):'')+'</div><p class="pm">Left: '+wEsc(m.cap[0])+(m.cap[1]?' · Right: '+wEsc(m.cap[1]):'')+'. Simplified guide figure.</p><ol>'+m.st.map(function(s){return'<li>'+wEsc(s)+'</li>'}).join('')+'</ol><p><b>Breathing.</b> '+wEsc(m.br)+'</p><p><b>Muscles.</b> '+wEsc(m.mu)+'</p><p><b>Modifications.</b> '+wEsc(m.mod)+'</p><p><b>Safety.</b> '+wEsc(m.sf)+' Stop with pain, dizziness, numbness or tingling.</p><div class="pfoot">StellarCleanMI.com · 517-201-2027 · Bonded &amp; Insured<br>General wellness education, not medical advice or physical therapy.</div></section>'});
+ var box=document.getElementById('pcard');if(box)box.remove();box=document.createElement('div');box.id='pcard';box.innerHTML=h;document.body.appendChild(box);document.body.classList.add('wprint');
+ function done(){document.body.classList.remove('wprint');var x=document.getElementById('pcard');if(x)x.remove();window.removeEventListener('afterprint',done)}
+ window.addEventListener('afterprint',done);setTimeout(function(){try{window.print()}catch(e){done()}},60)}
+
+/*WELL:END*/
 /* ---- navigation ---- */
 var NAV=[['home','Home'],['services','Services'],['quote','Get a Quote'],['gallery','Gallery'],['c-horoscope','Horoscope'],['calendar','Calendar'],['almanac','Almanac'],['meet','Meet Tayla']];
 var MENU=[['The Sky',[['c-horoscope','Today’s Horoscope'],['calendar','The Celestial Calendar']]],['The Stellar Almanac',D.cats.filter(function(c){return c.id!=='horoscope'}).map(function(c){return['c-'+c.id,c.name.replace('The StellarClean ','').replace(/^The /,'')]}).concat([['oracle','The Housekeeping Oracle'],['minimum','The Bare Minimum Button'],['myth','Myth or Magick?'],['stains','The Stellar Stain Library'],['corners','The Forgotten Corners'],['stars','Constellations of Clean'],['glove','The White Glove Test'],['arcade','The StellarClean Arcade'],['notes','A Letter From Your Cleaning Lady'],['wish','The Stellar Wish Jar'],['arts','The Lost Domestic Arts'],['hourglass','The Celestial Hourglass'],['nothing','The Art of Doing Nothing'],['cabinet','The Cosmic Cabinet'],['anatomy','The Anatomy of a Mess'],['build','Build Your Clean'],['library','Search the Library'],['checklists','Checklists'],['saved','Saved Articles']])],['StellarClean',[['services','Services'],['meet','Meet Tayla'],['gallery','Gallery'],['gift','Gift Certificates'],['falling-star','Catch a Falling Star'],['quote','Request a Quote'],['about','About the Almanac']]]];
@@ -1606,7 +2509,7 @@ function setNav(key){$$('#nav a').forEach(function(a){var on=a.getAttribute('dat
 function route(){var r=(location.hash||'#home').slice(1)||'home',key=navKey(r),mm;
  if(r==='home')home();else if(r==='horoscope')catPage('horoscope');else if(r==='c-dear'||r==='ask')dearPage();else if(r.indexOf('c-')===0&&CAT[r.slice(2)])catPage(r.slice(2));else if(r.indexOf('a-')===0)artPage(r.slice(2));
  else if(r==='library')libPage();else if(r==='checklists')ckPage();else if(r==='saved')savedPage();else if(r==='ask')askPage();else if(r==='about')aboutPage();else if(r==='almanac')almanacPage();
- else if(r==='services')svcList();else if(r.indexOf('s-')===0&&SV[r.slice(2)])svcPage(r.slice(2));else if(r==='meet')meetPage();else if(r==='gallery'||r.indexOf('gallery/')===0)galleryPage(r.indexOf('/')>0?r.split('/')[1]:'');else if(r==='gift')giftPage();else if(r==='oracle')oraclePage();else if(r==='minimum')bareMinPage();else if(r==='myth')mythPage();else if(r==='stains')stainPage();else if(r==='corners')cornersPage();else if(r==='stars')conPage();else if(r==='glove')glovePage();else if(r==='arcade')arcadePage();else if(r==='notes')notesPage();else if(r==='wish')wishPage();else if(r==='arts')artsPage();else if(r==='hourglass')hourPage();else if(r==='nothing')restPage();else if(r==='cabinet')cabPage();else if(r==='anatomy')anaPage();else if(r.indexOf('play-')===0)arcGame(r.slice(5));else if(r==='build')buildPage();else if(r==='falling-star')fallingPage();else if(r==='quote')quotePage();
+ else if(r==='services')svcList();else if(r.indexOf('s-')===0&&SV[r.slice(2)])svcPage(r.slice(2));else if(r==='meet')meetPage();else if(r==='gallery'||r.indexOf('gallery/')===0)galleryPage(r.indexOf('/')>0?r.split('/')[1]:'');else if(r==='gift')giftPage();else if(r==='oracle')oraclePage();else if(r==='minimum')bareMinPage();else if(r==='myth')mythPage();else if(r==='stains')stainPage();else if(r==='corners')cornersPage();else if(r==='stars')conPage();else if(r==='glove')glovePage();else if(r==='arcade')arcadePage();else if(r==='notes')notesPage();else if(r==='wish')wishPage();else if(r==='arts')artsPage();else if(r==='hourglass')hourPage();else if(r==='nothing')restPage();else if(r==='cabinet')cabPage();else if(r==='anatomy')anaPage();else if(r==='wellness'||r.indexOf('wellness/')===0){var wp=r.split('/');wellPage(wp[1]||'',wp[2]||'')}else if(r.indexOf('play-')===0)arcGame(r.slice(5));else if(r==='build')buildPage();else if(r==='falling-star')fallingPage();else if(r==='quote')quotePage();
  else if(r.indexOf('calendar')===0){calE='';calPage((r.split('/')[1])||'')}else if(r.indexOf('e-')===0&&EVBY[r.slice(2)])calPage(null,r.slice(2));
  else if(mm=r.match(/^h-(\d{4}-\d{2}-\d{2})(?:-([A-Za-z]+))?$/)){hdate=mm[1];if(mm[2]){hsign=mm[2];sset('hsign',hsign)}catPage('horoscope')}
  else{home();key='home'}
