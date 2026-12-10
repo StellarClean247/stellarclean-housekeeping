@@ -814,6 +814,9 @@ body:before,body:after{display:none!important}
 
 .hgs{display:block;width:120px;margin:10px auto 0}.hgt{text-align:center;font:600 30px var(--serif);color:#FFF3D6;margin:4px 0 8px}
 .rsc{width:150px;height:150px;border-radius:50%;margin:10px auto;display:flex;align-items:center;justify-content:center;border:1px solid #FFD98A;background:radial-gradient(circle,rgba(159,232,196,.3),rgba(22,14,66,.8));font:600 17px var(--serif);color:#FFF3D6;text-align:center}.rsc.go{animation:rsb 10s ease-in-out infinite}@keyframes rsb{0%,100%{transform:scale(.8)}50%{transform:scale(1.1)}}@media(prefers-reduced-motion:reduce){.rsc.go{animation:none}}
+.rfl{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,217,138,.3)}
+.rfq{font:italic 500 22px/1.55 var(--serif);color:#FFF3D6;text-align:center;margin:16px 4px 10px;animation:scrup .7s ease both}
+.rfo{display:block;color:#FFD98A;font-style:normal;font-size:13px;letter-spacing:.6em;margin:10px 0;text-shadow:0 0 8px rgba(255,217,138,.8)}
 .rsl{list-style:none;margin:10px 0 0;padding:0;text-align:left}.rsl li{font:500 16px/1.5 var(--serif);color:#FFF3D6;margin:0 0 8px;padding-left:18px;position:relative}.rsl li:before{content:'\2726';position:absolute;left:0;color:#FFD98A;font-size:12px;top:3px}
 .cbg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.cbd{height:64px;border-radius:8px;border:1px solid #FFD98A;background:linear-gradient(#5a3a8a,#2a1a55);position:relative;cursor:pointer;padding:0}.cbk{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(circle,#FFF3D6,#C49A4A);box-shadow:0 0 6px rgba(255,217,138,.7)}.cbd.seen{background:linear-gradient(#2a1a55,#120a35)}.cbd.on{box-shadow:0 0 0 2px #FFF3D6}
 .apw{position:relative;max-width:380px;margin:16px auto 4px;padding-top:0}
@@ -1480,9 +1483,71 @@ function hourPage(){var tmr=null,tot=0,end=0;
  function begin(mins,b){$$('#hgp button').forEach(function(x){x.classList.toggle('fill',x===b)});if(tmr)clearInterval(tmr);tot=mins*60000;end=Date.now()+tot;$('#hsf').setAttribute('opacity','.8');$('#hgx').innerHTML='<div class="orbt"><button class="btn" id="hgs">Stop</button></div><p class="m" style="text-align:center">Today’s idea: '+esc(BMT[Math.floor(Math.random()*BMT.length)])+'</p>';$('#hgs').onclick=function(){clearInterval(tmr);$('#hsf').setAttribute('opacity','0');$('#hgx').innerHTML='';$('#hgt').textContent='Paused. Choose a time to begin again.'};
   tmr=setInterval(function(){if(!$('#hgt')){clearInterval(tmr);return}var r=end-Date.now();setSand(Math.max(0,r/tot));$('#hgt').textContent=fmt(r);if(r<=0){clearInterval(tmr);$('#hsf').setAttribute('opacity','0');$('#hgt').textContent='Time';$('#hgx').innerHTML='<p class="nlt">Whatever you finished is enough. Take a breath, drink some water, and be proud.</p><div class="orbt">'+arcShare('I cleaned for a few minutes with the Celestial Hourglass from StellarClean.')+'</div>';arcWire();chime()}},250)}
  $$('#hgp button').forEach(function(b){b.onclick=function(){begin(+b.getAttribute('data-m'),b)}});$('#hgg2').onclick=function(){var v=+$('#hgi').value;if(!(v>=0.5&&v<=12)){$('#hgt').textContent='Enter 0.5 to 12 hours';return}begin(Math.round(v*60),null)}}
-function restPage(){var on=0;
- arcShell('The Art of Doing Nothing','A little corner to remind you that resting is allowed, too.','<div class="rsc" id="rsc"><span id="rst">Ready</span></div><div class="orbt"><button class="btn fill" id="rsb">Rest for one minute</button></div><ul class="rsl"><li>You are allowed to sit down before the house is finished.</li><li>Rest is part of the work, not a reward for it.</li><li>The laundry will wait. So will the dishes.</li><li>Doing nothing, on purpose, counts as taking care of yourself.</li></ul>','THE ALMANAC · REST');
- $('#rsb').onclick=function(){if(on)return;on=1;var c=$('#rsc'),T=$('#rst'),n=0;function ph(){if(!$('#rst'))return;if(n>=6){c.classList.remove('in','out');T.textContent='Welcome back';on=0;return}c.classList.remove('out');c.classList.add('in');T.textContent='Breathe in';setTimeout(function(){if(!$('#rst'))return;c.classList.remove('in');c.classList.add('out');T.textContent='Breathe out';setTimeout(function(){n++;ph()},6000)},4000)}setTimeout(ph,50)}}
+var RFL=[
+['Permission',[
+'You are allowed to sit down before the house is finished. The house will never be finished, because it is lived in, and a lived-in house is the whole point. Sit. The dust will keep.',
+'Rest is not the reward at the end of the to-do list. It is the ground the list stands on. Without it, everything you carry gets heavier and nothing you do gets better.',
+'You do not have to earn a quiet moment by doing one more thing first. Put the one more thing down. It will wait for you.',
+'Some days the most productive thing in the house is a person sitting still with a warm drink. Let that be enough today.',
+'Stopping is a skill, and most of us were never taught it. Practice the way you would practice anything worth learning: a little at a time, without scolding yourself.',
+'The laundry has no feelings about being folded tonight. The dishes will not be offended. You are the only one keeping score in this house, and you are allowed to put the scoreboard away.',
+'You can be a hard worker and a person who rests. These are not opposites. They are two halves of the same long, good life.',
+'Say it quietly if you need to: I am done for now. That sentence is complete. It does not need an apology attached.']],
+['Worth',[
+'A clean home is a gift you give to the people in it. You are one of the people in it. Give yourself the same gentleness you give them.',
+'Your worth was never in the counters, the floors or the folded towels. Those are things you do. You are not the things you do.',
+'Think of everything you handled today that nobody saw: the small decisions, the quiet fixes, the things you remembered so someone else did not have to. That is real work, and it counts.',
+'You have carried a great deal and made it look like nothing. Let someone notice, even if that someone is you.',
+'You are allowed to be a work in progress and already enough. Growing does not cancel your worth. It is only proof that you are alive.',
+'The care you put into ordinary things is not ordinary. Someone walks into a room you tended and feels, without knowing why, that they are safe.',
+'Comparison is a thief with excellent lighting. The photo shows one perfect corner, never the whole room. Your real home, with its real life in it, is the better place to be.',
+'On the days you feel behind, remember that behind only means something if you are racing. You are not in a race. You are building a life.']],
+['Home',[
+'A home does not need to be spotless to be sacred. It needs to be a place where people can exhale. Start there, and let everything else be a bonus.',
+'Open a curtain and let the morning in. Light does a lot of the cleaning for the spirit, and sometimes it changes a whole room before you lift a finger.',
+'Every house keeps a story in its corners: a scuffed floor where a child learned to run, a worn spot on the couch where someone always sits. Tend your home, and let it keep its story.',
+'Order is a kind of love you can see. A made bed, a cleared table, a lamp left on. Small signs that someone cared.',
+'You do not have to renovate your whole life to feel new in it. Move one chair. Wash one window. Change the sheets. A fresh start can be that small.',
+'A kitchen at night, wiped down and quiet, is its own small peace. Ten minutes tonight is a gift to whoever walks in tomorrow, and that person is you.',
+'Let the room hold you for a minute instead of the other way around. Notice the quiet, the light, the soft hum of a house at rest.',
+'A home is not a project to finish. It is a companion to live with. Be as patient with it as it has been with you.']],
+['Hard days',[
+'Some days the only goal is to get through. That is not failure. That is endurance, and it is quietly heroic.',
+'If today is heavy, take it one hour at a time. Drink some water. Wash your face. Open a window. The next hour is all you have to manage.',
+'You do not have to feel better before you are allowed to rest. Rest first. The feeling can catch up later.',
+'Tell one person the truth about how today feels. You do not need the right words. “Today is hard” is a whole, honest sentence.',
+'Hard seasons end, even when they do not feel like they will. You have survived every difficult day so far, and that record is not nothing.',
+'Let the mess be a mess for tonight. A cluttered counter has never stopped a good life. Tomorrow’s you will have more energy and fresh eyes.',
+'Be as gentle with yourself as you would be with a friend who called you in tears. You would not tell her to do better. You would tell her to sit down and let you make her a cup of tea.',
+'You are not falling apart. You are tired, and tired is a fixable thing. Sleep, food, water, quiet. Start with those.']],
+['Gratitude',[
+'Look around the room you are sitting in and find three things that make life softer: a lamp, a blanket, a window. Let yourself feel the small luck of them.',
+'Thank your hands. They have wiped, scrubbed, lifted, held and soothed more than you could ever count. They deserve a moment of warm water and a little lotion.',
+'Gratitude does not mean everything is fine. It means choosing to notice what is good right next to what is hard.',
+'Think of one person who made your week easier. A kind word from a stranger counts. Send them the thought, even if you never send the message.',
+'There is a quiet miracle in a hot shower, a clean towel and a bed made up fresh. Let yourself actually feel it tonight.',
+'Name one thing you did today that you are proud of, however small. Proud is allowed. Proud is not the same as boastful.',
+'Take one slow look at the sky today. It does the same enormous, beautiful thing for everyone, and it asks for nothing in return.',
+'The people you love are not a task on the list. They are the reason for the list. Rest enough that you have something left for them.']],
+['Small rituals',[
+'Light a candle or a lamp, and let it be the signal that the working part of the day is over. Sit with it for as long as it burns.',
+'Make a warm drink and drink it slowly, with both hands around the cup and nothing else in them. No phone. Just the warmth.',
+'Stand at a window for two minutes. Watch whatever moves: leaves, clouds, a neighbor’s dog. Let your eyes go soft.',
+'Wash your hands slowly in warm water. Feel the soap, the water, the clean. Let it be a small reset.',
+'Put on one song you love and do nothing else until it ends.',
+'Step outside for five breaths of real air. Cold air counts. Rain counts.',
+'Fold one soft thing, a blanket or a towel, slowly and on purpose. Let the work be calm instead of rushed.',
+'Write three words about today on a scrap of paper and tuck it somewhere. Future you will love finding it.']]];
+function restPage(){var on=0,mins=1,cat=-1,pos=0,all=[];
+ RFL.forEach(function(c){c[1].forEach(function(t){all.push([c[0],t])})});
+ var now=new Date(),doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5),daily=doy%all.length;
+ arcShell('The Art of Doing Nothing','A little corner to remind you that resting is allowed, too.','<div class="rsc" id="rsc"><span id="rst">Ready</span></div><div class="orbt" id="rsd">'+[1,3,5].map(function(m){return'<button class="btn'+(m===1?' fill':'')+'" data-m="'+m+'">'+m+' min</button>'}).join('')+'</div><div class="orbt"><button class="btn fill" id="rsb">Begin to rest</button></div><div id="rsx"></div><div class="rfl"><span class="kick">A reflection for you</span><div class="orm" id="rfc"></div><div id="rfb"></div></div>','THE ALMANAC · REST');
+ function chips(){$('#rfc').innerHTML=['Today'].concat(RFL.map(function(c){return c[0]})).map(function(n,i){return'<button class="byc'+(i-1===cat?' on':'')+'" data-c="'+(i-1)+'">'+esc(n)+'</button>'}).join('');$$('#rfc button').forEach(function(b){b.onclick=function(){cat=+b.getAttribute('data-c');pos=cat<0?daily:0;chips();show(true)}})}
+ function pick(){if(cat<0)return all[pos%all.length];var l=RFL[cat][1];return[RFL[cat][0],l[pos%l.length]]}
+ function show(first){var r=pick();$('#rfb').innerHTML='<div class="rfq"><span class="rfo">✦ ✧ ✦</span>'+esc(r[1])+'<span class="rfo">✧ ✦ ✧</span></div><div class="orbt"><button class="btn" id="rfn">Another reflection</button>'+arcShare('A reflection from the StellarClean Art of Doing Nothing: '+r[1])+'</div>';arcWire();$('#rfn').onclick=function(){pos++;show()}}
+ chips();pos=daily;show(true);
+ $$('#rsd button').forEach(function(b){b.onclick=function(){if(on)return;mins=+b.getAttribute('data-m');$$('#rsd button').forEach(function(x){x.classList.toggle('fill',x===b)})}});
+ $('#rsb').onclick=function(){if(on)return;on=1;var c=$('#rsc'),T=$('#rst'),n=0,cyc=mins*6;$('#rsx').innerHTML='';function ph(){if(!$('#rst'))return;if(n>=cyc){c.classList.remove('in','out');T.textContent='Welcome back';on=0;var a=all[Math.floor(Math.random()*all.length)];$('#rsx').innerHTML='<p class="nlt">You did something beautiful just now. You rested.</p>';cat=-1;pos=all.indexOf(a);chips();show();return}c.classList.remove('out');c.classList.add('in');T.textContent='Breathe in';setTimeout(function(){if(!$('#rst'))return;c.classList.remove('in');c.classList.add('out');T.textContent='Breathe out';setTimeout(function(){n++;ph()},6000)},4000)}setTimeout(ph,50)}}
 var CAB=[['Why soap works','Soap molecules have one end that loves water and one that loves oil. They surround grease and pull it into the rinse water.'],['Disinfecting takes time','A disinfectant has to stay wet on the surface for the time on its label to do its job. Wiping it off right away skips the work.'],['Never mix these','Bleach mixed with ammonia, or with vinegar, releases harmful gases. Use one product at a time and rinse between them.'],['The magic of microfiber','Microfiber’s tiny split fibers trap dirt in little gaps, instead of just pushing it around.'],['Acid versus mineral','Mild acids like vinegar and lemon dissolve hard water minerals. They can also etch natural stone, so keep them off marble.'],['The sponge secret','A damp kitchen sponge can hold a lot of bacteria. Replace it often or sanitize it according to the manufacturer’s directions.'],['Dust mites love bedding','Dust mites feed on skin flakes that collect in bedding. Washing your sheets weekly helps keep them down.'],['Top to bottom','Clean from the top of the room down, so falling dust and drips land on surfaces you have not cleaned yet.'],['What dust really is','Household dust is a mix of fabric fibers, soil tracked in, pollen, pet dander and skin flakes.'],['Go slow with the vacuum','Slow passes lift more from carpet than fast ones, because the brush and airflow have time to reach deep.'],['Hot water is not magic','Soap and a little scrubbing do most of the work. Warm water mainly helps melt grease.'],['Scrape, do not rinse','Many dishwasher detergents work best when there is a little food to act on, so scrape plates instead of rinsing them first.']];
 var APR=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
 function apBurst(cell,n){var C=['#FFF3D6','#FFD98A','#ff9ad5','#BFEFFF','#C9A8FF'];for(var k=0;k<n;k++){var e=document.createElement('i');e.className='apb';e.textContent=k%3?'✦':'✧';var a=Math.random()*6.283,d=24+Math.random()*48;e.style.setProperty('--x',Math.cos(a)*d+'px');e.style.setProperty('--y',(Math.sin(a)*d-16)+'px');e.style.color=C[k%C.length];e.style.fontSize=(9+Math.random()*9)+'px';cell.appendChild(e);(function(e){setTimeout(function(){e.remove()},1000)})(e)}}
