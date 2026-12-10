@@ -1207,26 +1207,26 @@ function playTiles(){var Q=['notes','wish','arts','hourglass','nothing','cabinet
 
 /* ---- myth or magick ---- */
 var MMQ=[
-['Mixing bleach and ammonia is dangerous.',1,'Together they make toxic chloramine fumes. Never mix cleaning products, and read every label.'],
-['Adding vinegar to bleach makes a stronger cleaner.',0,'Myth. Bleach and an acid like vinegar can release chlorine gas. Never combine them.'],
-['Vinegar is a safe cleaner for marble and granite.',0,'Myth. Acids can dull and etch natural stone. Use a pH-neutral stone cleaner instead.'],
-['Cleaning from top to bottom saves you work.',1,'Magick. Dust and drips fall, so starting high means you only clean the floor once.'],
-['A disinfectant spray kills germs the instant you spray it.',0,'Myth. Most need to stay wet on the surface for the contact time printed on the label.'],
-['Using extra cleaner always cleans better.',0,'Myth. Too much leaves residue that attracts dirt. Use the amount the label says.'],
-['Cleaning and disinfecting mean the same thing.',0,'Myth. Cleaning removes dirt. Disinfecting kills germs. Clean first, then disinfect.'],
-['Microfiber usually traps dust better than a feather duster.',1,'Magick. Microfiber holds onto dust, while feather dusters tend to push it around.'],
-['Baking soda and vinegar together make a super cleaner.',0,'Myth. They mostly cancel each other out. The fizz is fun but not stronger. Use each on its own.'],
-['A kitchen sponge can hold a lot of bacteria.',1,'Magick. Damp and full of food bits. Replace sponges often or sanitize them regularly.'],
-['A soaking wet mop is best for hardwood floors.',0,'Myth. Too much water can damage wood. Use a well-wrung, barely damp mop.'],
-['Cleaning windows in direct sun gives the best shine.',0,'Myth. The cleaner dries too fast and leaves streaks. A cloudy day or shade works better.'],
-['Hot water can set protein stains like blood and egg.',1,'Magick. Heat cooks the protein into the fibers. Start with cold water.'],
-['Rubbing a spill pushes it deeper into carpet.',1,'Magick. Blot instead, working from the outside of the spill toward the middle.'],
-['Toilet bowl cleaner is safe to mix with other cleaners.',0,'Myth. Never mix cleaners. Some combinations make dangerous fumes.']];
+['Mixing bleach and ammonia is dangerous.',1,'Magick, and a scary one. Together they make toxic chloramine fumes. Some glass and multi-purpose cleaners contain ammonia, so read the label before bleach goes anywhere near them.'],
+['Adding vinegar to bleach makes a stronger cleaner.',0,'Myth, and a dangerous one. Bleach plus an acid like vinegar can release chlorine gas. One product at a time, and rinse in between.'],
+['Vinegar is a safe cleaner for marble and granite.',0,'Myth. Acids etch natural stone and leave dull, cloudy patches. Reach for a pH-neutral stone cleaner like Granite Gold Daily Cleaner instead.'],
+['Cleaning from top to bottom saves you work.',1,'Magick. Dust and drips fall, so start high and you only do the floor once. Your back will thank you.'],
+['A disinfectant spray kills germs the instant you spray it.',0,'Myth. Most need to stay visibly wet for the contact time on the label. Wiping right away skips the part that works, so check the label on your Lysol or Clorox.'],
+['Using extra cleaner always cleans better.',0,'Myth. Too much leaves a sticky residue that attracts the next round of dirt. Use what the label says.'],
+['Cleaning and disinfecting mean the same thing.',0,'Myth. Cleaning removes dirt. Disinfecting kills germs. Dirt gets in the way of disinfectant, so clean first, then disinfect.'],
+['Microfiber usually traps dust better than a feather duster.',1,'Magick. Microfiber holds on to dust, while a feather duster mostly sends it to the next shelf.'],
+['Baking soda and vinegar together make a super cleaner.',0,'Myth. The fizz is fun, but they mostly cancel each other out into salty water. Give each its own job.'],
+['A kitchen sponge can hold a lot of bacteria.',1,'Magick, and a little gross. A damp sponge full of food bits is a bacteria condo. Replace it often or sanitize it the way the maker says.'],
+['A soaking wet mop is best for hardwood floors.',0,'Myth. Water seeps into the seams and can warp the wood. Use a barely damp mop and a wood-safe cleaner like Bona Hardwood Floor Cleaner.'],
+['Cleaning windows in direct sun gives the best shine.',0,'Myth. The cleaner dries before you can wipe it, and that is where streaks come from. Pick a cloudy day or work in shade, with a squeegee or a lint-free microfiber cloth.'],
+['Hot water can set protein stains like blood and egg.',1,'Magick. Heat cooks protein into the fibers, just like an egg in a pan. Start with cold water.'],
+['Rubbing a spill pushes it deeper into carpet.',1,'Magick. Rubbing grinds the spill in and frays the fibers. Blot instead, working from the outside toward the middle.'],
+['Toilet bowl cleaner is safe to mix with other cleaners.',0,'Myth. Never mix cleaners. Toilet bowl cleaners are often strongly acidic or contain bleach, so use one product, then flush.']];
 var MMR=[[10,'Stellar Sage'],[8,'Cosmic Cleaner'],[5,'Rising Star'],[0,'Curious Comet']];
 function mythPage(){
  var Q=[],i=0,sc=0,st=0,best=0;
  function shuf(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
- app.innerHTML='<div class="wrap" style="max-width:560px"><div class="hero2"><div class="rn">THE ALMANAC · PLAY</div><h1>Myth or Magick?</h1><p class="d">Is it true cleaning magick, or just a myth? Ten quick questions.</p></div><div id="mmx"></div></div>';
+ app.innerHTML='<div class="wrap" style="max-width:560px"><div class="hero2"><div class="rn">THE ALMANAC · PLAY</div><h1>Myth or Magick?</h1><p class="d">Is it true cleaning magick, or just a myth? Ten quick questions, and a few product tips along the way.</p></div><div id="mmx"></div></div>';
  var X=$('#mmx');
  function start(){Q=shuf(MMQ).slice(0,10);i=0;sc=0;st=0;best=0;ask()}
  function dots(){var h='';for(var k=0;k<10;k++)h+='<i class="'+(k<i?'d':k===i?'c':'')+'"></i>';return h}
@@ -1264,13 +1264,34 @@ var STN=[
 ['Tomato sauce',['Scrape off the extra.','Rinse from the back with cool water.','Work in dish soap, then use an oxygen-based stain remover on any leftover tint.'],['Wipe with a soapy damp cloth.','Plastic can tint, so try a baking soda paste.'],'Hot water can set the color.'],
 ['Light mildew',['Wash washable fabrics with detergent as the label allows.','Dry completely, in the sun if you can.'],['Wear gloves and open a window for air.','Scrub with detergent and water, then dry completely.','Large areas or soft materials like drywall or carpet padding should go to a professional. A common guide is anything bigger than about 10 square feet.'],'Never mix bleach with other cleaners.'],
 ['Burnt-on food and baked-on grime',null,['Make a paste of baking soda and water, spread it on, and leave it for 20 to 30 minutes, or overnight for ovens.','Wipe with a soft cloth or non-scratch sponge.','Stubborn? Use a cleaner made for that surface, follow the label, and ventilate.'],'Steel wool and harsh scrubbing can scratch.']];
+var FOLEX=['Folex Instant Carpet Spot Remover','Gentle on many stains. Check the care tag first, and skip water-based products on S-coded upholstery.'];
+var STF=['Candle wax','Light mildew','Rust'];
+var STP={
+'Coffee and tea':{k:'Always lands on the white shirt, never the black one.',s:[['Dawn dish soap','For fresh spills. Work in a drop with cool water.'],['OxiClean Versatile Stain Remover','For older stains on washable fabric. Soak per the label.','f'],['Shout Advanced Gel','Pretreat before washing.','f']],d:[['Dawn dish soap','Warm water and a soft cloth.'],['Baking soda','A paste for stubborn rings. Rub gently.']]},
+'Red wine':{k:'It has a gift for landing on the cream carpet.',s:[['Dawn dish soap','A little worked in with cool water.'],['OxiClean Versatile Stain Remover','Soak washable items per the label.','f']],d:[['Dawn dish soap','Warm water on a soft cloth, right away.'],['A clean microfiber cloth','Blot first, then wipe.']]},
+'Grease and oil':{k:'Water alone is not going to cut it.',s:[['Baking soda or cornstarch','Cover it first to soak up the oil.'],['Dawn dish soap','Dab on, work in gently, rinse warm.'],['Shout Advanced Gel','Pretreat washable fabric.','f']],d:[['Dawn dish soap','Warm water, then rinse so no film is left.'],['Method Heavy Duty Degreaser','For thicker or older grease.']]},
+'Blood':{k:'Cold water. Always cold water.',s:[['Dawn dish soap','Work in with cold water.'],['Tide or Persil with enzymes','Soak dried stains before washing.','f'],['Hydrogen peroxide 3%','White or colorfast fabric only, after a hidden-spot test.']],d:[['Dawn dish soap','Cold water, soap and gloves.'],['A disinfectant like Lysol or Clorox','Used per its label and contact time, on surfaces it is made for.']]},
+'Ink':{k:'Rubbing alcohol is the hero here.',s:[['Rubbing alcohol (isopropyl)','Dab from the outside in. Do not rub. Test first.'],['Dawn dish soap','Rinse out what is left.']],d:[['Rubbing alcohol (isopropyl)','On a cloth, on sealed non-porous surfaces only.'],['Dawn dish soap','Finish with a soapy wipe.']]},
+'Grass':{k:'Proof somebody had fun.',s:[['Tide or Persil with enzymes','Pretreat, then wash as the label allows.','f'],['OxiClean Versatile Stain Remover','A booster for white cotton.','f'],['Dawn dish soap','For carpet and upholstery.']],d:[['Dawn dish soap','Warm soapy damp cloth.']]},
+'Mud and dirt':{k:'Let it dry first. Seriously.',s:[['A vacuum or stiff brush','Once the mud is fully dry.'],['Dawn dish soap','Treat the mark that is left.']],d:[['A broom or vacuum','Pick up the dried dirt first.'],['Mild dish soap','On a damp cloth or well-wrung mop.']]},
+'Rust':{k:'Skip the bleach.',s:[['Iron Out','Follow the label for fabrics and test a hidden spot first.']],d:[['Bar Keepers Friend Soft Cleanser','Porcelain, stainless steel and ceramic. Not for natural stone.'],['Iron Out','Orange well water stains.'],['CLR Calcium, Lime & Rust Remover','Fixtures and shower hardware.']]},
+'Hard water spots':{k:'Not dirt. Just minerals.',s:null,d:[['Heinz Cleaning Vinegar','Mix with equal parts water in a spray bottle.'],['CLR Calcium, Lime & Rust Remover','For thick, crusty buildup. Follow the label.'],['A microfiber cloth','Buff dry for a streak-free finish.']]},
+'Soap scum':{k:'Gray film, gone.',s:null,d:[['Scrubbing Bubbles Bathroom Grime Fighter','Spray, wait the label time, wipe.'],['Dawn dish soap','The gentle option for glass and acrylic.'],['Scotch-Brite Non-Scratch Scrub Sponge','Scrubs without scratching.'],['A squeegee','The best way to keep it from coming back.']]},
+'Pet urine':{k:'Enzymes, not ammonia.',s:[['Nature\u2019s Miracle Stain & Odor Remover','An enzyme cleaner made for pet messes.'],['Rocco & Roxie Stain & Odor Eliminator','Another popular enzyme cleaner.']],d:[['Nature\u2019s Miracle Stain & Odor Remover','An enzyme cleaner made for pet messes.'],['Rocco & Roxie Stain & Odor Eliminator','Another popular enzyme cleaner.']]},
+'Candle wax':{k:'Ice first, iron second.',s:[['Ice cubes in a plastic bag','Harden the wax so it lifts.'],['A plastic scraper or old gift card','Lifts wax without gouging.'],['Paper towels and a warm iron','The towel absorbs the rest.']],d:[['Ice in a bag and a plastic scraper','Harden, then lift.'],['Dawn dish soap','For the leftover film.']]},
+'Chocolate':{k:'Scrape first, then panic less.',s:[['Dawn dish soap','Work in with cool water.'],['OxiClean Versatile Stain Remover','For leftover tint on washable fabric.','f']],d:[['Dawn dish soap','A soapy damp cloth.']]},
+'Crayon and permanent marker':{k:'Little artists, big walls.',s:[['Dawn dish soap','For crayon, after scraping off the wax.'],['Rubbing alcohol (isopropyl)','For marker. Test a hidden spot first.']],d:[['Mr. Clean Magic Eraser','For crayon on sealed walls and surfaces. Test first, because it is a mild abrasive.'],['Rubbing alcohol (isopropyl)','For marker on sealed, non-porous surfaces.']]},
+'Tomato sauce':{k:'It stains everything it touches, including your favorite spatula.',s:[['Dawn dish soap','Work in with cool water.'],['OxiClean Versatile Stain Remover','For leftover tint on washable fabric.','f']],d:[['Dawn dish soap','A soapy damp cloth.'],['Baking soda','A paste for tinted plastic.']]},
+'Light mildew':{k:'A sign that moisture is stuck somewhere.',s:[['Laundry detergent','Wash as the label allows, then dry completely.','f'],['A fan or dehumidifier','Dry the area out completely.']],d:[['Concrobium Mold Control','Made for light mold and mildew. Follow the label.'],['Tilex Mold & Mildew Remover','Contains bleach. Open a window and never mix it with anything.']]},
+'Burnt-on food and baked-on grime':{k:'Let time do the hard part.',s:null,d:[['Baking soda','A paste and a long wait.'],['Scotch-Brite Non-Scratch Scrub Sponge','Gentle scrubbing.'],['Bar Keepers Friend Cookware Cleanser','For stainless steel pots and pans. Follow the label.'],['Easy-Off Oven Cleaner','Inside the oven only. Ventilate well.']]}
+};
 function stainPage(){
  var cs=null,cu=null;
- app.innerHTML='<div class="wrap" style="max-width:620px"><div class="hero2"><div class="rn">THE ALMANAC · PLAY</div><h1>The Stellar Stain Library</h1><p class="d">Pick the stain and the surface. Get plain, safe guidance for that exact combination.</p></div><div class="orb stb"><span class="kick">Step 1</span><h3>What spilled?</h3><input id="stq" class="stq" placeholder="Search stains: wine, grease, rust..." aria-label="Search stains"><div class="orm" id="stl"></div><span class="kick" style="margin-top:14px;display:block">Step 2</span><h3>On what?</h3><div class="orm" id="stu"></div></div><div id="str"></div></div>';
+ app.innerHTML='<div class="wrap" style="max-width:620px"><div class="hero2"><div class="rn">THE ALMANAC · PLAY</div><h1>The Stellar Stain Library</h1><p class="d">Pick the stain and the surface. Get plain, safe guidance and the products to reach for, for that exact combination.</p></div><div class="orb stb"><span class="kick">Step 1</span><h3>What spilled?</h3><input id="stq" class="stq" placeholder="Search stains: wine, grease, rust..." aria-label="Search stains"><div class="orm" id="stl"></div><span class="kick" style="margin-top:14px;display:block">Step 2</span><h3>On what?</h3><div class="orm" id="stu"></div></div><div id="str"></div></div>';
  function lst(){var q=($('#stq').value||'').toLowerCase();$('#stl').innerHTML=STN.map(function(x,i){return[x,i]}).filter(function(a){return!q||a[0][0].toLowerCase().indexOf(q)>-1}).map(function(a){return'<button class="byc'+(cs===a[1]?' on':'')+'" data-i="'+a[1]+'">'+esc(a[0][0])+'</button>'}).join('')||'<p class="m">No match. Try another word, or ask Tayla.</p>';$$('#stl button').forEach(function(b){b.onclick=function(){cs=+b.getAttribute('data-i');lst();res()}})}
  function uf(){$('#stu').innerHTML=STS.map(function(x){return'<button class="byc'+(cu===x[0]?' on':'')+'" data-u="'+x[0]+'">'+esc(x[1])+'</button>'}).join('');$$('#stu button').forEach(function(b){b.onclick=function(){cu=b.getAttribute('data-u');uf();res()}})}
  function res(){var R=$('#str');if(cs===null||!cu){R.innerHTML='<p class="m" style="text-align:center;margin-top:12px">Pick a stain and a surface to see your guidance.</p>';return}
-  var x=STN[cs],u=STS.filter(function(y){return y[0]===cu})[0],steps=u[2]==='s'?x[1]:x[2],h='<div class="orb orread" style="text-align:left"><span class="kick">'+esc(x[0])+' on '+esc(u[1].toLowerCase())+'</span>';
+  var x=STN[cs],u=STS.filter(function(y){return y[0]===cu})[0],steps=u[2]==='s'?x[1]:x[2],P=STP[x[0]],h='<div class="orb orread" style="text-align:left"><span class="kick">'+esc(x[0])+' on '+esc(u[1].toLowerCase())+'</span>'+(P?'<p class="anh">'+esc(P.k)+'</p>':'');
   var acid=['Hard water spots','Soap scum','Rust'].indexOf(x[0])>-1&&cu==='stone';
   var NA={'Hard water spots':['wood'],'Soap scum':['wood'],'Burnt-on food and baked-on grime':['wood','stone']};
   if(NA[x[0]]&&NA[x[0]].indexOf(cu)>-1)steps=null;
@@ -1278,6 +1299,9 @@ function stainPage(){
   if(x[0]==='Light mildew'&&(cu==='carpet'||cu==='uph'))steps=['Dry the area out completely with a fan or dehumidifier, because mildew means moisture is trapped.','Blot any surface spots with a little detergent and water, then dry again.','If the smell or spots come back, or it covers a large area, call a professional.'];
   if(!steps){h+='<p class="orp">This stain is not usually a problem on that surface. Try a different pairing, or ask Tayla.</p>'}
   else{h+='<ol class="stst">'+steps.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ol>'}
+  var pl=null;if(steps&&P){pl=u[2]==='s'?P.s:P.d;if(pl){pl=pl.filter(function(q){return q[2]!=='f'||cu==='fabric'});if((cu==='carpet'||cu==='uph')&&STF.indexOf(x[0])<0)pl=pl.concat([FOLEX])}}
+  if(acid)pl=x[0]==='Rust'?null:[['Granite Gold Daily Cleaner','pH-neutral and made for natural stone.']];
+  if(pl&&pl.length)h+='<p class="orp" style="margin-bottom:4px"><b>What to reach for.</b></p><ul class="rsl prd">'+pl.map(function(q){return'<li><b>'+esc(q[0])+'.</b> '+esc(q[1])+'</li>'}).join('')+'</ul>';
   if(acid)h+='<div class="stw"><b>Heads up for stone</b><p>Skip vinegar and lemon on natural stone, since acids can etch it. Use a pH-neutral stone cleaner or a stone-safe product, and ask a pro for etched or deep stains.</p></div>';
   h+='<div class="stw"><b>About this surface</b><p>'+esc(STC[cu])+'</p></div>';
   if(x[3])h+='<div class="stw stn"><b>Avoid</b><p>'+esc(x[3])+'</p></div>';
