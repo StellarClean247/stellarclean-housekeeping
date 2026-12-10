@@ -1,0 +1,64 @@
+# CMS configuration for StellarClean Housekeeping (works with Sveltia CMS or Decap CMS; admin/index.html loads Sveltia).
+# REQUIRES: the project in a GitHub repository, the site deployed from it on Netlify, and the repo name below filled in.
+# Login is with a GitHub account (free). Netlify Git Gateway is not used: it is deprecated.
+# NOT YET TESTED against a live site; see ADD-PHOTOS.md.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/stellarclean-website   # <-- change this to the real repository
+  branch: main
+media_folder: "static/uploads"
+public_folder: "/uploads"
+collections:
+  - name: articles
+    label: Articles
+    folder: content/articles
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: Title, name: title, widget: string}
+      - {label: Department, name: category, widget: select, options: [magick, horoscope, secrets, truth, seasonal, sunday, dear]}
+      - {label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false}
+      - {label: Subtitle (dek), name: dek, widget: text}
+      - {label: Illustration (icon key), name: icon, widget: string, hint: "e.g. towels, key, sponge, moon (see art.py)"}
+      - {label: Cover style (0 plum, 1 parchment, 2 deep), name: cover, widget: number, min: 0, max: 2, value_type: int}
+      - {label: Step diagram key (optional), name: figure, widget: string, required: false}
+      - {label: Minutes to read, name: read, widget: number, value_type: int}
+      - {label: Feature on home page, name: featured, widget: boolean, default: false}
+      - {label: Draft (shows review banner), name: draft, widget: boolean, default: true}
+      - {label: Photo (optional), name: photo, widget: image, required: false}
+      - {label: Photo caption, name: photo_caption, widget: string, required: false}
+      - {label: "Note from Tayla (in her own words, optional)", name: tayla_note, widget: text, required: false}
+      - {label: How this was checked, name: basis, widget: text}
+      - label: Sources
+        name: sources
+        widget: list
+        fields:
+          - {label: Title, name: title, widget: string}
+          - {label: URL, name: url, widget: string, required: false}
+      - {label: Body, name: body, widget: markdown}
+  - name: gallery
+    label: Gallery
+    files:
+      - label: Gallery photos
+        name: gallery
+        file: data/gallery.json
+        format: json
+        fields:
+          - label: Photos
+            name: photos
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - {label: Title (playful, e.g. Tub Time Machine), name: title, widget: string}
+              - {label: What it is (e.g. Bathtub restoration), name: caption, widget: string, required: false}
+              - {label: Photo or collage, name: image, widget: image}
+              - {label: Categories, name: cats, widget: select, multiple: true, options: [Bathrooms, Kitchens, Deep Cleaning, Construction, Organization, Finishing Touches, The Little Details]}
+              - {label: Feature as The Stellar Transformation, name: featured, widget: boolean, default: false, required: false}
+              - {label: The buildup (only what you have confirmed), name: buildup, widget: string, required: false}
+              - {label: The challenge (optional), name: challenge, widget: string, required: false}
+              - {label: The technique (optional), name: technique, widget: string, required: false}
+              - {label: Short description for screen readers, name: alt, widget: string, required: false}
+# Daily horoscope editions are deliberately NOT in this CMS: they contain nested tables (positions, aspects, houses)
+# that Decap CMS would drop when saving. Edit data/editions/*.json directly (GitHub's web editor works), or generate one with skeleton.py.
