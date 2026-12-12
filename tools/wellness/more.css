@@ -74,3 +74,17 @@
 .wco-t .wco-i{width:32px;height:32px}.wco-t .wco-i svg{width:18px;height:18px}
 .wco-t b{font-size:.74rem;line-height:1.15}.wco-t em{font-size:.58rem;letter-spacing:.03em;margin-top:2px}
 @media(min-width:700px){.wco-g{grid-template-columns:repeat(4,1fr)}}
+
+.wg2{position:relative;text-align:center;padding:10px 6px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.wg2-ring{position:relative;width:176px;height:176px;margin:10px auto 6px;display:grid;place-items:center}
+.wg2-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.wg2 .r0{fill:none;stroke:rgba(255,255,255,.12);stroke-width:5}.wg2 .r1{fill:none;stroke:#ffd98a;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 6px rgba(255,217,138,.6))}
+.wg2-ring b{position:relative;font:600 38px var(--serif);color:#fff;z-index:1}
+.wg2 .wg-br{position:absolute;inset:16px;width:auto;height:auto;margin:0}
+.wg2-txt{animation:wg2in .7s ease both}@keyframes wg2in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wg2 h4{font:600 26px/1.15 var(--serif);color:#ffe9b8;margin:10px 0 6px}.wg2 .wg-d{font:500 18px/1.55 var(--sans);color:#f0e6ff;margin:6px 8px 10px}
+.wg2 .wg-fig{width:150px;margin:6px auto 0}
+.wg2-hint{font:italic 500 13px var(--serif);color:#cdbdf5;margin:10px 0 4px;opacity:.8}
+.wg2-ctl{display:flex;gap:14px;justify-content:center;margin-top:6px}.wg2-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,217,138,.5);background:rgba(36,20,71,.6);color:#ffe9b8;font-size:16px}
+.wg2-pz{position:absolute;inset:0;display:none;place-items:center;background:rgba(20,10,48,.78);border-radius:20px;font:600 20px var(--serif);color:#ffe9b8;padding:20px;backdrop-filter:blur(2px)}
+.wg2.pz .wg2-pz{display:grid}.wg2.pz .wg2-ctl{position:relative;z-index:2}
