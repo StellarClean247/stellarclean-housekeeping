@@ -26,11 +26,11 @@ function frontHand(k,thumbA,thumbB,back){var A=[-9,-3,3,10],bx=[127,148,169,189]
  else det='';
  return det}
 function frontOpen(k,ta,tb,back,arrows){var sh=[],det=frontHand(k,ta,tb,back);/* rebuild with shapes (frontHand only returns detail) */return''}
-function H(k,ta,tb,back,arrows){var A=[-9,-3,3,10],bx=[127,148,169,189],by=[134,126,130,142],L=[76,86,76,60],sh=[],i;
+function H(k,ta,tb,back,arrows,nostub){var A=[-9,-3,3,10],bx=[127,148,169,189],by=[134,126,130,142],L=[76,86,76,60],sh=[],i;
  sh.push({poly:1,pts:[[112,140],[198,148],[194,232],[118,234],[106,196]],w:22});
  for(i=0;i<4;i++)sh.push(line(chain(bx[i],by[i],A[i]*k,[L[i]*.45,L[i]*.32,L[i]*.23]),24-(i==3?3:0)));
  sh.push(line(chain(113,198,ta,[46,38],[tb||0,0]),25));
- sh.push(line([[150,228],[150,270]],54));sh[sh.length-1].nodots=1;
+ if(!nostub){sh.push(line([[150,228],[150,270]],54));sh[sh.length-1].nodots=1}
  return body(sh,arrows,frontHand(k,ta,tb,back))}
 function fist(arrows){var sh=[{poly:1,pts:[[112,170],[130,126],[196,126],[204,176],[196,226],[118,230]],w:0,nodots:1}],i,bx=[132,152,172,192];
  for(i=0;i<4;i++){var fl=line([[bx[i],128],[bx[i]+2,160],[bx[i]-4,190]],9);fl.nodots=1;sh.push(fl)}
@@ -65,13 +65,35 @@ function ankle(theta,letters,arrows){var px=130,py=110,a=theta*R,fx=px+Math.cos(
 function towel(tilt,arrows){var a=tilt*R,hx=150,hy=170,tx=hx+Math.sin(a)*76,ty=hy-Math.cos(a)*76,sh=[line([[20,hy],[hx,hy]],42),line([[hx,hy],[tx,ty]],34)];
  var hand=[34,224-(tilt<0?18:0)],t='<path d="M'+(tx+10)+','+(ty+8)+' Q'+(tx+22)+','+(ty+80)+' '+hand[0]+','+hand[1]+'" fill="none" stroke="#f5f0ff" stroke-width="9" stroke-linecap="round"/><circle cx="'+hand[0]+'" cy="'+hand[1]+'" r="20" fill="'+SK+'" stroke="'+OUT+'" stroke-width="4"/>';
  return body(sh,arrows)+t}
+
+function G(inner,t){return'<g transform="'+t+'">'+inner+'</g>'}
+function band(x1,y1,x2,y2,hw){var a=Math.atan2(y2-y1,x2-x1),nx=-Math.sin(a)*hw,ny=Math.cos(a)*hw;return{poly:1,pts:[[x1+nx,y1+ny],[x2+nx,y2+ny],[x2-nx,y2-ny],[x1-nx,y1-ny]],w:0,nodots:1}}
+function pointRot(x,y,deg){var a=deg*R;return[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]}
+function wristCircle(deg,rev){var h=G(H(.5,-48,8,0,'',1)+body([line([[150,226],[150,300]],54)],''),'rotate('+deg+' 150 236)');
+ return body([band(150,226,150,290,22)],'')+h+arc(150,236,128,rev?-65:-115,rev?-115:-65)}
+function prayerHands(low){var ty=low?78:34,s='',ex=low?[[0,.5],[0,.5]]:0,wy=.62*228+ty,A=H(.2,-14,4,0,'',1);
+ s+=G(A,'matrix(.62 0 0 .62 82.6 '+ty+')')+G(A,'matrix(-.62 0 0 .62 217.4 '+ty+')');
+ var fa=low?[[262,wy+14],[38,wy+14]]:[[236,262],[64,262]],wx=[175.6,124.4];
+ var fs=[line([[wx[0],wy],fa[0]],9),line([[wx[1],wy],fa[1]],9)];fs.forEach(function(q){q.nodots=0});
+ return body(fs,'')+s+(low?arrow(150,24,150,58):'')}
+function handLeft(wx,wy,deg,sc){return G(H(.45,-58,8,0,'',1),'translate('+wx+' '+wy+') rotate('+deg+') scale('+(sc||.6)+') translate(-150 -228)')}
+function foreRel(x0,arr){var s=body([band(132,150,278,150,19)],'')+handLeft(132,150,-90,.58);
+ var th=line([[x0,62],[x0+4,128]],10);th.col='#fff0c8';s+=body([th],arr);return s}
+function scrub(deg,arr){var s=body([band(136,170,278,170,19)],'')+handLeft(136,170,deg,.58);return s+arr}
+var FOOT=[[-14,-6],[14,-8],[60,22],[88,34],[102,46],[96,56],[68,56],[30,50],[-4,54],[-16,40]];
+function footL(){var t=line([[68,52],[100,50]],8);return body([{poly:1,pts:FOOT,w:0,nodots:1},t],'')+'<circle cx="0" cy="0" r="6.5" fill="'+GD+'" stroke="'+OUT+'" stroke-width="2"/>'}
+function seated(r,extra){return body([band(10,130,130,130,20)],'')+G(footL(),'translate(130 130) rotate('+r+')')+(extra||'')}
+function standFoot(bx,rotA,arr){var gy=216,ay=gy-56;var leg=body([band(100,10,100,ay,20)],'');
+ var f=G(leg+G(footL(),'translate(100 '+ay+')'),rotA?'rotate('+rotA+' 188 '+(ay+50)+')':'');
+ var ball=bx?'<circle cx="'+bx+'" cy="'+(gy-26+30)+'" r="26" fill="'+GD+'" stroke="'+OUT+'" stroke-width="4"/>':'';
+ return '<line x1="20" y1="'+(gy+30)+'" x2="280" y2="'+(gy+30)+'" stroke="#8a74b8" stroke-width="3"/>'+ball+f+(arr||'')}
 function stand(up,arrows){var gy=240,sh,g='<line x1="20" y1="'+gy+'" x2="280" y2="'+gy+'" stroke="#8a74b8" stroke-width="3"/>';
  if(!up)sh=[line([[120,20],[120,216]],40),line([[120,222],[215,222]],30)];
  else sh=[line([[120,20],[132,170]],40),line([[136,176],[212,222]],30)];
  return g+body(sh,arrows)}
 var F={
- footflat:function(){return stand(0,'')},
- heelup:function(){return stand(1,arrow(60,200,60,140))},
+ footflat:function(){return standFoot(0,0,'')},
+ heelup:function(){return standFoot(0,-28,arrow(36,190,36,140))},
  open:function(){var c=function(x,y,a){return arrow(x,y,x+Math.sin(a*R)*30,y-Math.cos(a*R)*30)};return H(2.4,-62,12,0,c(104,92,-30)+c(196,96,30))},
  fist:function(){return fist(arrow(70,150,106,150)+arrow(230,150,196,150))},
  relaxed:function(){return H(.7,-34,0,0,'')},
@@ -79,25 +101,26 @@ var F={
  thumbtuck:function(){return H(.9,58,-22,0,arc(120,196,34,200,300).replace(/stroke-width="5"/,'stroke-width="5"'))},
  thumbwide:function(){return H(.9,-84,10,0,arrow(100,206,52,196))},
  wristneutral:function(){return side(0,'')},
+ wcL:function(){return wristCircle(-26,0)},wcR:function(){return wristCircle(26,1)},scrubN:function(){return scrub(-90,'')},scrubE:function(){return scrub(-50,arrow(40,70,62,108))},
  wristflex:function(){return side(42,arc(130,165,92,-4,40))},
  wristext:function(){return side(-42,arc(130,165,92,4,-40))},
  fingerpull:function(){return side(-55,arrow(220,60,196,100))},
- prayer:function(){return prayer(0,'')},
- prayerlow:function(){return prayer(1,arrow(150,40,150,84))},
- forearm1:function(){return forearm(96,'')},
- forearm2:function(){return forearm(196,arrow(110,222,214,222))},
+ prayer:function(){return prayerHands(0)},
+ prayerlow:function(){return prayerHands(1)},
+ forearm1:function(){return foreRel(120,arrow(226,100,226,128))},
+ forearm2:function(){return foreRel(220,arrow(140,214,236,214))},
  toespread:function(){return foot('spread',arrow(70,100,40,84)+arrow(236,70,262,54))},
  toecurl:function(){return foot('curl',arrow(150,178,150,214)+arrow(188,168,200,198))},
- ball1:function(){return ballFoot(116,arrow(160,268,208,268))},
- ball2:function(){return ballFoot(200,arrow(160,268,112,268))},
- flex:function(){return ankle(122,0,arc(130,110,70,38,124))},
- point:function(){return ankle(38,0,arc(130,110,70,124,38))},
- abc:function(){return ankle(70,1,'')},
- towel1:function(){return towel(14,'')},
- towel2:function(){return towel(-14,arrow(60,196,30,196))}
+ ball1:function(){return standFoot(132,0,arrow(110,276,160,276))},
+ ball2:function(){return standFoot(176,0,arrow(190,276,140,276))},
+ flex:function(){return seated(-125,arc(130,130,78,-160,-100))},
+ point:function(){return seated(-40,arc(130,130,78,-70,-10))},
+ abc:function(){var t=pointRot(98,48,-45);return seated(-45,'<text x="'+(130+t[0]+16)+'" y="'+(130+t[1]+6)+'" font-family="Georgia,serif" font-size="28" fill="'+GD+'">A B C</text>')},
+ towel1:function(){var tip=pointRot(98,48,-100);return seated(-100,'<path d="M'+(130+tip[0])+','+(130+tip[1])+' Q'+(100)+',190 44,236" fill="none" stroke="#f5f0ff" stroke-width="8" stroke-linecap="round"/><circle cx="40" cy="238" r="18" fill="#d8c4ff" stroke="'+OUT+'" stroke-width="4"/>')},
+ towel2:function(){var tip=pointRot(98,48,-125);return seated(-125,'<path d="M'+(130+tip[0])+','+(130+tip[1])+' Q'+(92)+',170 40,222" fill="none" stroke="#f5f0ff" stroke-width="8" stroke-linecap="round"/><circle cx="36" cy="224" r="18" fill="#d8c4ff" stroke="'+OUT+'" stroke-width="4"/>'+arrow(70,262,30,262))},
 };
-var M={handopen:['open','fist'],fingerext:['open','fist'],softgrip:['open','fist'],thumbopen:['thumbtuck','thumbwide'],wristcircle:['wristflex','wristext'],scrubstretch:['wristneutral','fingerpull'],handrecover:['open','back'],prayerstretch:['prayer','prayerlow'],forearmrelease:['forearm1','forearm2'],toespread:['toespread','toecurl'],ballroll:['ball1','ball2'],ankleabc:['point','abc'],towelcalf:['towel1','towel2'],footmob:['point','flex'],anklemob:['flex','point'],heelraise:['footflat','heelup']};
-var CAP={heelraise:['Heels down','Rise onto the toes'],toespread:['Spread the toes wide','Curl them under'],toecurl:0,ballroll:['Roll the foot forward','Roll it back'],ankleabc:['Point the toes','Trace each letter'],towelcalf:['Loop the towel','Ease the toes toward you'],footmob:['Point the toes','Flex the toes'],anklemob:['Flex the toes','Point the toes'],handrecover:['Palm side','Back of the hand'],scrubstretch:['Wrist neutral','Gently draw fingers back'],forearmrelease:['Thumb at the wrist','Stroke toward the elbow'],prayerstretch:['Palms together','Lower the hands slowly'],thumbopen:['Thumb tucked in','Thumb stretched wide'],wristcircle:['Bend the wrist down','Bend it back']};
+var M={handopen:['open','fist'],fingerext:['open','fist'],softgrip:['open','fist'],thumbopen:['thumbtuck','thumbwide'],wristcircle:['wcL','wcR'],scrubstretch:['scrubN','scrubE'],handrecover:['open','back'],prayerstretch:['prayer','prayerlow'],forearmrelease:['forearm1','forearm2'],toespread:['toespread','toecurl'],ballroll:['ball1','ball2'],ankleabc:['point','abc'],towelcalf:['towel1','towel2'],footmob:['point','flex'],anklemob:['flex','point'],heelraise:['footflat','heelup']};
+var CAP={heelraise:['Heels down','Rise onto the toes'],toespread:['Spread the toes wide','Curl them under'],toecurl:0,ballroll:['Roll the foot forward','Roll it back'],ankleabc:['Point the toes','Trace each letter'],towelcalf:['Loop the towel','Ease the toes toward you'],footmob:['Point the toes','Flex the toes'],anklemob:['Flex the toes','Point the toes'],handrecover:['Palm side','Back of the hand'],scrubstretch:['Wrist neutral','Gently draw fingers back'],forearmrelease:['Thumb at the wrist','Stroke toward the elbow'],prayerstretch:['Palms together','Lower the hands slowly'],thumbopen:['Thumb tucked in','Thumb stretched wide'],wristcircle:['Tilt toward the thumb','Tilt toward the pinky']};
 return{has:function(id){return!!M[id]},keys:function(id){return M[id]},svg:function(k,bg){return svg(F[k](),bg)},
  cap:function(id,i){var m=window.WM&&WM[id];return(CAP[id]&&CAP[id][i])||(m&&m.cap&&(m.cap[i]||m.cap[0]))||''},
  animate:function(el,id){var ks=M[id],t=null,on=0,n=0;el.innerHTML='<div class="wh-st"><div class="wh-f on">'+WH.svg(ks[0])+'</div><div class="wh-f">'+WH.svg(ks[1])+'</div></div>';
