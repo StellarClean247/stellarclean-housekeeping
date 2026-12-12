@@ -5,8 +5,8 @@ var WSAFE988='<p class="w-note2"><b>If today feels like too much:</b> these are 
 function wGuide(host,steps,opt){opt=opt||{};var st={i:0,left:0,tot:0,tm:null,paused:false,done:false},C=2*Math.PI*54;
  function stop(){if(st.tm)clearInterval(st.tm);st.tm=null}
  function fmt(n){return Math.floor(n/60)+':'+('0'+(n%60)).slice(-2)}
- function dur(s){return s.s||Math.max(12,Math.round(4+((s.d||'').split(/\s+/).length)*.55))}
- function paint(){var r=host.querySelector('.r1'),t=host.querySelector('#wgt'),w=host.querySelector('.wg2');if(!w)return;r.style.strokeDashoffset=C*(1-(st.tot-st.left)/st.tot);if(t&&steps[st.i].s)t.textContent=fmt(Math.max(0,st.left));w.classList.toggle('pz',st.paused)}
+ function dur(s){return s.s||Math.max(26,Math.round(12+((s.d||'').split(/\s+/).length)*1.1))}
+ function paint(){var w=host.querySelector('.wg2');if(!w)return;w.classList.toggle('pz',st.paused)}
  function run(){stop();st.paused=false;paint();st.tm=setInterval(function(){if(!host.isConnected){stop();return}if(st.paused)return;st.left--;paint();if(st.left<=0)next()},1000)}
  function begin(k){stop();st.i=k;st.tot=dur(steps[k]);st.left=st.tot;draw();run()}
  function next(){stop();if(st.i+1>=steps.length){st.done=true;draw();try{WS.snd=true;wBeep();WS.snd=false}catch(e){}return}begin(st.i+1)}
@@ -14,7 +14,7 @@ function wGuide(host,steps,opt){opt=opt||{};var st={i:0,left:0,tot:0,tm:null,pau
   if(st.done){host.innerHTML='<div class="wg wg-done"><div class="wg-mark">✦</div><h4>'+wEsc(opt.doneT||'Well done')+'</h4><p>'+wEsc(opt.done||'That was enough. Be kind to yourself the rest of the day.')+'</p><p class="w-btns"><button class="w-b" data-gr>Do it again</button></p></div>';host.querySelector('[data-gr]').onclick=function(){st.done=false;begin(0)};return}
   var s=steps[st.i],dots=steps.map(function(x,k){return'<i class="'+(k<st.i?'d':k===st.i?'c':'')+'"></i>'}).join('');
   var fig='';if(s.m&&WM[s.m]){try{fig='<div class="wg-fig">'+(WH.has(s.m)?WH.svg(WH.keys(s.m)[0]):WF.svg(WP[WM[s.m].f[0]]))+'</div>'}catch(e){}}
-  host.innerHTML='<div class="wg wg2" role="group" aria-label="Guided practice"><div class="wg-prog" aria-hidden="true">'+dots+'</div><div class="wg2-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="r0" cx="60" cy="60" r="54"/><circle class="r1" cx="60" cy="60" r="54" style="stroke-dasharray:'+C+';stroke-dashoffset:0"/></svg>'+(s.br?'<div class="wg-br on" aria-hidden="true"></div>':'')+'<b id="wgt">'+(s.s?fmt(st.left):'✦')+'</b></div><div class="wg2-txt"><h4>'+wEsc(s.t)+'</h4><p class="wg-d">'+wEsc(s.d||'')+'</p></div>'+fig+'<p class="wg2-hint">Tap anywhere to pause</p><div class="wg2-ctl"><button data-gb aria-label="Previous step">⏮</button><button data-gp aria-label="Pause or resume">⏯</button><button data-gn aria-label="Next step">⏭</button></div><div class="wg2-pz" aria-hidden="true">Paused. Tap to continue.</div></div>';
+  host.innerHTML='<div class="wg wg2" role="group" aria-label="Guided practice"><div class="wg-prog" aria-hidden="true">'+dots+'</div><div class="wg2-orb'+(s.br?' br':'')+'" aria-hidden="true"><i></i></div><div class="wg2-txt"><h4>'+wEsc(s.t)+'</h4><p class="wg-d">'+wEsc(s.d||'')+'</p></div>'+fig+'<p class="wg2-hint">Take all the time you need. Tap anywhere to pause.</p><div class="wg2-ctl"><button data-gb aria-label="Previous step">⏮</button><button data-gp aria-label="Pause or resume">⏯</button><button data-gn aria-label="Next step">⏭</button></div><div class="wg2-pz" aria-hidden="true">Paused. Tap to continue.</div></div>';
   var w=host.querySelector('.wg2');
   w.onclick=function(e){if(e.target.closest('.wg2-ctl'))return;st.paused=!st.paused;paint()};
   host.querySelector('[data-gb]').onclick=function(){begin(Math.max(0,st.i-1))};host.querySelector('[data-gn]').onclick=function(){next()};host.querySelector('[data-gp]').onclick=function(){st.paused=!st.paused;paint()}}
