@@ -126,14 +126,21 @@ function wBuf(S,k){S.bufs=S.bufs||{};if(S.bufs[k])return S.bufs[k];var sr=S.c.sa
  else{var d=13;b=S.c.createBuffer(2,sr*d,sr);var a0=wThunderCh(sr,d),a1=wThunderCh(sr,d),pk=0;for(var i=0;i<a0.length;i++)pk=Math.max(pk,Math.abs(a0[i]),Math.abs(a1[i]));var sc=.85/pk;for(i=0;i<a0.length;i++){a0[i]*=sc;a1[i]*=sc}b.getChannelData(0).set(a0);b.getChannelData(1).set(a1)}
  return S.bufs[k]=b}
 function wLoop(S,buf,gain){var s=S.c.createBufferSource(),g=S.c.createGain();s.buffer=buf;s.loop=true;g.gain.value=gain;s.connect(g);g.connect(S.m);s.start();return[{s:s,g:g}]}
+
+/* real recordings win when present: /sounds/<name>.ogg|.mp3 ; otherwise synthesized fallback */
+function wFileOr(S,k,file,fb){var nodes=[],done=false;
+ function use(b){if(!S.on[k])return;var s=S.c.createBufferSource(),g=S.c.createGain();s.buffer=b;s.loop=true;g.gain.value=1;s.connect(g);g.connect(S.m);s.start();nodes.push({s:s,g:g})}
+ function tryExt(i){var ex=['ogg','mp3'];if(i>=ex.length){if(S.on[k])fb(nodes);return}
+  fetch('sounds/'+file+'.'+ex[i]).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(ab){return new Promise(function(res,rej){S.c.decodeAudioData(ab,res,rej)})}).then(use,function(){tryExt(i+1)})}
+ tryExt(0);return nodes}
 var WSOUNDS={
- rain:{n:'Rain',start:function(S){return wLoop(S,wBuf(S,'rain'),1)}},
- thunder:{n:'Thunderstorm',start:function(S){var n=wLoop(S,wBuf(S,'rain'),1.15),w=wNoise(S,'lowpass',380,.6,.05);w.out.connect(S.m);
+ rain:{n:'Rain',start:function(S){return wFileOr(S,'rain','rain',function(n){wLoop(S,wBuf(S,'rain'),1).forEach(function(x){n.push(x)})})}},
+ thunder:{n:'Thunderstorm',start:function(S){return wFileOr(S,'thunder','thunderstorm',function(nn){WSOUNDS.thunder.thunderSynth(S).forEach(function(x){nn.push(x)})})},thunderSynth:function(S){var n=wLoop(S,wBuf(S,'rain'),1.15),w=wNoise(S,'lowpass',380,.6,.05);w.out.connect(S.m);
   function boom(){if(!S.on.thunder)return;var buf=wBuf(S,'th'+Math.floor(Math.random()*3)),src=S.c.createBufferSource(),g=S.c.createGain(),f=S.c.createBiquadFilter();src.buffer=buf;f.type='lowpass';f.frequency.value=900+Math.random()*3500;g.gain.value=.55+Math.random()*.45;src.connect(f);f.connect(g);g.connect(S.m);src.start();S.timers.thunder=setTimeout(boom,9000+Math.random()*16000)}
   S.timers.thunder=setTimeout(boom,2500);return n.concat([w])}},
  forest:{n:'Forest',i:'🌲',start:function(S){var w=wNoise(S,'lowpass',450,.6,.18),lfo=S.c.createOscillator(),lg=S.c.createGain();lfo.frequency.value=.12;lg.gain.value=.08;lfo.connect(lg);lg.connect(w.g.gain);lfo.start();w.out.connect(S.m);
   function bird(){if(!S.on.forest)return;var t=S.c.currentTime+.05,base=2200+Math.random()*1800,n=2+Math.floor(Math.random()*4);for(var i=0;i<n;i++){var o=S.c.createOscillator(),g=S.c.createGain(),s=t+i*.16;o.type='sine';o.frequency.setValueAtTime(base,s);o.frequency.linearRampToValueAtTime(base*(1.15+Math.random()*.2),s+.09);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.05,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.12);o.connect(g);g.connect(S.m);o.start(s);o.stop(s+.15)}S.timers.forest=setTimeout(bird,2500+Math.random()*5500)}S.timers.forest=setTimeout(bird,1200);return[w,{s:lfo}]}},
- ocean:{n:'Ocean waves',start:function(S){return wLoop(S,wBuf(S,'ocean'),1)}},
+ ocean:{n:'Ocean waves',start:function(S){return wFileOr(S,'ocean','ocean',function(n){wLoop(S,wBuf(S,'ocean'),1).forEach(function(x){n.push(x)})})}},
  bowls:{n:'Singing bowls',i:'🔔',start:function(S){var F=[196,220,246.9,261.6,293.7];function strike(){if(!S.on.bowls)return;var t=S.c.currentTime+.05,f=F[Math.floor(Math.random()*F.length)];wTone(S,f,t,9,.16);wTone(S,f*2.76,t,5.5,.07);wTone(S,f*5.4,t,3,.03);S.timers.bowls=setTimeout(strike,11000+Math.random()*7000)}strike();return[]}},
  chimes:{n:'Soft chimes',i:'✨',start:function(S){var F=[659.3,784,880,987.8,1174.7,1318.5];function ring(){if(!S.on.chimes)return;var t=S.c.currentTime+.05,f=F[Math.floor(Math.random()*F.length)];wTone(S,f,t,3.2,.07);wTone(S,f*2,t,1.6,.02);S.timers.chimes=setTimeout(ring,1800+Math.random()*4200)}ring();return[]}}};
 function wSndToggle(k){var S=wSnd();if(!S)return;if(S.c.state==='suspended')S.c.resume();
