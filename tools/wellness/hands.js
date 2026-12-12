@@ -64,7 +64,13 @@ function ankle(theta,letters,arrows){var px=130,py=110,a=theta*R,fx=px+Math.cos(
 function towel(tilt,arrows){var a=tilt*R,hx=150,hy=170,tx=hx+Math.sin(a)*76,ty=hy-Math.cos(a)*76,sh=[line([[20,hy],[hx,hy]],42),line([[hx,hy],[tx,ty]],34)];
  var hand=[34,224-(tilt<0?18:0)],t='<path d="M'+(tx+10)+','+(ty+8)+' Q'+(tx+22)+','+(ty+80)+' '+hand[0]+','+hand[1]+'" fill="none" stroke="#f5f0ff" stroke-width="9" stroke-linecap="round"/><circle cx="'+hand[0]+'" cy="'+hand[1]+'" r="20" fill="'+SK+'" stroke="'+OUT+'" stroke-width="4"/>';
  return body(sh,arrows)+t}
+function stand(up,arrows){var gy=240,sh,g='<line x1="20" y1="'+gy+'" x2="280" y2="'+gy+'" stroke="#8a74b8" stroke-width="3"/>';
+ if(!up)sh=[line([[120,20],[120,216]],40),line([[120,222],[215,222]],30)];
+ else sh=[line([[120,20],[132,170]],40),line([[136,176],[212,222]],30)];
+ return g+body(sh,arrows)}
 var F={
+ footflat:function(){return stand(0,'')},
+ heelup:function(){return stand(1,arrow(60,200,60,140))},
  open:function(){var c=function(x,y,a){return arrow(x,y,x+Math.sin(a*R)*30,y-Math.cos(a*R)*30)};return H(2.4,-62,12,0,c(104,92,-30)+c(196,96,30))},
  fist:function(){return fist(arrow(70,150,106,150)+arrow(230,150,196,150))},
  relaxed:function(){return H(.7,-34,0,0,'')},
@@ -89,8 +95,8 @@ var F={
  towel1:function(){return towel(14,'')},
  towel2:function(){return towel(-14,arrow(60,196,30,196))}
 };
-var M={handopen:['open','fist'],fingerext:['open','fist'],softgrip:['open','fist'],thumbopen:['thumbtuck','thumbwide'],wristcircle:['wristflex','wristext'],scrubstretch:['wristneutral','fingerpull'],handrecover:['open','back'],prayerstretch:['prayer','prayerlow'],forearmrelease:['forearm1','forearm2'],toespread:['toespread','toecurl'],ballroll:['ball1','ball2'],ankleabc:['point','abc'],towelcalf:['towel1','towel2'],footmob:['point','flex'],anklemob:['flex','point']};
-var CAP={toespread:['Spread the toes wide','Curl them under'],toecurl:0,ballroll:['Roll the foot forward','Roll it back'],ankleabc:['Point the toes','Trace each letter'],towelcalf:['Loop the towel','Ease the toes toward you'],footmob:['Point the toes','Flex the toes'],anklemob:['Flex the toes','Point the toes'],handrecover:['Palm side','Back of the hand'],scrubstretch:['Wrist neutral','Gently draw fingers back'],forearmrelease:['Thumb at the wrist','Stroke toward the elbow'],prayerstretch:['Palms together','Lower the hands slowly'],thumbopen:['Thumb tucked in','Thumb stretched wide'],wristcircle:['Bend the wrist down','Bend it back']};
+var M={handopen:['open','fist'],fingerext:['open','fist'],softgrip:['open','fist'],thumbopen:['thumbtuck','thumbwide'],wristcircle:['wristflex','wristext'],scrubstretch:['wristneutral','fingerpull'],handrecover:['open','back'],prayerstretch:['prayer','prayerlow'],forearmrelease:['forearm1','forearm2'],toespread:['toespread','toecurl'],ballroll:['ball1','ball2'],ankleabc:['point','abc'],towelcalf:['towel1','towel2'],footmob:['point','flex'],anklemob:['flex','point'],heelraise:['footflat','heelup']};
+var CAP={heelraise:['Heels down','Rise onto the toes'],toespread:['Spread the toes wide','Curl them under'],toecurl:0,ballroll:['Roll the foot forward','Roll it back'],ankleabc:['Point the toes','Trace each letter'],towelcalf:['Loop the towel','Ease the toes toward you'],footmob:['Point the toes','Flex the toes'],anklemob:['Flex the toes','Point the toes'],handrecover:['Palm side','Back of the hand'],scrubstretch:['Wrist neutral','Gently draw fingers back'],forearmrelease:['Thumb at the wrist','Stroke toward the elbow'],prayerstretch:['Palms together','Lower the hands slowly'],thumbopen:['Thumb tucked in','Thumb stretched wide'],wristcircle:['Bend the wrist down','Bend it back']};
 return{has:function(id){return!!M[id]},keys:function(id){return M[id]},svg:function(k,bg){return svg(F[k](),bg)},
  cap:function(id,i){var m=window.WM&&WM[id];return(CAP[id]&&CAP[id][i])||(m&&m.cap&&(m.cap[i]||m.cap[0]))||''},
  animate:function(el,id){var ks=M[id],t=null,on=0,n=0;el.innerHTML='<div class="wh-st"><div class="wh-f on">'+WH.svg(ks[0])+'</div><div class="wh-f">'+WH.svg(ks[1])+'</div></div>';
