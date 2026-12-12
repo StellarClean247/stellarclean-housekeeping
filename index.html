@@ -1122,6 +1122,16 @@ body:before,body:after{display:none!important}
 .wg2-orb.br i{animation-duration:10s}@keyframes wgorb{0%,100%{transform:scale(.82);opacity:.8}50%{transform:scale(1.08);opacity:1}}
 .wg2.pz .wg2-orb i{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.wg2-orb i{animation:none}}
 
+.wgs{position:relative;padding:6px 0 6px 52px;margin:8px 0}
+.wgs:before{content:"";position:absolute;left:19px;top:18px;bottom:30px;width:2px;background:linear-gradient(#ffd98a,rgba(205,189,245,.35) 60%,rgba(205,189,245,.1))}
+.wgs-i{position:relative;margin:0 0 22px;opacity:.55;transition:opacity .8s}.wgs-i.lit{opacity:1}
+.wgs-n{position:absolute;left:-52px;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 17px var(--serif);font-style:normal;color:#ffe9b8;background:#241447;border:1.5px solid rgba(255,217,138,.55);transition:box-shadow .8s,background .8s}
+.wgs-i.lit .wgs-n{background:#ffd98a;color:#1c1040;box-shadow:0 0 18px rgba(255,217,138,.6)}
+.wgs-c{padding-top:2px}.wgs-c h4{font:600 22px/1.2 var(--serif);color:#ffe9b8;margin:2px 0 6px}.wgs-c p{font:500 17px/1.6 var(--sans);color:#f0e6ff;margin:0 0 8px}
+.wgs-t{display:inline-block;font:italic 500 13px var(--serif);color:#ffd98a;opacity:.85}
+.wgs .wg-fig{width:140px;margin:8px 0}.wgs .wg2-orb{width:96px;height:96px;margin:8px 0}
+.wgs-end .wgs-n{font-size:18px}
+
 /*WELLCSS:END*/
 .hch{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;align-items:center}.hcl{flex:0 0 100%;font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}.hc{font:500 13px/1 var(--sans);padding:6px 9px;border:1px solid rgba(255,217,138,.55);border-radius:999px;background:rgba(255,217,138,.1)}.hc b{font-weight:600}.hc em{font-style:normal;color:var(--gold);font-weight:600}
 .nath{margin:6px 0 8px;font:500 14px/1.3 var(--sans)}.nath b{color:var(--gold);font-weight:600;letter-spacing:.04em}
@@ -3037,23 +3047,15 @@ var WORN=(function(){var G='#b8923a',L='#7a5f9a',L2='#a99bc4';
 var WEXTRA={};
 var WSAFE988='<p class="w-note2"><b>If today feels like too much:</b> these are gentle tools, not treatment. If you are in the U.S. and need to talk to someone right now, call or text <b>988</b> (Suicide &amp; Crisis Lifeline). For an emergency, call <b>911</b>. A doctor or counselor can help with ongoing stress, sleep or anxiety.</p>';
 /* ---- shared guided player: steps [{t,d,s,br,m}] ; s = seconds (omit for tap-to-continue) ---- */
-function wGuide(host,steps,opt){opt=opt||{};var st={i:0,left:0,tot:0,tm:null,paused:false,done:false},C=2*Math.PI*54;
- function stop(){if(st.tm)clearInterval(st.tm);st.tm=null}
- function fmt(n){return Math.floor(n/60)+':'+('0'+(n%60)).slice(-2)}
- function dur(s){return s.s||Math.max(26,Math.round(12+((s.d||'').split(/\s+/).length)*1.1))}
- function paint(){var w=host.querySelector('.wg2');if(!w)return;w.classList.toggle('pz',st.paused)}
- function run(){stop();st.paused=false;paint();st.tm=setInterval(function(){if(!host.isConnected){stop();return}if(st.paused)return;st.left--;paint();if(st.left<=0)next()},1000)}
- function begin(k){stop();st.i=k;st.tot=dur(steps[k]);st.left=st.tot;draw();run()}
- function next(){stop();if(st.i+1>=steps.length){st.done=true;draw();try{WS.snd=true;wBeep();WS.snd=false}catch(e){}return}begin(st.i+1)}
- function draw(){if(!host.isConnected){stop();return}
-  if(st.done){host.innerHTML='<div class="wg wg-done"><div class="wg-mark">✦</div><h4>'+wEsc(opt.doneT||'Well done')+'</h4><p>'+wEsc(opt.done||'That was enough. Be kind to yourself the rest of the day.')+'</p><p class="w-btns"><button class="w-b" data-gr>Do it again</button></p></div>';host.querySelector('[data-gr]').onclick=function(){st.done=false;begin(0)};return}
-  var s=steps[st.i],dots=steps.map(function(x,k){return'<i class="'+(k<st.i?'d':k===st.i?'c':'')+'"></i>'}).join('');
-  var fig='';if(s.m&&WM[s.m]){try{fig='<div class="wg-fig">'+(WH.has(s.m)?WH.svg(WH.keys(s.m)[0]):WF.svg(WP[WM[s.m].f[0]]))+'</div>'}catch(e){}}
-  host.innerHTML='<div class="wg wg2" role="group" aria-label="Guided practice"><div class="wg-prog" aria-hidden="true">'+dots+'</div><div class="wg2-orb'+(s.br?' br':'')+'" aria-hidden="true"><i></i></div><div class="wg2-txt"><h4>'+wEsc(s.t)+'</h4><p class="wg-d">'+wEsc(s.d||'')+'</p></div>'+fig+'<p class="wg2-hint">Take all the time you need. Tap anywhere to pause.</p><div class="wg2-ctl"><button data-gb aria-label="Previous step">⏮</button><button data-gp aria-label="Pause or resume">⏯</button><button data-gn aria-label="Next step">⏭</button></div><div class="wg2-pz" aria-hidden="true">Paused. Tap to continue.</div></div>';
-  var w=host.querySelector('.wg2');
-  w.onclick=function(e){if(e.target.closest('.wg2-ctl'))return;st.paused=!st.paused;paint()};
-  host.querySelector('[data-gb]').onclick=function(){begin(Math.max(0,st.i-1))};host.querySelector('[data-gn]').onclick=function(){next()};host.querySelector('[data-gp]').onclick=function(){st.paused=!st.paused;paint()}}
- begin(0);return{stop:stop}}
+function wGuide(host,steps,opt){opt=opt||{};var io=null;
+ function stop(){if(io){try{io.disconnect()}catch(e){}io=null}}
+ function hint(s){if(!s.s)return'';var n=s.s;return'<span class="wgs-t">'+(n>=60?(Math.round(n/6)/10)+' min':n+' seconds')+'</span>'}
+ var h='<div class="wgs">'+steps.map(function(s,i){var fig='';if(s.m&&WM[s.m]){try{fig='<div class="wg-fig">'+(WH.has(s.m)?WH.svg(WH.keys(s.m)[0]):WF.svg(WP[WM[s.m].f[0]]))+'</div>'}catch(e){}}
+  return'<div class="wgs-i"><i class="wgs-n">'+(i+1)+'</i><div class="wgs-c"><h4>'+wEsc(s.t)+'</h4><p>'+wEsc(s.d||'')+'</p>'+(s.br?'<div class="wg2-orb br" aria-hidden="true"><i></i></div>':'')+fig+hint(s)+'</div></div>'}).join('')+
+  '<div class="wgs-i wgs-end"><i class="wgs-n">✦</i><div class="wgs-c"><h4>'+wEsc(opt.doneT||'That is enough')+'</h4><p>'+wEsc(opt.done||'Be kind to yourself the rest of the day.')+'</p></div></div></div>';
+ host.innerHTML=h;
+ try{io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('lit')})},{threshold:.35});host.querySelectorAll('.wgs-i').forEach(function(x){io.observe(x)})}catch(e){host.querySelectorAll('.wgs-i').forEach(function(x){x.classList.add('lit')})}
+ return{stop:stop}}
 function wGuideCard(h,sub,steps,opt){return{h:h,sub:sub,steps:steps,opt:opt}}
 /* ---- The Nervous System Sanctuary ---- */
 var WPMR=['hands','forearms','upper arms','shoulders','face','chest and upper back','belly','thighs and hips','calves and feet'];
