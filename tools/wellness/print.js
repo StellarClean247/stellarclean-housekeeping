@@ -14,7 +14,7 @@ function wWhen(id){if(WBEFORE.indexOf(id)>-1&&WAFTER.indexOf(id)<0&&WDURING.inde
  var s=wSetOf(id);return s.when!=='Anytime'?s.when:'Before or after cleaning, or on a rest day'}
 function wTitle(id){var m=WM[id],n=m.n;if(WTRAD[id])n=n.replace(/\s*\([^)]*\)\s*$/,'');return n}
 function wShortTitle(m){return m.n}
-function wCardHtml(id,mode,ix){var m=WM[id];if(!m)return'';var S=wSetOf(id),A=m.f[0],B=m.f[m.f.length>1?1:0],pr=WF.ill.pair(WP[A],WP[B],m.ar),two=pr[1],
+function wCardHtml(id,mode,ix){var m=WM[id];if(!m)return'';var S=wSetOf(id),A=m.f[0],B=m.f[m.f.length>1?1:0],pr=[WF.svg(WP[A]),WF.svg(WP[B])],two=pr[1],
  muscles=m.ar.map(function(a){return WAREAS[a]}).filter(Boolean).join(' · ');
  var steps=m.st.slice(0,5).map(function(s,i){return'<li><i>'+(i+1)+'</i><span>'+wEsc(s)+'</span></li>'}).join('');
  var fig='<div class="wc-figs"><figure>'+pr[0]+'<figcaption>Begin'+(m.cap&&m.cap[0]?': '+wEsc(m.cap[0]):'')+'</figcaption></figure>'+(A!==B?'<figure>'+pr[1]+'<figcaption>Finish'+(m.cap&&m.cap[1]?': '+wEsc(m.cap[1]):'')+'</figcaption></figure>':'')+'</div>';
