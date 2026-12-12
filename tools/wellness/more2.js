@@ -96,12 +96,44 @@ function wSnd(){var S=WS.sn;if(S)return S;var AC=window.AudioContext||window.web
  S=WS.sn={c:c,m:m,nb:nb,on:{},nodes:{},timers:{},end:null,tm:null};return S}
 function wNoise(S,type,freq,q,gain){var s=S.c.createBufferSource();s.buffer=S.nb;s.loop=true;var f=S.c.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q||.7;var g=S.c.createGain();g.gain.value=gain;s.connect(f);f.connect(g);s.start();return{s:s,f:f,g:g,out:g}}
 function wTone(S,freq,t,dur,vol,type,dest){var o=S.c.createOscillator(),g=S.c.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest||S.m);o.start(t);o.stop(t+dur+.1)}
+
+/* ---- realistic buffers, rendered once in the browser ---- */
+function wPink(n){var o=new Float32Array(n),b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,i,w;for(i=0;i<n;i++){w=Math.random()*2-1;b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;o[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}return o}
+function wLP(x,fc,sr){var a=1-Math.exp(-2*Math.PI*fc/sr),y=0,o=new Float32Array(x.length);for(var i=0;i<x.length;i++){y+=a*(x[i]-y);o[i]=y}return o}
+function wLoopify(o,N,X){var out=new Float32Array(N),i,w;for(i=0;i<N;i++){if(i<X){w=i/X;out[i]=o[i]*w+o[N+i]*(1-w)}else out[i]=o[i]}return out}
+function wNorm(a,pk){var m=0,i;for(i=0;i<a.length;i++){var v=Math.abs(a[i]);if(v>m)m=v}if(m>0){var k=pk/m;for(i=0;i<a.length;i++)a[i]*=k}return a}
+function wRainCh(sr,N){var X=sr,len=N+X,o=new Float32Array(len),i,j,p=wPink(len),l1=wLP(p,6500,sr),l2=wLP(p,220,sr);for(i=0;i<len;i++)o[i]=(l1[i]-l2[i])*.9;
+ var drops=Math.floor(len/sr*420);for(i=0;i<drops;i++){var pos=Math.floor(Math.random()*(len-sr*.1)),amp=Math.pow(Math.random(),2.2)*.55+.03,r=Math.random();
+  if(r<.5){var f0=1500+Math.random()*5500,tau=(.002+Math.random()*.006)*sr,up=.5+Math.random();for(j=0;j<tau*5;j++){o[pos+j]+=amp*Math.sin(2*Math.PI*f0*(j/sr)*(1+up*j/tau*.15))*Math.exp(-j/tau)}}
+  else if(r<.9){var tc=.0012*sr;for(j=0;j<tc*8;j++)o[pos+j]+=amp*.5*(Math.random()*2-1)*Math.exp(-j/tc)}
+  else{var f1=300+Math.random()*500,t2=.014*sr;for(j=0;j<t2*5;j++)o[pos+j]+=amp*.8*Math.sin(2*Math.PI*f1*(j/sr))*Math.exp(-j/t2)}}
+ return wLoopify(o,N,X)}
+function wOceanCh(sr,N,shift){var X=sr*2,len=N+X,E=new Float32Array(len),H=new Float32Array(len),t=Math.random()*3+shift,i;
+ while(t<len/sr){var P=6.5+Math.random()*4,R=P*.42,s=Math.floor(t*sr),amp=.6+Math.random()*.4,L=Math.floor((R+P*.9)*sr);
+  for(i=0;i<L&&s+i<len;i++){var tt=i/sr,e;if(tt<R){var x=tt/R;e=Math.pow(Math.sin(x*Math.PI/2),2.2)}else{e=Math.exp(-(tt-R)*.9)}E[s+i]+=amp*e;if(tt>=R*.9)H[s+i]+=amp*Math.exp(-(tt-R*.9)*.7)*(1-Math.exp(-(tt-R*.9)*6))}
+  t+=P*(.85+Math.random()*.3)}
+ var p=wPink(len),y=0,o=new Float32Array(len),w=wPink(len),hp=wLP(w,800,sr),k;
+ for(i=0;i<len;i++){var e2=Math.min(1,E[i]),fc=120+2800*Math.pow(e2,1.4);k=1-Math.exp(-2*Math.PI*fc/sr);y+=k*(p[i]*3-y);o[i]=y*(.1+.9*e2)*1.4+(w[i]-hp[i])*Math.min(1,H[i])*.9}
+ return wLoopify(o,N,X)}
+function wThunderCh(sr,d){var N=Math.floor(sr*d),o=new Float32Array(N),env=new Float32Array(N),i,b=0,y=0,sw=[[.25,1,1.4]],n;for(n=0;n<6;n++){var tc=.6+Math.random()*6;sw.push([tc,Math.random()*.7*Math.exp(-tc/5),.6+Math.random()*1.3])}
+ for(n=0;n<sw.length;n++){var c=sw[n][0],a=sw[n][1],wd=sw[n][2];for(i=0;i<N;i++){var tt=i/sr-c,q=tt<0?tt/(wd*.25):tt/wd;env[i]+=a*Math.exp(-q*q)}}
+ for(i=0;i<N;i++){var tm=i/sr;b=(b+(Math.random()*2-1)*.02)/1.02;var e=env[i]*Math.exp(-tm/5.5),fc=60+300*Math.min(1,env[i]),k=1-Math.exp(-2*Math.PI*fc/sr);y+=k*(b*30-y);o[i]=y*e}
+ [[.06,.9,.02],[.14,.45,.03],[.32,.3,.04]].forEach(function(cr){var s=Math.floor(cr[0]*sr),last=0;for(var j=0;j<cr[2]*sr*5&&s+j<N;j++){var wv=Math.random()*2-1,hpv=wv-last;last=wv;o[s+j]+=cr[1]*hpv*Math.exp(-j/(cr[2]*sr))}});
+ return o}
+function wBuf(S,k){S.bufs=S.bufs||{};if(S.bufs[k])return S.bufs[k];var sr=S.c.sampleRate,b;
+ if(k==='rain'){b=S.c.createBuffer(2,sr*10,sr);for(var c=0;c<2;c++)b.getChannelData(c).set(wNorm(wRainCh(sr,sr*10),.7))}
+ else if(k==='ocean'){b=S.c.createBuffer(2,sr*40,sr);for(var c2=0;c2<2;c2++)b.getChannelData(c2).set(wNorm(wOceanCh(sr,sr*40,c2*.9),.75))}
+ else{var d=13;b=S.c.createBuffer(2,sr*d,sr);var a0=wThunderCh(sr,d),a1=wThunderCh(sr,d),pk=0;for(var i=0;i<a0.length;i++)pk=Math.max(pk,Math.abs(a0[i]),Math.abs(a1[i]));var sc=.85/pk;for(i=0;i<a0.length;i++){a0[i]*=sc;a1[i]*=sc}b.getChannelData(0).set(a0);b.getChannelData(1).set(a1)}
+ return S.bufs[k]=b}
+function wLoop(S,buf,gain){var s=S.c.createBufferSource(),g=S.c.createGain();s.buffer=buf;s.loop=true;g.gain.value=gain;s.connect(g);g.connect(S.m);s.start();return[{s:s,g:g}]}
 var WSOUNDS={
- rain:{n:'Rain',i:'☔',start:function(S){var a=wNoise(S,'highpass',500,.5,.25),b=wNoise(S,'lowpass',5000,.5,.6);a.out.connect(b.f);var c=wNoise(S,'lowpass',900,.5,.25);b.out.connect(S.m);c.out.connect(S.m);return[a,b,c]}},
- thunder:{n:'Thunderstorm',i:'⛈',start:function(S){var a=WSOUNDS.rain.start(S),T=S.c,tm=null;function boom(){if(!S.on.thunder)return;var t=T.currentTime+.1,n=wNoise(S,'lowpass',140,.7,.0001);n.out.connect(S.m);n.g.gain.setValueAtTime(.0001,t);n.g.gain.linearRampToValueAtTime(1.1,t+.6);n.g.gain.exponentialRampToValueAtTime(.0001,t+6);setTimeout(function(){try{n.s.stop()}catch(e){}},7000);S.timers.thunder=setTimeout(boom,12000+Math.random()*20000)}S.timers.thunder=setTimeout(boom,3000);return a}},
+ rain:{n:'Rain',start:function(S){return wLoop(S,wBuf(S,'rain'),1)}},
+ thunder:{n:'Thunderstorm',start:function(S){var n=wLoop(S,wBuf(S,'rain'),1.15),w=wNoise(S,'lowpass',380,.6,.05);w.out.connect(S.m);
+  function boom(){if(!S.on.thunder)return;var buf=wBuf(S,'th'+Math.floor(Math.random()*3)),src=S.c.createBufferSource(),g=S.c.createGain(),f=S.c.createBiquadFilter();src.buffer=buf;f.type='lowpass';f.frequency.value=900+Math.random()*3500;g.gain.value=.55+Math.random()*.45;src.connect(f);f.connect(g);g.connect(S.m);src.start();S.timers.thunder=setTimeout(boom,9000+Math.random()*16000)}
+  S.timers.thunder=setTimeout(boom,2500);return n.concat([w])}},
  forest:{n:'Forest',i:'🌲',start:function(S){var w=wNoise(S,'lowpass',450,.6,.18),lfo=S.c.createOscillator(),lg=S.c.createGain();lfo.frequency.value=.12;lg.gain.value=.08;lfo.connect(lg);lg.connect(w.g.gain);lfo.start();w.out.connect(S.m);
   function bird(){if(!S.on.forest)return;var t=S.c.currentTime+.05,base=2200+Math.random()*1800,n=2+Math.floor(Math.random()*4);for(var i=0;i<n;i++){var o=S.c.createOscillator(),g=S.c.createGain(),s=t+i*.16;o.type='sine';o.frequency.setValueAtTime(base,s);o.frequency.linearRampToValueAtTime(base*(1.15+Math.random()*.2),s+.09);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.05,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.12);o.connect(g);g.connect(S.m);o.start(s);o.stop(s+.15)}S.timers.forest=setTimeout(bird,2500+Math.random()*5500)}S.timers.forest=setTimeout(bird,1200);return[w,{s:lfo}]}},
- ocean:{n:'Ocean waves',i:'🌊',start:function(S){var a=wNoise(S,'lowpass',700,.5,.12),lfo=S.c.createOscillator(),lg=S.c.createGain();lfo.frequency.value=.09;lg.gain.value=.1;lfo.connect(lg);lg.connect(a.g.gain);lfo.start();a.out.connect(S.m);var b=wNoise(S,'bandpass',1800,.5,.05),l2=S.c.createOscillator(),g2=S.c.createGain();l2.frequency.value=.09;g2.gain.value=.04;l2.connect(g2);g2.connect(b.g.gain);l2.start();b.out.connect(S.m);return[a,b,{s:lfo},{s:l2}]}},
+ ocean:{n:'Ocean waves',start:function(S){return wLoop(S,wBuf(S,'ocean'),1)}},
  bowls:{n:'Singing bowls',i:'🔔',start:function(S){var F=[196,220,246.9,261.6,293.7];function strike(){if(!S.on.bowls)return;var t=S.c.currentTime+.05,f=F[Math.floor(Math.random()*F.length)];wTone(S,f,t,9,.16);wTone(S,f*2.76,t,5.5,.07);wTone(S,f*5.4,t,3,.03);S.timers.bowls=setTimeout(strike,11000+Math.random()*7000)}strike();return[]}},
  chimes:{n:'Soft chimes',i:'✨',start:function(S){var F=[659.3,784,880,987.8,1174.7,1318.5];function ring(){if(!S.on.chimes)return;var t=S.c.currentTime+.05,f=F[Math.floor(Math.random()*F.length)];wTone(S,f,t,3.2,.07);wTone(S,f*2,t,1.6,.02);S.timers.chimes=setTimeout(ring,1800+Math.random()*4200)}ring();return[]}}};
 function wSndToggle(k){var S=wSnd();if(!S)return;if(S.c.state==='suspended')S.c.resume();
