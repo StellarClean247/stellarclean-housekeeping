@@ -3061,8 +3061,8 @@ function wPink(n){var o=new Float32Array(n),b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,i
 function wLP(x,fc,sr){var a=1-Math.exp(-2*Math.PI*fc/sr),y=0,o=new Float32Array(x.length);for(var i=0;i<x.length;i++){y+=a*(x[i]-y);o[i]=y}return o}
 function wLoopify(o,N,X){var out=new Float32Array(N),i,w;for(i=0;i<N;i++){if(i<X){w=i/X;out[i]=o[i]*w+o[N+i]*(1-w)}else out[i]=o[i]}return out}
 function wNorm(a,pk){var m=0,i;for(i=0;i<a.length;i++){var v=Math.abs(a[i]);if(v>m)m=v}if(m>0){var k=pk/m;for(i=0;i<a.length;i++)a[i]*=k}return a}
-function wRainCh(sr,N){var X=sr,len=N+X,o=new Float32Array(len),i,j,p=wPink(len),l1=wLP(p,6500,sr),l2=wLP(p,220,sr);for(i=0;i<len;i++)o[i]=(l1[i]-l2[i])*.9;
- var drops=Math.floor(len/sr*420);for(i=0;i<drops;i++){var pos=Math.floor(Math.random()*(len-sr*.1)),amp=Math.pow(Math.random(),2.2)*.55+.03,r=Math.random();
+function wRainCh(sr,N,dens,hiss,hf){dens=dens||420;hiss=hiss||.9;hf=hf||6500;var X=sr,len=N+X,o=new Float32Array(len),i,j,p=wPink(len),l1=wLP(p,hf,sr),l2=wLP(p,300,sr);for(i=0;i<len;i++)o[i]=(l1[i]-l2[i])*hiss;
+ var drops=Math.floor(len/sr*dens);for(i=0;i<drops;i++){var pos=Math.floor(Math.random()*(len-sr*.1)),amp=Math.pow(Math.random(),2.2)*.55+.03,r=Math.random();
   if(r<.5){var f0=1500+Math.random()*5500,tau=(.002+Math.random()*.006)*sr,up=.5+Math.random();for(j=0;j<tau*5;j++){o[pos+j]+=amp*Math.sin(2*Math.PI*f0*(j/sr)*(1+up*j/tau*.15))*Math.exp(-j/tau)}}
   else if(r<.9){var tc=.0012*sr;for(j=0;j<tc*8;j++)o[pos+j]+=amp*.5*(Math.random()*2-1)*Math.exp(-j/tc)}
   else{var f1=300+Math.random()*500,t2=.014*sr;for(j=0;j<t2*5;j++)o[pos+j]+=amp*.8*Math.sin(2*Math.PI*f1*(j/sr))*Math.exp(-j/t2)}}
@@ -3080,9 +3080,10 @@ function wThunderCh(sr,d){var N=Math.floor(sr*d),o=new Float32Array(N),env=new F
  [[.06,.9,.02],[.14,.45,.03],[.32,.3,.04]].forEach(function(cr){var s=Math.floor(cr[0]*sr),last=0;for(var j=0;j<cr[2]*sr*5&&s+j<N;j++){var wv=Math.random()*2-1,hpv=wv-last;last=wv;o[s+j]+=cr[1]*hpv*Math.exp(-j/(cr[2]*sr))}});
  return o}
 function wBuf(S,k){S.bufs=S.bufs||{};if(S.bufs[k])return S.bufs[k];var sr=S.c.sampleRate,b;
- if(k==='rain'){b=S.c.createBuffer(2,sr*10,sr);for(var c=0;c<2;c++)b.getChannelData(c).set(wNorm(wRainCh(sr,sr*10),.7))}
+ if(k==='storm'){b=S.c.createBuffer(2,sr*10,sr);for(var c3=0;c3<2;c3++)b.getChannelData(c3).set(wNorm(wRainCh(sr,sr*10,2800,2.1,9000),.9))}
+ else if(k==='rain'){b=S.c.createBuffer(2,sr*10,sr);for(var c=0;c<2;c++)b.getChannelData(c).set(wNorm(wRainCh(sr,sr*10),.7))}
  else if(k==='ocean'){b=S.c.createBuffer(2,sr*40,sr);for(var c2=0;c2<2;c2++)b.getChannelData(c2).set(wNorm(wOceanCh(sr,sr*40,c2*.9),.75))}
- else{var d=13;b=S.c.createBuffer(2,sr*d,sr);var a0=wThunderCh(sr,d),a1=wThunderCh(sr,d),pk=0;for(var i=0;i<a0.length;i++)pk=Math.max(pk,Math.abs(a0[i]),Math.abs(a1[i]));var sc=.85/pk;for(i=0;i<a0.length;i++){a0[i]*=sc;a1[i]*=sc}b.getChannelData(0).set(a0);b.getChannelData(1).set(a1)}
+ else{var d=13;b=S.c.createBuffer(2,sr*d,sr);var a0=wThunderCh(sr,d),a1=wThunderCh(sr,d),pk=0;for(var i=0;i<a0.length;i++)pk=Math.max(pk,Math.abs(a0[i]),Math.abs(a1[i]));var sc=2.6/pk;for(i=0;i<a0.length;i++){a0[i]=Math.tanh(a0[i]*sc)*.95;a1[i]=Math.tanh(a1[i]*sc)*.95}b.getChannelData(0).set(a0);b.getChannelData(1).set(a1)}
  return S.bufs[k]=b}
 function wLoop(S,buf,gain){var s=S.c.createBufferSource(),g=S.c.createGain();s.buffer=buf;s.loop=true;g.gain.value=gain;s.connect(g);g.connect(S.m);s.start();return[{s:s,g:g}]}
 
@@ -3093,10 +3094,10 @@ function wFileOr(S,k,file,fb){var nodes=[],done=false;
   fetch('sounds/'+file+'.'+ex[i]).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(ab){return new Promise(function(res,rej){S.c.decodeAudioData(ab,res,rej)})}).then(use,function(){tryExt(i+1)})}
  tryExt(0);return nodes}
 var WSOUNDS={
- rain:{n:'Rain',start:function(S){return wFileOr(S,'rain','rain',function(n){wLoop(S,wBuf(S,'rain'),1).forEach(function(x){n.push(x)})})}},
- thunder:{n:'Thunderstorm',start:function(S){return wFileOr(S,'thunder','thunderstorm',function(nn){WSOUNDS.thunder.thunderSynth(S).forEach(function(x){nn.push(x)})})},thunderSynth:function(S){var n=wLoop(S,wBuf(S,'rain'),1.15),w=wNoise(S,'lowpass',380,.6,.05);w.out.connect(S.m);
-  function boom(){if(!S.on.thunder)return;var buf=wBuf(S,'th'+Math.floor(Math.random()*3)),src=S.c.createBufferSource(),g=S.c.createGain(),f=S.c.createBiquadFilter();src.buffer=buf;f.type='lowpass';f.frequency.value=900+Math.random()*3500;g.gain.value=.55+Math.random()*.45;src.connect(f);f.connect(g);g.connect(S.m);src.start();S.timers.thunder=setTimeout(boom,9000+Math.random()*16000)}
-  S.timers.thunder=setTimeout(boom,2500);return n.concat([w])}},
+ rain:{n:'Rain',start:function(S){return wFileOr(S,'rain','rain',function(n){wLoop(S,wBuf(S,'storm'),.8).forEach(function(x){n.push(x)})})}},
+ thunder:{n:'Thunderstorm',start:function(S){return wFileOr(S,'thunder','thunderstorm',function(nn){WSOUNDS.thunder.thunderSynth(S).forEach(function(x){nn.push(x)})})},thunderSynth:function(S){var n=wLoop(S,wBuf(S,'storm'),1.25),w=wNoise(S,'lowpass',380,.6,.12);w.out.connect(S.m);
+  function boom(){if(!S.on.thunder)return;var buf=wBuf(S,'th'+Math.floor(Math.random()*3)),src=S.c.createBufferSource(),g=S.c.createGain(),f=S.c.createBiquadFilter();src.buffer=buf;f.type='lowpass';f.frequency.value=2500+Math.random()*5000;g.gain.value=1.15+Math.random()*.4;src.connect(f);f.connect(g);g.connect(S.m);src.start();S.timers.thunder=setTimeout(boom,6000+Math.random()*9000)}
+  S.timers.thunder=setTimeout(boom,1200);return n.concat([w])}},
  forest:{n:'Forest',i:'🌲',start:function(S){var w=wNoise(S,'lowpass',450,.6,.18),lfo=S.c.createOscillator(),lg=S.c.createGain();lfo.frequency.value=.12;lg.gain.value=.08;lfo.connect(lg);lg.connect(w.g.gain);lfo.start();w.out.connect(S.m);
   function bird(){if(!S.on.forest)return;var t=S.c.currentTime+.05,base=2200+Math.random()*1800,n=2+Math.floor(Math.random()*4);for(var i=0;i<n;i++){var o=S.c.createOscillator(),g=S.c.createGain(),s=t+i*.16;o.type='sine';o.frequency.setValueAtTime(base,s);o.frequency.linearRampToValueAtTime(base*(1.15+Math.random()*.2),s+.09);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.05,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.12);o.connect(g);g.connect(S.m);o.start(s);o.stop(s+.15)}S.timers.forest=setTimeout(bird,2500+Math.random()*5500)}S.timers.forest=setTimeout(bird,1200);return[w,{s:lfo}]}},
  ocean:{n:'Ocean waves',start:function(S){return wFileOr(S,'ocean','ocean',function(n){wLoop(S,wBuf(S,'ocean'),1).forEach(function(x){n.push(x)})})}},
