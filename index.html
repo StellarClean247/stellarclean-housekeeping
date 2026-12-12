@@ -1132,6 +1132,10 @@ body:before,body:after{display:none!important}
 .wgs .wg-fig{width:140px;margin:8px 0}.wgs .wg2-orb{width:96px;height:96px;margin:8px 0}
 .wgs-end .wgs-n{font-size:18px}
 
+#wsbar{position:fixed;left:50%;transform:translateX(-50%);bottom:78px;z-index:9999;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 20px);padding:8px 8px 8px 14px;border-radius:30px;background:rgba(28,16,64,.96);border:1px solid #ffd98a;box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 20px rgba(255,217,138,.25);color:#ffe9b8;font:600 13px var(--sans)}
+#wsbar .wsb-i{color:#ffd98a;font-size:16px}#wsbar .wsb-n{color:#ffe9b8;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+#wsbar button{border:0;border-radius:22px;padding:9px 14px;background:linear-gradient(135deg,#7b4bff,#d46ba8);color:#fff;font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+
 /*WELLCSS:END*/
 .hch{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;align-items:center}.hcl{flex:0 0 100%;font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}.hc{font:500 13px/1 var(--sans);padding:6px 9px;border:1px solid rgba(255,217,138,.55);border-radius:999px;background:rgba(255,217,138,.1)}.hc b{font-weight:600}.hc em{font-style:normal;color:var(--gold);font-weight:600}
 .nath{margin:6px 0 8px;font:500 14px/1.3 var(--sans)}.nath b{color:var(--gold);font-weight:600;letter-spacing:.04em}
@@ -3322,8 +3326,14 @@ var WSOUNDS={
  bowls:{n:'Singing bowls',i:'🔔',start:function(S){var F=[196,220,246.9,261.6,293.7];function strike(){if(!S.on.bowls)return;var t=S.c.currentTime+.05,f=F[Math.floor(Math.random()*F.length)];wTone(S,f,t,9,.16);wTone(S,f*2.76,t,5.5,.07);wTone(S,f*5.4,t,3,.03);S.timers.bowls=setTimeout(strike,11000+Math.random()*7000)}strike();return[]}},
  chimes:{n:'Soft chimes',i:'✨',start:function(S){var F=[659.3,784,880,987.8,1174.7,1318.5];function ring(){if(!S.on.chimes)return;var t=S.c.currentTime+.05,f=F[Math.floor(Math.random()*F.length)];wTone(S,f,t,3.2,.07);wTone(S,f*2,t,1.6,.02);S.timers.chimes=setTimeout(ring,1800+Math.random()*4200)}ring();return[]}}};
 function wSndToggle(k){var S=wSnd();if(!S)return;if(S.c.state==='suspended')S.c.resume();
- if(S.on[k]){S.on[k]=0;clearTimeout(S.timers[k]);(S.nodes[k]||[]).forEach(function(n){try{if(n.s)n.s.stop()}catch(e){}});S.nodes[k]=null}else{S.on[k]=1;S.nodes[k]=WSOUNDS[k].start(S)||[]}}
-function wSndStopAll(){var S=WS.sn;if(!S)return;Object.keys(S.on).forEach(function(k){if(S.on[k])wSndToggle(k)});clearInterval(S.tm);S.tm=null;S.end=null;try{S.m.gain.value=S.vol||.5}catch(e){}}
+ if(S.on[k]){S.on[k]=0;clearTimeout(S.timers[k]);(S.nodes[k]||[]).forEach(function(n){try{if(n.s)n.s.stop()}catch(e){}});S.nodes[k]=null}else{S.on[k]=1;S.nodes[k]=WSOUNDS[k].start(S)||[]}wSndBar()}
+
+function wSndBar(){var S=WS.sn,on=S?Object.keys(S.on).filter(function(k){return S.on[k]}):[],el=document.getElementById('wsbar');
+ if(!on.length){if(el)el.remove();return}
+ if(!el){el=document.createElement('div');el.id='wsbar';el.setAttribute('role','region');el.setAttribute('aria-label','Sounds playing');document.body.appendChild(el)}
+ el.innerHTML='<span class="wsb-i" aria-hidden="true">♪</span><a class="wsb-n" href="#wellness/sound">'+on.map(function(k){return wEsc(WSOUNDS[k].n)}).join(' + ')+' playing</a><button type="button" id="wsbstop">Stop sounds</button>';
+ document.getElementById('wsbstop').onclick=function(){wSndStopAll();wSndBar();try{var x=document.querySelectorAll('[data-sk]');x.forEach(function(b){b.classList.remove('on','fill')})}catch(e){}}}
+function wSndStopAll(){var S=WS.sn;if(!S)return;Object.keys(S.on).forEach(function(k){if(S.on[k])wSndToggle(k)});clearInterval(S.tm);S.tm=null;S.end=null;try{S.m.gain.value=S.vol||.5}catch(e){}wSndBar()}
 function wSoundTab(){var b=$('#wbody'),S=WS.sn;
  b.innerHTML='<div class="w-panel"><h3>Stellar Soundscapes</h3><p class="w-d">Optional ambient sound for breaks, breathing and winding down. Mix as many as you like. Everything is created live in your browser, so it works offline and nothing is downloaded or recorded.</p><div class="ws-snd">'+Object.keys(WSOUNDS).map(function(k){return'<button class="ws-sb'+(S&&S.on[k]?' on':'')+'" data-sk="'+k+'" aria-pressed="'+(S&&S.on[k]?'true':'false')+'"><span>'+WSOUNDS[k].n+'</span></button>'}).join('')+'</div>'+
  '<h4>Volume</h4><input type="range" id="wsvol" min="5" max="100" value="'+Math.round(((S&&S.vol)||.5)*100)+'" aria-label="Volume"><h4>Sleep timer</h4><div class="w-chips">'+[15,30,60].map(function(m){return'<button class="w-chip" data-st="'+m+'">'+(m===60?'1 hour':m+' min')+'</button>'}).join('')+'<input type="number" id="wstc" min="1" max="720" placeholder="minutes" style="width:96px"><button class="w-chip" id="wstg">Set</button></div><p class="w-d" id="wstl">'+(S&&S.end?'Fading out at '+new Date(S.end).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'No timer set.')+'</p><p class="w-btns"><button class="w-b" id="wsstop">Stop all sounds</button></p>'+
