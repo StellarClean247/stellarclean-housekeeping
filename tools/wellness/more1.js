@@ -58,11 +58,13 @@ WEXTRA.sixty=wSixtyTab;
 /* ---- The Daily Check-In ---- */
 function wCheckTab(){var b=$('#wbody'),S=WS.ck=WS.ck||{e:'',s:'',x:'',o:'',areas:{}};
  function chips(key,arr){return arr.map(function(t){return'<button class="w-chip'+(S[key]===t[0]?' on':'')+'" data-ck="'+key+'" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')}
- var h='<div class="w-panel"><h3>The Daily Check-In</h3><p class="w-d">Check in with your energy, sleep, stress and soreness. Receive a gentle routine based on how you are feeling, rather than how much you think you should accomplish.</p>'+
+ var QF=[['wiped','Wiped out',{e:'low',s:'poor',x:'some',o:'some'}],['stress','Stressed',{e:'ok',s:'ok',x:'high',o:'none'}],['sore','Sore',{e:'ok',s:'ok',x:'some',o:'lots'}],['okay','Okay',{e:'ok',s:'ok',x:'some',o:'none'}],['good','Good',{e:'good',s:'good',x:'calm',o:'none'}]];
+ var h='<div class="w-panel"><h3>The Daily Check-In</h3><p class="w-d">Totally optional. Tap how you feel and get a gentle idea for today, based on how you are doing rather than how much you think you should accomplish.</p><div class="ws-feel">'+QF.map(function(q){return'<button class="ws-fb" data-qf="'+q[0]+'">'+q[1]+'</button>'}).join('')+'</div><div id="wcres"></div>'+
+ '<details class="ws-det"'+(S.e||S.s||S.x||S.o?' open':'')+'><summary>Tell me more (optional)</summary>'+
  '<h4>Energy</h4><div class="w-chips">'+chips('e',[['low','Low'],['ok','Okay'],['good','Good']])+'</div><h4>Sleep last night</h4><div class="w-chips">'+chips('s',[['poor','Rough'],['ok','Okay'],['good','Good']])+'</div><h4>Stress</h4><div class="w-chips">'+chips('x',[['high','High'],['some','Some'],['calm','Calm']])+'</div><h4>Soreness</h4><div class="w-chips">'+chips('o',[['none','None'],['some','Some'],['lots','A lot']])+'</div>'+
  (S.o&&S.o!=='none'?'<h4>Where?</h4><div class="w-chips">'+Object.keys(WAREAS).map(function(a){return'<button class="w-chip'+(S.areas[a]?' on':'')+'" data-ca="'+a+'">'+WAREAS[a]+'</button>'}).join('')+'</div>':'')+
- '<p class="w-btns"><button class="w-b" id="wcgo">Show my gentle plan</button></p><div id="wcres"></div></div>';
- b.innerHTML=h;
+ '<p class="w-btns"><button class="w-b" id="wcgo">Show my gentle plan</button></p></details></div>';
+ b.innerHTML=h;b.querySelectorAll('[data-qf]').forEach(function(x){x.onclick=function(){var q=QF.filter(function(z){return z[0]===x.getAttribute('data-qf')})[0];S.e=q[2].e;S.s=q[2].s;S.x=q[2].x;S.o=q[2].o;S.areas={};$('#wcgo').onclick();$('#wcres').scrollIntoView({behavior:'smooth',block:'nearest'})}});
  b.querySelectorAll('[data-ck]').forEach(function(x){x.onclick=function(){S[x.getAttribute('data-ck')]=x.getAttribute('data-v');wCheckTab()}});
  b.querySelectorAll('[data-ca]').forEach(function(x){x.onclick=function(){var a=x.getAttribute('data-ca');S.areas[a]=!S.areas[a];wCheckTab()}});
  $('#wcgo').onclick=function(){var r=$('#wcres');if(!(S.e&&S.s&&S.x&&S.o)){r.innerHTML='<p class="w-d">Choose one answer in each row first. There are no wrong answers.</p>';return}
