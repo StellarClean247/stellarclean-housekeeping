@@ -1027,6 +1027,44 @@ body:before,body:after{display:none!important}
  .wc,.wc *{box-shadow:none!important;text-shadow:none!important}
 }
 
+/* more sections */
+.w-crumb{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(255,217,138,.3)}
+.w-crumb a{color:#FFD98A;font:600 13px var(--sans);text-decoration:none;white-space:nowrap}
+.w-crumb select{flex:1;max-width:220px;background:rgba(10,4,36,.7);color:#F4EAFF;border:1px solid rgba(255,217,138,.5);border-radius:10px;padding:8px;font:500 13px var(--sans)}
+.ws-lead{font:italic 600 19px/1.4 var(--serif);color:#FFE9B8;text-align:center;margin:12px 6px 6px}
+.ws-gh{font:700 12px/1 var(--sans)!important;letter-spacing:.16em;text-transform:uppercase;color:#FFD98A;margin:20px 0 8px!important}
+.ws-hub{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ws-ht{--a:#FFD98A;display:block;padding:10px 11px;border-radius:14px;border:1px solid color-mix(in srgb,var(--a) 45%,transparent);border-left:4px solid var(--a);background:linear-gradient(165deg,rgba(60,30,130,.6),rgba(12,5,44,.8));text-decoration:none;color:#F4EAFF}
+.ws-ht b{display:block;font:600 15px/1.2 var(--serif);color:#FFE9B8}.ws-ht span{display:block;font:500 11.5px/1.35 var(--sans);color:#D9CCF7;margin-top:4px}
+.ws-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ws-tile{display:block;padding:11px;border-radius:14px;border:1px solid rgba(255,217,138,.4);background:rgba(12,5,44,.55);text-decoration:none;color:#F4EAFF}
+.ws-tile b{display:block;font:600 15px/1.2 var(--serif);color:#FFE9B8}.ws-tile span{display:block;font:500 12px/1.35 var(--sans);color:#D9CCF7;margin-top:4px}.ws-tile i{display:block;font:600 10px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#FFD98A;margin-top:6px;font-style:normal}
+.ws-list{padding-left:20px;margin:6px 0}.ws-list li{margin:6px 0;line-height:1.45}
+.w-note2{font:500 12.5px/1.5 var(--sans);color:#CDBDF5;border-left:3px solid #FFD98A;padding:6px 10px;margin:14px 0 4px;background:rgba(255,255,255,.04);border-radius:0 8px 8px 0}
+.ws-det{border:1px solid rgba(255,217,138,.3);border-radius:10px;padding:2px 12px;margin:6px 0;background:rgba(12,5,44,.4)}
+.ws-links{display:flex;flex-wrap:wrap;gap:8px}.ws-links .w-b{text-decoration:none;display:inline-block}
+.wc-out{margin-top:14px;padding:12px;border:1px solid rgba(255,217,138,.4);border-radius:14px;background:rgba(12,5,44,.45)}.wc-msg{font:italic 600 17px/1.4 var(--serif);color:#FFE9B8;margin:0 0 6px}
+.ws-water{display:flex;align-items:center;gap:10px;margin:8px 0}.ws-wn{font:700 34px var(--serif);color:#FFE9B8;min-width:40px;text-align:center}.ws-wl{flex:1;font:500 13px var(--sans);color:#D9CCF7}
+.ws-intent{margin:8px 0;font:500 15px var(--serif);color:#FFE9B8}
+.ws-moonrow{display:flex;gap:12px;align-items:center;margin:8px 0 12px}.ws-moonrow b{display:block;font:600 15px var(--serif);color:#FFE9B8}.ws-moonrow span{font:500 12.5px/1.4 var(--sans);color:#D9CCF7}.ws-moon{flex:none}.ws-moon svg{display:block}
+.ws-snd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ws-sb{padding:16px 10px;border-radius:14px;border:1px solid rgba(255,217,138,.4);background:linear-gradient(165deg,rgba(60,30,130,.6),rgba(12,5,44,.8));color:#F4EAFF;font:600 14px var(--serif);cursor:pointer}
+.ws-sb.on{background:linear-gradient(135deg,#7b4bff,#d46ba8);border-color:#FFD98A;color:#fff;box-shadow:0 0 18px rgba(212,107,168,.45)}
+#wsvol{width:100%;accent-color:#d46ba8}
+/* guided player */
+.wg{text-align:center;padding:12px 8px;border:1px solid rgba(255,217,138,.35);border-radius:16px;background:radial-gradient(circle at 50% 0,rgba(123,75,255,.25),transparent 60%),rgba(12,5,44,.55);margin:8px 0}
+.wg-prog{display:flex;gap:4px;justify-content:center;margin-bottom:6px}.wg-prog i{width:18px;height:4px;border-radius:3px;background:rgba(255,255,255,.18)}.wg-prog i.d{background:#FFD98A}.wg-prog i.c{background:#d46ba8}
+.wg-step{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#CDBDF5;margin:4px 0}
+.wg h4{font:600 20px/1.2 var(--serif);color:#FFE9B8;margin:6px 0}.wg-d{font:500 14.5px/1.5 var(--sans);color:#EADFFF;margin:4px 6px 8px}
+.wg-time{font:600 30px var(--serif);color:#fff;margin:6px 0}.wg-tap{font:italic 500 14px var(--serif);color:#CDBDF5}
+.wg-btns{display:flex;gap:8px;justify-content:center}.wg-go{background:linear-gradient(135deg,#7b4bff,#d46ba8)!important;color:#fff!important}.wg-btns button:disabled{opacity:.4}
+.wg-fig{width:110px;margin:4px auto}.wg-fig svg{width:100%;height:auto;background:rgba(255,255,255,.07);border-radius:10px}
+.wg-br{width:120px;height:120px;border-radius:50%;margin:8px auto;border:2px solid #FFD98A;background:radial-gradient(circle,rgba(255,233,184,.35),rgba(120,80,255,.22));display:grid;place-items:center;transform:scale(.6);color:#FFE9B8;font:600 13px var(--sans)}
+.wg-br.on{animation:wgb 10s ease-in-out infinite}.wg-br.on:after{content:"";}
+@keyframes wgb{0%{transform:scale(.6)}40%{transform:scale(1)}100%{transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){.wg-br.on{animation:none;transform:scale(.85)}}
+.wg-done .wg-mark{font-size:30px;color:#FFD98A}
+
 /*WELLCSS:END*/
 .hch{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;align-items:center}.hcl{flex:0 0 100%;font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}.hc{font:500 13px/1 var(--sans);padding:6px 9px;border:1px solid rgba(255,217,138,.55);border-radius:999px;background:rgba(255,217,138,.1)}.hc b{font-weight:600}.hc em{font-style:normal;color:var(--gold);font-weight:600}
 .nath{margin:6px 0 8px;font:500 14px/1.3 var(--sans)}.nath b{color:var(--gold);font-weight:600;letter-spacing:.04em}
@@ -2416,14 +2454,15 @@ var WROIC={b:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d=
 var WROWH={b:'Before',d:'During',a:'After',r:'Rest day'};
 function wRoCard(rid){var r=wRoById(rid);if(!r)return'';var k=WROIC[r[3]]?r[3]:'b';return'<button class="w-ro w-ro-'+k+'" data-ro="'+r[0]+'"><span class="w-roh"><i class="w-roi">'+WROIC[k]+'</i><em class="w-rot">'+r[2]+' min</em></span><b>'+wEsc(r[1])+'</b><span class="w-rod">'+wEsc(r[4])+'</span><span class="w-rof"><u>'+r[5].length+(r[5].length===1?' move':' moves')+'</u><u class="w-rowhen">'+WROWH[k]+'</u></span></button>'}
 /* shell */
-function wellPage(tab,arg){tab=tab||'practice';
+function wellPage(tab,arg){tab=tab||'home';
  if(tab==='play'){return wPlay(arg)}
- var nav=WTABS.map(function(t){return'<a class="w-tab'+(t[0]===tab?' on':'')+'" href="#wellness/'+t[0]+'">'+t[1]+'</a>'}).join('');
+ var SECS=[['home','All sections'],['checkin','Daily Check-In'],['sixty','60-Second Sanctuary'],['calm','Nervous System Sanctuary'],['winddown','Cosmic Wind Down'],['sound','Soundscapes'],['breathe','Celestial Breath'],['practice','Practice'],['routines','Routines'],['hands','Working Hands Ritual'],['sole','Soul to Sole'],['fuel','Fuel Behind the Sparkle'],['energy','Energetic Housekeeper'],['cards','Printable Cards'],['body','Body Map'],['ergo','Ergonomics'],['today','Today'],['journal','Journal'],['about','Sources']];
+ var nav=tab==='home'?'':'<div class="w-crumb"><a href="#wellness">‹ All sections</a><select aria-label="Jump to a section" onchange="location.hash=\'#wellness/\'+this.value">'+SECS.map(function(s){return'<option value="'+s[0]+'"'+(s[0]===tab?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select></div>';
  app.innerHTML='<div class="wrap w-wrap"><div class="hero2 w-hero"><div class="rn">THE STELLAR ALMANAC</div><h1>Stellar Wellness</h1><p class="t">Mind, Body &amp; Magick</p><p class="d">Care for the body that cares for every home. Gentle movement, breath, rest and ergonomics for the people who spend their days caring for other people’s homes.</p></div>'+
- '<nav class="w-tabs" aria-label="Stellar Wellness sections">'+nav+'</nav><div id="wbody"></div>'+
+ nav+'<div id="wbody"></div>'+
  '<p class="w-note"><b>General wellness education only.</b> Stellar Wellness is not medical advice, diagnosis, treatment or physical therapy, and StellarClean does not provide licensed medical or physical therapy services. These routines and illustrations have not yet been reviewed by a licensed physical therapist or qualified movement instructor. Please check with a clinician before starting if you have an injury, pain, a medical condition or are pregnant, and stop if you feel pain, dizziness, numbness or tingling.</p>'+
  '<p class="w-foot">Part of The Stellar Almanac by StellarClean Housekeeping · Ascend Beyond Clean · 517-201-2027 · StellarCleanMI.com · Bonded &amp; Insured</p></div>';
- var fn={practice:wPractice,routines:wRoutines,body:wBody,ergo:wErgo,breathe:wBreathe,today:wTodayTab,cards:wCardsTab,journal:wJournal,about:wAbout}[tab]||wPractice;
+ var fn={practice:wPractice,routines:wRoutines,body:wBody,ergo:wErgo,breathe:wBreathe,today:wTodayTab,cards:wCardsTab,journal:wJournal,about:wAbout}[tab]||WEXTRA[tab]||wPractice;
  fn(arg);try{window.scrollTo(0,0)}catch(e){}}
 function wWire(root){
  (root||document).querySelectorAll('.w-row').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-k'),id=b.getAttribute('data-id'),it=b.parentNode;
@@ -2797,6 +2836,236 @@ var WORN=(function(){var G='#b8923a',L='#7a5f9a',L2='#a99bc4';
   return o+'<circle cx="2" cy="24" r="1.6" fill="'+G+'"/></svg>'}
  var side='<svg class="wc-sd" viewBox="0 0 30 70" aria-hidden="true"><path d="M15 68C11 50 20 34 15 4" fill="none" stroke="'+L+'" stroke-width=".9" stroke-linecap="round"/>'+[[14,58,-150],[15,48,-30],[13,38,-155],[16,28,-25],[14,18,-150],[15,10,-30]].map(function(p,i){return leaf(p[0],p[1],p[2],10,3.2,i%2?L2:L)}).join('')+flower(15,5,3.4)+'</svg>';
  return{corner:corner,moon:moon,sprigL:sprig(0),sprigR:sprig(1),side:side}})();
+
+/* Stellar Wellness: calm and care sections. General wellness education and quiet self-care, not treatment. */
+var WEXTRA={};
+var WSAFE988='<p class="w-note2"><b>If today feels like too much:</b> these are gentle tools, not treatment. If you are in the U.S. and need to talk to someone right now, call or text <b>988</b> (Suicide &amp; Crisis Lifeline). For an emergency, call <b>911</b>. A doctor or counselor can help with ongoing stress, sleep or anxiety.</p>';
+/* ---- shared guided player: steps [{t,d,s,br,m}] ; s = seconds (omit for tap-to-continue) ---- */
+function wGuide(host,steps,opt){opt=opt||{};var st={i:0,left:steps[0].s||0,run:false,tm:null,done:false};
+ function stop(){if(st.tm)clearInterval(st.tm);st.tm=null}
+ function fmt(n){return Math.floor(n/60)+':'+('0'+(n%60)).slice(-2)}
+ function draw(){if(!host.isConnected){stop();return}
+  if(st.done){host.innerHTML='<div class="wg wg-done"><div class="wg-mark">✦</div><h4>'+wEsc(opt.doneT||'Well done')+'</h4><p>'+wEsc(opt.done||'That was enough. Be kind to yourself the rest of the day.')+'</p><p class="w-btns"><button class="w-b" data-gr>Do it again</button></p></div>';host.querySelector('[data-gr]').onclick=function(){st={i:0,left:steps[0].s||0,run:false,tm:null,done:false};draw()};return}
+  var s=steps[st.i],dots=steps.map(function(x,k){return'<i class="'+(k<st.i?'d':k===st.i?'c':'')+'"></i>'}).join('');
+  var fig='';if(s.m&&WM[s.m]){try{fig='<div class="wg-fig">'+WF.svg(WP[WM[s.m].f[0]])+'</div>'}catch(e){}}
+  host.innerHTML='<div class="wg"><div class="wg-prog" aria-hidden="true">'+dots+'</div><p class="wg-step">Step '+(st.i+1)+' of '+steps.length+'</p>'+(s.br?'<div class="wg-br'+(st.run?' on':'')+'" aria-hidden="true"><span>'+(st.run?'':'Ready')+'</span></div>':'')+fig+'<h4>'+wEsc(s.t)+'</h4><p class="wg-d">'+wEsc(s.d||'')+'</p>'+(s.s?'<div class="wg-time" id="wgt">'+fmt(st.left)+'</div>':'<div class="wg-time wg-tap">Take your time</div>')+
+   '<p class="w-btns wg-btns"><button class="w-b" data-gb'+(st.i?'':' disabled')+'>Back</button><button class="w-b wg-go" data-gp>'+(st.run?'Pause':(s.s?'Start':'Next'))+'</button><button class="w-b" data-gn>Next</button></p></div>';
+  host.querySelector('[data-gb]').onclick=function(){go(st.i-1)};host.querySelector('[data-gn]').onclick=function(){go(st.i+1)};
+  host.querySelector('[data-gp]').onclick=function(){if(!s.s){go(st.i+1);return}st.run=!st.run;if(st.run)tick();else stop();draw()}}
+ function go(k){stop();if(k>=steps.length){st.done=true;st.run=false;draw();try{WS.snd=true;wBeep();WS.snd=false}catch(e){}return}if(k<0)k=0;st.i=k;st.left=steps[k].s||0;var was=st.run;st.run=was&&!!steps[k].s;draw();if(st.run)tick()}
+ function tick(){stop();st.tm=setInterval(function(){if(!host.isConnected){stop();return}st.left--;var t=host.querySelector('#wgt');if(t)t.textContent=fmt(Math.max(0,st.left));if(st.left<=0){go(st.i+1)}},1000)}
+ draw();return{stop:stop}}
+function wGuideCard(h,sub,steps,opt){return{h:h,sub:sub,steps:steps,opt:opt}}
+/* ---- The Nervous System Sanctuary ---- */
+var WPMR=['hands','forearms','upper arms','shoulders','face','chest and upper back','belly','thighs and hips','calves and feet'];
+var WPMRTXT={'hands':'Make soft fists.','forearms':'Gently press the palms together or bend the wrists back.','upper arms':'Bend the elbows and gently tighten the upper arms.','shoulders':'Lift the shoulders toward the ears.','face':'Scrunch the face gently, then let the jaw hang loose.','chest and upper back':'Draw the shoulder blades together.','belly':'Gently draw the belly in.','thighs and hips':'Gently squeeze the thighs and seat.','calves and feet':'Press the heels down and curl the toes softly.'};
+var WNSS={ground:{n:'5-4-3-2-1 grounding',d:'Use your senses to come back to the room you are in.',steps:[
+ {t:'Arrive',d:'Plant both feet. Let the floor hold your weight. Take one slower breath out than in.'},
+ {t:'Five things you can see',d:'Look slowly around and silently name five. Let the eyes rest on each for a moment.'},
+ {t:'Four things you can feel',d:'Notice your feet on the floor, your clothes on your skin, the air on your face, something you are touching.'},
+ {t:'Three things you can hear',d:'Near sounds, far sounds, and the quiet underneath them.'},
+ {t:'Two things you can smell',d:'Or two smells you like. It is fine to imagine them.'},
+ {t:'One good thing',d:'Name one thing that is okay right now, even if it is small. Take one more slow breath out.'}],done:'You are here. Take it one small thing at a time.'},
+ senses:{n:'Sensory reset',d:'Five quiet ways to lower the volume when everything feels like too much.',steps:[
+ {t:'Dim the input',d:'If you can, lower the lights, silence a notification or step away from noise for a minute.'},
+ {t:'Soften your gaze',d:'Look at something far away or at a single color. Let the eyes go soft instead of focused.',s:20},
+ {t:'Warmth',d:'Hold a warm cup, run warm water over your hands, or wrap your hands around your elbows. Notice the warmth.',s:25},
+ {t:'Pressure',d:'Press your palms together, or press your feet into the floor, firmly and kindly. Hold, then release.',s:20},
+ {t:'Slow sip',d:'Take a slow sip of water. Feel it, swallow, pause. Notice that you are cared for by this small act.',s:20},
+ {t:'Quiet',d:'Close the eyes or lower them. Sixty seconds with nothing to do and nowhere to be.',s:30}],done:'Your senses have had a break. Notice if anything feels even slightly softer.'},
+ pmr:{n:'Progressive muscle relaxation',d:'Tense gently, then release, one area at a time. About 3 minutes.',steps:[{t:'Get comfortable',d:'Sit or lie down. Tense only to about half effort, never to the point of pain. Skip any area that is injured or sore, and breathe normally throughout.'}].concat(WPMR.map(function(a){return{t:'Your '+a,d:WPMRTXT[a]+' Hold about 5 seconds, then release completely and notice the difference for 10 seconds.',s:16}})).concat([{t:'Rest',d:'Let your whole body be heavy. Breathe slowly. Nothing to do.',s:30}]),done:'Slowly wiggle fingers and toes and open your eyes when you are ready.'},
+ breath:{n:'Gentle breathing',d:'Long, easy exhales. About 3 minutes. Stop if you feel lightheaded.',steps:[
+ {t:'Settle',d:'Soften the shoulders and jaw. Let the breath be ordinary for a few moments.',s:20},
+ {t:'Breathe in for 4, out for 6',d:'Breathe in through the nose as the circle grows, out slowly as it shrinks. There is no holding and no wrong way.',s:60,br:1},
+ {t:'Hand on the belly',d:'Rest a hand low on the belly. Keep the same easy rhythm and let the belly rise and fall.',s:60,br:1},
+ {t:'Let it go',d:'Let the breath return to ordinary. Notice how you feel without trying to change it.',s:30}],done:'Come back to the room slowly.'}};
+var WCALMACT=[['Hand on heart','Rest one hand on your chest, one on your belly. Feel the warmth of your own hands and take three slow breaths.'],['Name it kindly','Say, silently or out loud, “This is hard right now, and I am doing my best.”'],['Move to another room','A change of space is a small reset. Walk slowly and notice your footsteps.'],['Step outside for one minute','Feel the air, look at the sky or a tree, and let your eyes go wide and soft.'],['Wipe one surface slowly','Use your cleaning skills as a mindfulness tool: one counter, slow strokes, notice the texture.'],['Hum or sigh out loud','A long, low hum on the exhale gives the breath something to do and can feel soothing.'],['Choose one next step only','Write down the one next thing. The rest can wait until you have done that.'],['Text someone safe','“Having a heavy day, can I call you later?” Connection counts as self-care.']];
+function wCalmTab(arg){var b=$('#wbody'),k=arg&&WNSS[arg]?arg:'';
+ if(!k){b.innerHTML='<div class="w-panel"><h3>The Nervous System Sanctuary</h3><p class="w-d">Grounding exercises, sensory resets, progressive muscle relaxation, gentle breathwork and calming activities for overwhelming days. Pick whatever feels doable. One minute counts.</p><div class="ws-tiles">'+Object.keys(WNSS).map(function(x){return'<a class="ws-tile" href="#wellness/calm/'+x+'"><b>'+wEsc(WNSS[x].n)+'</b><span>'+wEsc(WNSS[x].d)+'</span></a>'}).join('')+'</div><h4>Calming activities</h4><ul class="ws-list">'+WCALMACT.map(function(a){return'<li><b>'+wEsc(a[0])+'.</b> '+wEsc(a[1])+'</li>'}).join('')+'</ul>'+WSAFE988+'</div>';return}
+ var g=WNSS[k];b.innerHTML='<div class="w-panel"><p class="w-back"><a href="#wellness/calm">‹ The Nervous System Sanctuary</a></p><h3>'+wEsc(g.n)+'</h3><p class="w-d">'+wEsc(g.d)+'</p><div id="wguide"></div>'+WSAFE988+'</div>';wGuide($('#wguide'),g.steps,{done:g.done})}
+WEXTRA.calm=wCalmTab;
+/* ---- The 60-Second Sanctuary ---- */
+var W60={between:{n:'Between clients',d:'Breath, shoulders, neck and hands before the next home.',steps:[{t:'Breathe',d:'In through the nose for 4, out slowly for 6.',s:20,br:1},{t:'Shoulder circles',d:'Slow, big circles backward. Let the shoulders drop.',s:15,m:'shcircle'},{t:'Neck release',d:'Ear toward shoulder, hold gently, then switch.',s:15,m:'neckrelease'},{t:'Shake out the hands',d:'Open, close, shake loosely.',s:10,m:'handopen'}]},
+ rooms:{n:'Between rooms',d:'Stand tall, breathe, loosen wrists, wake the legs.',steps:[{t:'Stand tall',d:'Feet hip-width, soft knees, crown of the head reaching up.',s:12,m:'mountain'},{t:'Breathe',d:'In for 4, out for 6. Let the shoulders drop on each exhale.',s:20,br:1},{t:'Wrist circles',d:'Small, easy circles in both directions.',s:15,m:'wristcircle'},{t:'Heel raises',d:'Rise onto the toes and lower slowly. Hold a counter if you like.',s:13,m:'heelraise'}]},
+ chores:{n:'Chore reset',d:'Hands, back and breath after a long task like scrubbing or vacuuming.',steps:[{t:'Open and close the hands',d:'Spread the fingers wide, then close softly.',s:12,m:'handopen'},{t:'Open the back',d:'Reach up, then fold gently forward with soft knees.',s:20,m:'backopen'},{t:'Breathe',d:'Long exhales. Shake out the arms.',s:18,br:1},{t:'Roll the shoulders',d:'Two big slow circles each way.',s:10,m:'shcircle'}]},
+ walkin:{n:'Before you walk in',d:'A tiny ritual at the door of a client’s home.',steps:[{t:'Breathe',d:'Feel your feet on the ground. In for 4, out for 6.',s:20,br:1},{t:'Set one intention',d:'Something simple: “steady,” “kind,” or “one room at a time.” Say it silently.',s:20},{t:'Drop the shoulders',d:'Let the shoulders, jaw and hands soften. Smile if it comes naturally.',s:20}]},
+ eyes:{n:'Eyes, jaw and breath',d:'For when your face is tight from concentrating.',steps:[{t:'Relax the jaw',d:'Let the teeth part and the tongue rest. Let the jaw hang loose.',s:20,m:'jaw'},{t:'Look far away',d:'Find something in the distance, or look out a window, and let the eyes go soft.',s:20},{t:'Breathe',d:'Slow breath in, longer breath out.',s:20,br:1}]}};
+function wSixtyTab(arg){var b=$('#wbody'),k=arg&&W60[arg]?arg:'';
+ if(!k){b.innerHTML='<div class="w-panel"><h3>The 60-Second Sanctuary</h3><p class="w-d">Guided micro-breaks for between clients, rooms or chores, with animated breathing and movement timers. About a minute each. No equipment, no floor.</p><div class="ws-tiles">'+Object.keys(W60).map(function(x){return'<a class="ws-tile" href="#wellness/sixty/'+x+'"><b>'+wEsc(W60[x].n)+'</b><span>'+wEsc(W60[x].d)+'</span><i>About 1 minute</i></a>'}).join('')+'</div></div>';return}
+ var g=W60[k];b.innerHTML='<div class="w-panel"><p class="w-back"><a href="#wellness/sixty">‹ 60-Second Sanctuary</a></p><h3>'+wEsc(g.n)+'</h3><p class="w-d">'+wEsc(g.d)+'</p><div id="wguide"></div><p class="w-d">Stop if anything hurts, and skip any move that does not feel right today.</p></div>';wGuide($('#wguide'),g.steps,{doneT:'Sixty seconds, done',done:'Back to your day, a little lighter.'})}
+WEXTRA.sixty=wSixtyTab;
+/* ---- The Daily Check-In ---- */
+function wCheckTab(){var b=$('#wbody'),S=WS.ck=WS.ck||{e:'',s:'',x:'',o:'',areas:{}};
+ function chips(key,arr){return arr.map(function(t){return'<button class="w-chip'+(S[key]===t[0]?' on':'')+'" data-ck="'+key+'" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')}
+ var h='<div class="w-panel"><h3>The Daily Check-In</h3><p class="w-d">Check in with your energy, sleep, stress and soreness. Receive a gentle routine based on how you are feeling, rather than how much you think you should accomplish.</p>'+
+ '<h4>Energy</h4><div class="w-chips">'+chips('e',[['low','Low'],['ok','Okay'],['good','Good']])+'</div><h4>Sleep last night</h4><div class="w-chips">'+chips('s',[['poor','Rough'],['ok','Okay'],['good','Good']])+'</div><h4>Stress</h4><div class="w-chips">'+chips('x',[['high','High'],['some','Some'],['calm','Calm']])+'</div><h4>Soreness</h4><div class="w-chips">'+chips('o',[['none','None'],['some','Some'],['lots','A lot']])+'</div>'+
+ (S.o&&S.o!=='none'?'<h4>Where?</h4><div class="w-chips">'+Object.keys(WAREAS).map(function(a){return'<button class="w-chip'+(S.areas[a]?' on':'')+'" data-ca="'+a+'">'+WAREAS[a]+'</button>'}).join('')+'</div>':'')+
+ '<p class="w-btns"><button class="w-b" id="wcgo">Show my gentle plan</button></p><div id="wcres"></div></div>';
+ b.innerHTML=h;
+ b.querySelectorAll('[data-ck]').forEach(function(x){x.onclick=function(){S[x.getAttribute('data-ck')]=x.getAttribute('data-v');wCheckTab()}});
+ b.querySelectorAll('[data-ca]').forEach(function(x){x.onclick=function(){var a=x.getAttribute('data-ca');S.areas[a]=!S.areas[a];wCheckTab()}});
+ $('#wcgo').onclick=function(){var r=$('#wcres');if(!(S.e&&S.s&&S.x&&S.o)){r.innerHTML='<p class="w-d">Choose one answer in each row first. There are no wrong answers.</p>';return}
+  var rest=(S.e==='low')+(S.s==='poor')+(S.o==='lots')+(S.x==='high'),good=(S.e==='good')+(S.s==='good')+(S.x==='calm')+(S.o==='none'),mode=rest>=2?'rest':good>=3?'steady':'gentle',msg,ros=[],mv=[],links=[];
+  function pick(f,n){return WR.filter(f).sort(function(a,b){return a[2]-b[2]}).slice(0,n).map(function(r){return r[0]})}
+  var ar=Object.keys(S.areas).filter(function(a){return S.areas[a]});
+  if(mode==='rest'){msg='Today is a day for less. Doing less is allowed, and it still counts. Choose one small thing below, then rest.';ros=pick(function(r){return(r[3]==='r'||r[3]==='a')&&r[2]<=10},2);links.push(['The Nervous System Sanctuary','#wellness/calm'])}
+  else if(mode==='steady'){msg='You are in a good place today. A short warm-up before cleaning is plenty, and you can stop any time.';ros=pick(function(r){return r[3]==='b'&&r[2]>=5&&r[2]<=10},2);links.push(['Strength Behind the Sparkle','#wellness/cards/strength'])}
+  else{msg='A middle-of-the-road day. Something gentle and short will serve you well.';ros=pick(function(r){return(r[3]==='b'||r[3]==='d')&&r[2]<=7},2);links.push(['The 60-Second Sanctuary','#wellness/sixty'])}
+  if(S.x==='high')links.push(['Gentle breathing','#wellness/calm/breath']);
+  if(S.s==='poor')links.push(['Cosmic Wind Down tonight','#wellness/winddown']);
+  if(ar.length){mv=Object.keys(WM).filter(function(id){var m=WM[id];return m.c!=='strength'&&m.ds<=70&&ar.some(function(a){return m.ar.indexOf(a)>-1})}).slice(0,3)}
+  var o=wLoad(),d=wDay(o,wToday());d.e={low:2,ok:3,good:4}[S.e]||d.e;wSave(o);
+  r.innerHTML='<div class="wc-out"><p class="wc-msg">'+wEsc(msg)+'</p>'+(ros.length?'<h4>A gentle routine</h4><div class="w-ros">'+ros.map(wRoCard).join('')+'</div>':'')+(mv.length?'<h4>For your '+ar.map(function(a){return WAREAS[a].toLowerCase()}).join(', ')+'</h4>'+mv.map(function(id){return wRow(id,'ck')}).join(''):'')+'<h4>Also nearby</h4><p class="ws-links">'+links.map(function(l){return'<a class="w-b" href="'+l[1]+'">'+wEsc(l[0])+'</a>'}).join(' ')+'</p><p class="w-d">If soreness is sharp, new, or comes with numbness, tingling or swelling, skip the movement and check with a clinician. Your check-in is saved only on this device.</p></div>';wWire(r);wFigs(r)}}
+WEXTRA.checkin=wCheckTab;
+/* ---- The Cosmic Wind Down ---- */
+var WPHASE=[[/new/i,{k:'new',t:'New moon: a quiet reset',l:'A dark, still sky. A good night for rest and a small, honest intention.',ref:'What do I want a little more of, or a little less of, in the days ahead?',grat:'Name three small things from today you are glad to have, big or tiny.',st:['hipflex','fig4','catcow']}],
+ [/wax|first/i,{k:'wax',t:'Growing moon: gentle building',l:'The moon is growing. A good night to notice what is working and plan one small, kind step.',ref:'What went well today? What is one small step I could take tomorrow?',grat:'Name three people, places or moments that supported you today.',st:['catcow','child','calfstretch']}],
+ [/full/i,{k:'full',t:'Full moon: gratitude and release',l:'A bright, full sky. A good night to be thankful and to set down what you do not need to carry.',ref:'What am I ready to set down tonight? What am I proud of from this week?',grat:'Name three things you are grateful for, including something about your own work or body.',st:['child','fig4','neckrelease']}],
+ [/wan|last|third|dark|crescent/i,{k:'wane',t:'Waning moon: letting go',l:'The moon is shrinking. A good night to release tension, tidy the mind and rest early.',ref:'What did today ask of me? What can I let go of before bed?',grat:'Name three things that went a little easier than expected today.',st:['legschair','butterfly','neckrelease']}]];
+function wPhaseNow(){var nm='';try{var m=moonFor(wToday());if(m)nm=m.name||''}catch(e){}var ph=WPHASE[1][1];for(var i=0;i<WPHASE.length;i++)if(WPHASE[i][0].test(nm)){ph=WPHASE[i][1];break}return{name:nm||'Tonight',ph:ph}}
+function wWindTab(){var b=$('#wbody'),P=wPhaseNow(),ph=P.ph,moon='';try{var m=moonFor(wToday());if(m)moon=moonSVG(m.el,64,'')}catch(e){}
+ var steps=[{t:'Arrive',d:'Dim the lights if you can. Put the phone down for these minutes. Let the day be over.',s:20},
+  {t:'Stretch 1: '+wTitle(ph.st[0]),d:WM[ph.st[0]].st[0]+' '+WM[ph.st[0]].st[1],s:45,m:ph.st[0]},
+  {t:'Stretch 2: '+wTitle(ph.st[1]),d:WM[ph.st[1]].st[0]+' '+WM[ph.st[1]].st[1],s:45,m:ph.st[1]},
+  {t:'Stretch 3: '+wTitle(ph.st[2]),d:WM[ph.st[2]].st[0]+' '+WM[ph.st[2]].st[1],s:45,m:ph.st[2]},
+  {t:'Slow breath',d:'In for 4, out for 6. Let each exhale be a little longer than the last.',s:60,br:1},
+  {t:'Reflect',d:ph.ref+' Think about it, or write a line in your journal.'},
+  {t:'Gratitude',d:ph.grat},
+  {t:'Set it down',d:'Imagine the day as something you can gently put on a shelf. Whatever is unfinished can wait until tomorrow. Take one last slow breath out.',s:30}];
+ b.innerHTML='<div class="w-panel ws-wind"><h3>The Cosmic Wind Down</h3><p class="w-d">Evening rituals inspired by the current lunar phase, with gentle stretching, reflection, gratitude and relaxation. About 8 minutes.</p><div class="ws-moonrow"><span class="ws-moon">'+moon+'</span><div><b>'+wEsc(P.name)+' · '+wEsc(ph.t)+'</b><span>'+wEsc(ph.l)+'</span></div></div><div id="wguide"></div><p class="w-d">The moon theme is just for atmosphere. The stretches and breathing are ordinary, gentle evening practices. Skip anything that hurts. <a href="#wellness/journal">Open the journal</a></p></div>';
+ wGuide($('#wguide'),steps,{doneT:'Goodnight',done:'The day is done. Rest well.'})}
+WEXTRA.winddown=wWindTab;
+
+/* Stellar Wellness: hands, feet, sound, fuel, energetic rituals, and the home hub. General wellness education only. */
+/* ---- new printable movements ---- */
+WA({id:'thumbopen',n:'Thumb Opener',c:'reset',f:['wristA','wristB'],cap:['Thumb tucked','Thumb stretched'],pos:'seat',eq:'none',pr:['mobility'],ar:['hands','wrists'],ds:45,
+ st:['Rest one forearm on a table, palm facing the side.','With the other hand, gently draw the thumb away from the palm until you feel an easy stretch at its base.','Hold 15 seconds, breathing slowly.','Switch hands.'],
+ br:'Slow breaths. Exhale as the thumb opens.',mu:'Muscles at the base of the thumb.',dose:'15 seconds each hand, 2 times',
+ why:'Eases the thumb after hours of pinching cloths, gripping spray triggers and wringing.',
+ mod:'Use a lighter pull. Warm the hands first with warm water.',sf:'Gentle only. Stop with sharp pain, tingling or numbness.',ben:'A gentle thumb stretch.'});
+WA({id:'prayerstretch',n:'Prayer and Reverse Prayer Stretch',c:'reset',f:['wristA','wristB'],cap:['Palms together','Wrists turned'],pos:'stand',eq:'none',pr:['mobility'],ar:['wrists','hands','elbows'],ds:60,
+ st:['Bring the palms together in front of the chest, fingers pointing up.','Slowly lower the hands toward the waist until you feel a mild stretch in the forearms.','Hold 15 seconds, then turn the fingers to point down and stretch the other side.','Shake the hands out.'],
+ br:'Breathe naturally.',mu:'Forearm flexors and extensors.',dose:'15 seconds each position, 2 times',
+ why:'Releases the forearms after gripping, scrubbing and carrying.',
+ mod:'Keep the hands higher for a gentler stretch. Do it seated.',sf:'Mild stretch only. Stop with pain, tingling or numbness.',ben:'A gentle forearm stretch.'});
+WA({id:'forearmrelease',n:'Forearm Release',c:'reset',f:['wristA','wristB'],cap:['Hand relaxed','Hand open'],pos:'seat',eq:'none',pr:['mobility','relax'],ar:['hands','wrists','elbows'],ds:60,
+ st:['Rest one forearm on your thigh, palm up.','With the other thumb, make slow, light strokes along the forearm from wrist toward elbow.','Spend a little extra time on any area that feels tight, using comfortable pressure.','Switch arms and shake both hands loose.'],
+ br:'Slow, easy breaths.',mu:'Forearm muscles.',dose:'30 to 60 seconds each arm',
+ why:'A kind way to unwind forearms that have been holding tools all day.',
+ mod:'Use warm lotion or oil for slide. Use only light pressure.',sf:'Never press on a painful spot. Stop with numbness, tingling or swelling.',ben:'Light self-massage can feel relaxing.'});
+WA({id:'softgrip',n:'Soft Grip and Release',c:'reset',f:['wristA','sqzA'],cap:['Hand open','Soft squeeze'],pos:'seat',eq:'band',pr:['mobility','strength'],ar:['hands','wrists'],ds:60,
+ st:['Hold a small rolled towel or soft sponge in one hand.','Squeeze gently for 3 seconds without gripping hard.','Release fully and spread the fingers wide.','Repeat 8 to 10 times, then switch hands.'],
+ br:'Exhale as you squeeze, inhale as you open.',mu:'Hand and forearm muscles.',dose:'8 to 10 each hand',
+ why:'Balances a day of tight gripping with a gentle open-and-close, so the hands get both.',
+ mod:'Use a softer towel and a lighter squeeze. Take breaks as needed.',sf:'Do not squeeze hard. Stop with pain, tingling or numbness.',ben:'Gentle hand conditioning.'});
+WA({id:'toespread',n:'Toe Spreads and Curls',c:'recovery',f:['sitRelax'],cap:['Settle'],pos:'seat',eq:'none',pr:['mobility','relax'],ar:['feet','ankles'],ds:60,
+ st:['Sit with a bare foot flat on the floor.','Spread the toes wide, hold 3 seconds, and relax.','Curl the toes under like a soft fist, hold 3 seconds, and relax.','Repeat 8 to 10 times, then switch feet.'],
+ br:'Breathe naturally.',mu:'Small muscles of the feet.',dose:'8 to 10 each foot',
+ why:'Wakes up feet that have been shut inside shoes all day.',
+ mod:'Use your hand to help spread the toes. Make the movement smaller.',sf:'Stop if a cramp starts, and stretch the foot gently.',ben:'Gentle foot mobility.'});
+WA({id:'ballroll',n:'Foot Roll',c:'recovery',f:['sitRelax'],cap:['Settle'],pos:'seat',eq:'none',pr:['relax','mobility'],ar:['feet','calves'],ds:90,
+ st:['Sit in a chair and place a small ball or a water bottle under one foot.','Roll slowly from heel to toes with gentle pressure.','Pause on tender spots for a few breaths, keeping the pressure comfortable.','Roll for 1 minute, then switch feet.'],
+ br:'Slow breaths. Exhale as you roll.',mu:'Soles of the feet and the arch.',dose:'1 minute each foot',
+ why:'A comforting end-of-day release for feet that have spent hours standing and walking.',
+ mod:'Use a softer ball or a frozen bottle is optional. Use less pressure.',sf:'Keep pressure comfortable. Stop with sharp pain, numbness or swelling.',ben:'Self-massage can feel soothing.'});
+WA({id:'ankleabc',n:'Ankle Alphabet',c:'recovery',f:['sitRelax'],cap:['Settle'],pos:'seat',eq:'none',pr:['mobility','relax'],ar:['ankles','feet','calves'],ds:60,
+ st:['Sit and lift one foot slightly off the floor.','Slowly “write” the letters of the alphabet in the air with your big toe.','Keep the movement coming from the ankle and keep the leg still.','Switch feet.'],
+ br:'Breathe naturally.',mu:'Muscles and joints around the ankle.',dose:'The alphabet, each foot',
+ why:'Moves the ankles through every direction after hours of standing in one position.',
+ mod:'Write smaller letters or just the capital letters.',sf:'Stop with pain. Skip it if an ankle is swollen or recently injured.',ben:'Gentle ankle mobility.'});
+WA({id:'towelcalf',n:'Seated Calf Stretch with a Towel',c:'recovery',f:['sitRelax'],cap:['Settle'],pos:'seat',eq:'band',pr:['mobility','relax'],ar:['calves','ankles','feet'],ds:60,
+ st:['Sit with one leg extended and a towel looped around the ball of the foot.','Hold the ends of the towel and gently draw the toes toward you.','Keep the knee soft and feel a mild stretch along the back of the lower leg.','Hold 20 seconds, breathing slowly. Switch legs.'],
+ br:'Exhale as you ease the toes toward you.',mu:'Calf muscles and Achilles tendon.',dose:'20 seconds each leg, 2 times',
+ why:'Releases tired calves without needing to stand up.',
+ mod:'Pull less. Bend the knee slightly.',sf:'No bouncing. Stop with sharp pain or cramping.',ben:'A gentle calf stretch.'});
+(function(){
+ WSETS.push({k:'hands',n:'The Working Hands Ritual',t:'Loosen • Release • Restore',a:'#b5715f',d:'Care for the hands and forearms that do so much of the work.',ids:['handopen','wristcircle','fingerext','scrubstretch','thumbopen','prayerstretch','forearmrelease','softgrip','handrecover'],when:'Anytime'});
+ WSETS.push({k:'sole',n:'Soul to Sole',t:'Stretch • Roll • Unwind',a:'#5f7fa0',d:'Feet, ankles and calves for people who spend hours standing.',ids:['toespread','ballroll','ankleabc','towelcalf','footmob','anklemob','calfstretch','heelraise'],when:'Anytime'})})();
+/* ---- Working Hands Ritual ---- */
+function wHandsTab(){var b=$('#wbody'),ids=['handopen','wristcircle','thumbopen','fingerext','prayerstretch','forearmrelease','softgrip','scrubstretch','handrecover'];
+ b.innerHTML='<div class="w-panel"><h3>The Working Hands Ritual</h3><p class="w-d">Hand mobility, finger stretches, forearm relaxation, grip recovery and skin care for people who are constantly working with their hands.</p><h4>A 3-minute hand ritual</h4><div id="wguide"></div><h4>The movements</h4><div id="wlist">'+ids.map(function(i){return wRow(i,'hd')}).join('')+'</div><p class="w-btns"><button class="w-b" data-go="#wellness/cards/hands">Print these as cards</button></p>'+
+ '<h4>Skin care for working hands</h4><ul class="ws-list"><li>Wash with lukewarm water and a mild soap, and pat dry, including between the fingers.</li><li>Moisturize after washing and before bed. Thicker creams and ointments usually hold up better than thin lotions.</li><li>For wet work and strong products, wear well-fitting gloves, and use a thin cotton liner if gloves make your hands sweat. Read the product’s safety data sheet or label.</li><li>Change out damp gloves, and keep a hand cream in the car and in your bag.</li></ul>'+
+ '<p class="w-note2">Skin that is cracked, very red, itchy, or painful for more than a couple of weeks deserves a clinician’s look. So do hands that go numb, tingle, or lose grip strength. These ideas are general wellness education, not medical advice.</p></div>';
+ wGuide($('#wguide'),[{t:'Warm the hands',d:'Run warm (not hot) water over your hands, or rub the palms together for a few moments.',s:20},{t:'Open and close',d:'Spread the fingers wide, then close softly. Slow and easy.',s:25,m:'handopen'},{t:'Wrist circles',d:'Small, easy circles in both directions.',s:25,m:'wristcircle'},{t:'Prayer stretch',d:'Palms together, lower slowly until you feel a mild stretch.',s:30,m:'prayerstretch'},{t:'Forearm strokes',d:'Light strokes with the thumb from wrist to elbow, each arm.',s:45,m:'forearmrelease'},{t:'Moisturize',d:'Work a good cream into the backs of the hands, the fingers, and around the nails.',s:30}],{doneT:'Hands cared for',done:'Thank your hands. They carry a lot.'});wWire(b);wFigs(b)}
+WEXTRA.hands=wHandsTab;
+/* ---- Soul to Sole ---- */
+function wSoleTab(){var b=$('#wbody'),ids=['toespread','ballroll','ankleabc','towelcalf','footmob','anklemob','calfstretch','heelraise'];
+ b.innerHTML='<div class="w-panel"><h3>Soul to Sole</h3><p class="w-d">Foot stretches, ankle mobility, calf releases and end-of-day rituals for people who spend hours on their feet.</p><h4>An end-of-day foot ritual (about 5 minutes)</h4><div id="wguide"></div><h4>The movements</h4>'+ids.map(function(i){return wRow(i,'sl')}).join('')+'<p class="w-btns"><button class="w-b" data-go="#wellness/cards/sole">Print these as cards</button></p>'+
+ '<h4>Standing-all-day notes</h4><ul class="ws-list"><li>Supportive shoes with room for the toes make a real difference. Replace them when the cushioning or tread is worn.</li><li>Rotate between two pairs if you can, and let each pair dry out between days.</li><li>Change position often. Shift your weight, step side to side and take short walking breaks between tasks.</li><li>A short sit with the feet up at the end of the day feels good.</li></ul>'+
+ '<p class="w-note2">Foot, heel or arch pain that keeps coming back, swelling, numbness, or any change in how you walk deserves a clinician’s attention. This is general wellness education, not medical advice.</p></div>';
+ wGuide($('#wguide'),[{t:'Feet up',d:'Lie back and rest your calves on a chair or the couch, or sit with the feet raised. Breathe slowly.',s:90,m:'legschair'},{t:'Foot roll',d:'Roll a small ball or bottle slowly under each foot, 30 seconds each. Keep the pressure comfortable.',s:60,m:'ballroll'},{t:'Toe spreads',d:'Spread and curl the toes, slowly.',s:30,m:'toespread'},{t:'Ankle alphabet',d:'Write the alphabet with the big toe, one foot then the other.',s:60,m:'ankleabc'},{t:'Calf stretch',d:'Loop a towel around the ball of the foot and ease the toes toward you.',s:45,m:'towelcalf'},{t:'Thank your feet',d:'Rest a hand on each foot for a breath or two. They carried you all day.',s:20}],{doneT:'Feet looked after',done:'Rest well. Your feet earned it.'});wWire(b);wFigs(b)}
+WEXTRA.sole=wSoleTab;
+/* ---- Fuel Behind the Sparkle ---- */
+var WFUEL={lunch:[['No-reheat, car-friendly',['Nut or seed butter sandwich with a piece of fruit','Hummus, pita and carrot sticks','Cheese, whole-grain crackers and apple slices','Tuna or chickpea salad on crackers','Hard-boiled eggs, grapes and a handful of nuts','Turkey and cheese roll-ups with cucumber']],['If you can reheat',['Rice and beans with salsa','Soup in a thermos','Pasta tossed with frozen vegetables and cheese','Bean and cheese quesadilla or burrito','Oatmeal cups with banana and peanut butter']],['Budget staples to keep around',['Oats, eggs and canned beans','Rice, pasta and tortillas','Peanut butter or sunflower butter','Bananas, apples and frozen vegetables','Canned tuna, sardines or chickpeas']]],
+ snacks:['Banana with nut butter','Yogurt cup','Trail mix','Cheese stick and fruit','Popcorn','Apple slices and peanut butter','Granola or oat bar','Clementines','Veggies with hummus','Hard-boiled egg'],
+ plan:['Before the first house: something with protein and something with carbs, even if it is small.','Mid-shift: a snack and a refill of water at a natural pause, not when you are already running on empty.','After the last house: a proper meal or a good snack, and a drink of water, before the evening takes over.']};
+function wFuelTab(){var b=$('#wbody'),o=wLoad(),d=wDay(o,wToday());
+ b.innerHTML='<div class="w-panel"><h3>Fuel Behind the Sparkle</h3><p class="w-d">Affordable lunchbox ideas, hydration reminders, quick snacks and practical nutrition for physically demanding workdays.</p>'+
+ '<h4>Hydration</h4><p class="w-d">Sip through the day rather than catching up at the end. Needs vary with heat, activity and you, so go by what works for your body.</p><div class="ws-water"><button class="w-b" id="wwm" aria-label="One fewer">−</button><span id="wwn" class="ws-wn">'+(d.w||0)+'</span><span class="ws-wl">glasses of water today</span><button class="w-b" id="wwp" aria-label="One more">+</button></div>'+
+ '<p class="w-btns"><button class="w-b" id="wwr">Add water reminders to my calendar</button></p><p class="w-d">Creates four daily weekday reminders (about 9, 11, 1 and 3) that you can import into Google Calendar or your phone’s calendar.</p>'+
+ '<h4>A simple workday fuel plan</h4><ul class="ws-list">'+WFUEL.plan.map(function(x){return'<li>'+wEsc(x)+'</li>'}).join('')+'</ul>'+
+ '<h4>Affordable lunchbox ideas</h4>'+WFUEL.lunch.map(function(g){return'<details class="ws-det"><summary>'+wEsc(g[0])+'</summary><ul class="ws-list">'+g[1].map(function(x){return'<li>'+wEsc(x)+'</li>'}).join('')+'</ul></details>'}).join('')+
+ '<h4>Quick snacks</h4><div class="w-chips">'+WFUEL.snacks.map(function(x){return'<span class="w-chip" style="cursor:default">'+wEsc(x)+'</span>'}).join('')+'</div>'+
+ '<h4>Practical notes</h4><ul class="ws-list"><li>Pairing a carb with some protein or healthy fat (for example, apple and peanut butter) tends to feel more lasting than a carb alone.</li><li>Use an insulated bag and an ice pack for foods that need to stay cold, and do not leave food in a hot car.</li><li>Keep a non-perishable snack in the car for long days.</li></ul>'+
+ '<p class="w-note2">This is general nutrition information, not individualized dietary advice. Allergies, medical conditions, pregnancy and personal needs vary. Swap foods to suit you, and ask a doctor or registered dietitian for personal guidance.</p></div>';
+ function set(n){var o2=wLoad(),d2=wDay(o2,wToday());d2.w=Math.max(0,n);wSave(o2);$('#wwn').textContent=d2.w}
+ $('#wwm').onclick=function(){set((+$('#wwn').textContent)-1)};$('#wwp').onclick=function(){set((+$('#wwn').textContent)+1)};
+ $('#wwr').onclick=function(){var dt=new Date(),ymd=dt.getFullYear()+('0'+(dt.getMonth()+1)).slice(-2)+('0'+dt.getDate()).slice(-2),ev=[];
+  ['090000','110000','130000','150000'].forEach(function(t,i){ev.push('BEGIN:VEVENT','UID:water'+i+'-'+Date.now()+'@stellarcleanmi.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+ymd+'T'+t,'DURATION:PT5M','RRULE:FREQ=DAILY;BYDAY=MO,TU,WE,TH,FR','SUMMARY:Sip some water','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Sip some water','TRIGGER:PT0M','END:VALARM','END:VEVENT')});
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//StellarClean//Stellar Wellness//EN'].concat(ev,['END:VCALENDAR']).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='water-reminders.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}}
+WEXTRA.fuel=wFuelTab;
+/* ---- The Energetic Housekeeper ---- */
+var WINTENT=['Steady and kind','One room at a time','I am enough today','Slow is still moving','Leave it better than I found it','Gentle with myself','Grounded and present','Thankful for my hands'];
+function wEnergyTab(arg){var b=$('#wbody'),o=wLoad(),it=o.intent&&o.intent.d===wToday()?o.intent.t:'';
+ var tiles=[['doorway','The Doorway visualization','A short guided visualization for the end of a hard day.'],['hands','Hands-on-heart ritual','A Reiki-inspired, self-held pause.'],['threshold','Leave the day at the door','A symbolic ritual for crossing from work to home.']];
+ if(arg==='doorway'||arg==='hands'||arg==='threshold'){var S={doorway:[{t:'Settle',d:'Sit or stand comfortably. Soften the shoulders. Take a slow breath in and a longer breath out.',s:20},{t:'Picture a doorway',d:'Imagine a doorway in front of you, with soft light behind it. It is the door between the day you just had and the evening ahead.',s:25},{t:'Set it down',d:'Picture anything heavy from today, a hard conversation, a messy house, a worry, as something you can place down on this side of the door. You can pick it up again tomorrow if you want to.',s:35},{t:'Step through',d:'Imagine stepping through into the light. Let the shoulders lower. Feel your feet.',s:25},{t:'Close the door',d:'Imagine closing the door gently behind you. Take one more slow breath and open your eyes.',s:20}],
+   hands:[{t:'Settle',d:'Sit comfortably. Take three slow breaths. Let the breath get a little deeper each time.',s:25},{t:'Hands on heart',d:'Rest one hand over the other on the center of your chest. Feel the warmth of your own hands and your heartbeat. Silently say, “Thank you for carrying me today.”',s:45},{t:'Hands on belly',d:'Move the hands low on the belly. Breathe in, and let it rise. Breathe out and let it soften.',s:45},{t:'Hands on the lap, palms up',d:'Rest the hands open on your lap. Silently let go of anything you do not need tonight.',s:35},{t:'Close',d:'Rub the palms together until they feel warm, and rest them on your face for a breath. Open your eyes.',s:20}],
+   threshold:[{t:'Wash your hands slowly',d:'At a sink, wash your hands slowly and notice the water. Imagine the day rinsing away.',s:30},{t:'Name what you set down',d:'Say or think: “Today I did my best. What is unfinished can wait.”',s:20},{t:'Choose something to carry in',d:'Choose one thing you want to bring home with you tonight, such as a kind word, a small pride, or a plan to rest.',s:25},{t:'Cross the threshold',d:'Step through the door on purpose. Take one deep breath in the new space.',s:15}]}[arg];
+  var nm=tiles.filter(function(t){return t[0]===arg})[0][1];b.innerHTML='<div class="w-panel"><p class="w-back"><a href="#wellness/energy">‹ The Energetic Housekeeper</a></p><h3>'+wEsc(nm)+'</h3><div id="wguide"></div><p class="w-note2">A quiet, personal ritual. It is symbolic and relaxing, not medical treatment.</p></div>';wGuide($('#wguide'),S,{doneT:'Complete',done:'Carry the lightness with you.'});return}
+ b.innerHTML='<div class="w-panel"><h3>The Energetic Housekeeper</h3><p class="w-d">Reiki-inspired personal rituals, intention setting, visualization and symbolic ways to leave the day’s emotional weight behind.</p><h4>Today’s intention</h4><div class="w-chips">'+WINTENT.map(function(t){return'<button class="w-chip'+(it===t?' on':'')+'" data-int="'+wEsc(t)+'">'+wEsc(t)+'</button>'}).join('')+'</div><div class="w-chips"><input type="text" id="wint" maxlength="60" placeholder="Or write your own" value="'+(WINTENT.indexOf(it)<0?wEsc(it):'')+'" style="flex:1;min-width:160px"><button class="w-b" id="wints">Save</button></div>'+(it?'<p class="ws-intent">Today’s intention: <b>'+wEsc(it)+'</b></p>':'')+
+ '<h4>Rituals</h4><div class="ws-tiles">'+tiles.map(function(t){return'<a class="ws-tile" href="#wellness/energy/'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span></a>'}).join('')+'</div>'+
+ '<p class="w-note2">Reiki is a traditional practice from Japan. These rituals are Reiki-inspired and offered as quiet personal time for relaxation and reflection. They are not a Reiki session, and Reiki has not been shown to treat medical conditions, so they are not a substitute for medical or mental health care.</p></div>';
+ function save(t){var o2=wLoad();o2.intent={d:wToday(),t:t};wSave(o2);wEnergyTab()}
+ b.querySelectorAll('[data-int]').forEach(function(x){x.onclick=function(){save(x.getAttribute('data-int'))}});$('#wints').onclick=function(){var v=$('#wint').value.trim();if(v)save(v.slice(0,60))}}
+WEXTRA.energy=wEnergyTab;
+/* ---- Stellar Soundscapes (synthesized live with the Web Audio API; nothing is downloaded) ---- */
+function wSnd(){var S=WS.sn;if(S)return S;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;var c=new AC(),m=c.createGain();m.gain.value=.5;m.connect(c.destination);
+ var len=c.sampleRate*3,nb=c.createBuffer(1,len,c.sampleRate),d=nb.getChannelData(0),last=0;for(var i=0;i<len;i++){var w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=w*.5+last*3}
+ S=WS.sn={c:c,m:m,nb:nb,on:{},nodes:{},timers:{},end:null,tm:null};return S}
+function wNoise(S,type,freq,q,gain){var s=S.c.createBufferSource();s.buffer=S.nb;s.loop=true;var f=S.c.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q||.7;var g=S.c.createGain();g.gain.value=gain;s.connect(f);f.connect(g);s.start();return{s:s,f:f,g:g,out:g}}
+function wTone(S,freq,t,dur,vol,type,dest){var o=S.c.createOscillator(),g=S.c.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest||S.m);o.start(t);o.stop(t+dur+.1)}
+var WSOUNDS={
+ rain:{n:'Rain',i:'☔',start:function(S){var a=wNoise(S,'highpass',500,.5,.25),b=wNoise(S,'lowpass',5000,.5,.6);a.out.connect(b.f);var c=wNoise(S,'lowpass',900,.5,.25);b.out.connect(S.m);c.out.connect(S.m);return[a,b,c]}},
+ thunder:{n:'Thunderstorm',i:'⛈',start:function(S){var a=WSOUNDS.rain.start(S),T=S.c,tm=null;function boom(){if(!S.on.thunder)return;var t=T.currentTime+.1,n=wNoise(S,'lowpass',140,.7,.0001);n.out.connect(S.m);n.g.gain.setValueAtTime(.0001,t);n.g.gain.linearRampToValueAtTime(1.1,t+.6);n.g.gain.exponentialRampToValueAtTime(.0001,t+6);setTimeout(function(){try{n.s.stop()}catch(e){}},7000);S.timers.thunder=setTimeout(boom,12000+Math.random()*20000)}S.timers.thunder=setTimeout(boom,3000);return a}},
+ forest:{n:'Forest',i:'🌲',start:function(S){var w=wNoise(S,'lowpass',450,.6,.18),lfo=S.c.createOscillator(),lg=S.c.createGain();lfo.frequency.value=.12;lg.gain.value=.08;lfo.connect(lg);lg.connect(w.g.gain);lfo.start();w.out.connect(S.m);
+  function bird(){if(!S.on.forest)return;var t=S.c.currentTime+.05,base=2200+Math.random()*1800,n=2+Math.floor(Math.random()*4);for(var i=0;i<n;i++){var o=S.c.createOscillator(),g=S.c.createGain(),s=t+i*.16;o.type='sine';o.frequency.setValueAtTime(base,s);o.frequency.linearRampToValueAtTime(base*(1.15+Math.random()*.2),s+.09);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.05,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.12);o.connect(g);g.connect(S.m);o.start(s);o.stop(s+.15)}S.timers.forest=setTimeout(bird,2500+Math.random()*5500)}S.timers.forest=setTimeout(bird,1200);return[w,{s:lfo}]}},
+ ocean:{n:'Ocean waves',i:'🌊',start:function(S){var a=wNoise(S,'lowpass',700,.5,.12),lfo=S.c.createOscillator(),lg=S.c.createGain();lfo.frequency.value=.09;lg.gain.value=.1;lfo.connect(lg);lg.connect(a.g.gain);lfo.start();a.out.connect(S.m);var b=wNoise(S,'bandpass',1800,.5,.05),l2=S.c.createOscillator(),g2=S.c.createGain();l2.frequency.value=.09;g2.gain.value=.04;l2.connect(g2);g2.connect(b.g.gain);l2.start();b.out.connect(S.m);return[a,b,{s:lfo},{s:l2}]}},
+ bowls:{n:'Singing bowls',i:'🔔',start:function(S){var F=[196,220,246.9,261.6,293.7];function strike(){if(!S.on.bowls)return;var t=S.c.currentTime+.05,f=F[Math.floor(Math.random()*F.length)];wTone(S,f,t,9,.16);wTone(S,f*2.76,t,5.5,.07);wTone(S,f*5.4,t,3,.03);S.timers.bowls=setTimeout(strike,11000+Math.random()*7000)}strike();return[]}},
+ chimes:{n:'Soft chimes',i:'✨',start:function(S){var F=[659.3,784,880,987.8,1174.7,1318.5];function ring(){if(!S.on.chimes)return;var t=S.c.currentTime+.05,f=F[Math.floor(Math.random()*F.length)];wTone(S,f,t,3.2,.07);wTone(S,f*2,t,1.6,.02);S.timers.chimes=setTimeout(ring,1800+Math.random()*4200)}ring();return[]}}};
+function wSndToggle(k){var S=wSnd();if(!S)return;if(S.c.state==='suspended')S.c.resume();
+ if(S.on[k]){S.on[k]=0;clearTimeout(S.timers[k]);(S.nodes[k]||[]).forEach(function(n){try{if(n.s)n.s.stop()}catch(e){}});S.nodes[k]=null}else{S.on[k]=1;S.nodes[k]=WSOUNDS[k].start(S)||[]}}
+function wSndStopAll(){var S=WS.sn;if(!S)return;Object.keys(S.on).forEach(function(k){if(S.on[k])wSndToggle(k)});clearInterval(S.tm);S.tm=null;S.end=null;try{S.m.gain.value=S.vol||.5}catch(e){}}
+function wSoundTab(){var b=$('#wbody'),S=WS.sn;
+ b.innerHTML='<div class="w-panel"><h3>Stellar Soundscapes</h3><p class="w-d">Optional ambient sound for breaks, breathing and winding down. Mix as many as you like. Everything is created live in your browser, so it works offline and nothing is downloaded or recorded.</p><div class="ws-snd">'+Object.keys(WSOUNDS).map(function(k){return'<button class="ws-sb'+(S&&S.on[k]?' on':'')+'" data-sk="'+k+'" aria-pressed="'+(S&&S.on[k]?'true':'false')+'"><span>'+WSOUNDS[k].n+'</span></button>'}).join('')+'</div>'+
+ '<h4>Volume</h4><input type="range" id="wsvol" min="5" max="100" value="'+Math.round(((S&&S.vol)||.5)*100)+'" aria-label="Volume"><h4>Sleep timer</h4><div class="w-chips">'+[15,30,60].map(function(m){return'<button class="w-chip" data-st="'+m+'">'+(m===60?'1 hour':m+' min')+'</button>'}).join('')+'<input type="number" id="wstc" min="1" max="720" placeholder="minutes" style="width:96px"><button class="w-chip" id="wstg">Set</button></div><p class="w-d" id="wstl">'+(S&&S.end?'Fading out at '+new Date(S.end).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'No timer set.')+'</p><p class="w-btns"><button class="w-b" id="wsstop">Stop all sounds</button></p>'+
+ '<p class="w-note2">These are synthesized ambient sounds, so they sound like soft, simple tones rather than studio recordings. Keep the volume low. Your phone may pause audio if the screen locks or another app takes over.</p></div>';
+ b.querySelectorAll('[data-sk]').forEach(function(x){x.onclick=function(){wSndToggle(x.getAttribute('data-sk'));var S2=WS.sn;S2.m.gain.value=S2.vol||.5;wSoundTab()}});
+ $('#wsvol').oninput=function(){var S2=wSnd();if(!S2)return;S2.vol=this.value/100;S2.m.gain.value=S2.vol};
+ function timer(min){var S2=wSnd();if(!S2||!min)return;clearInterval(S2.tm);S2.end=Date.now()+min*60000;S2.tm=setInterval(function(){var left=S2.end-Date.now();if(left<=0){wSndStopAll();var l=$('#wstl');if(l)l.textContent='Sounds finished.';return}if(left<8000)S2.m.gain.value=(S2.vol||.5)*(left/8000)},500);$('#wstl').textContent='Fading out at '+new Date(S2.end).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
+ b.querySelectorAll('[data-st]').forEach(function(x){x.onclick=function(){timer(+x.getAttribute('data-st'))}});$('#wstg').onclick=function(){var v=+$('#wstc').value;if(v>0&&v<=720)timer(v)};
+ $('#wsstop').onclick=function(){wSndStopAll();wSoundTab()}}
+WEXTRA.sound=wSoundTab;
+window.addEventListener('hashchange',function(){if(!/^#wellness/.test(location.hash))wSndStopAll()});
+/* ---- the home hub ---- */
+var WHUB=[
+ ['Check in',[['checkin','The Daily Check-In','Energy, sleep, stress and soreness, then a gentle routine that fits how you feel today.','#d9a441']]],
+ ['Calm &amp; care',[['sixty','The 60-Second Sanctuary','Guided micro-breaks with breathing and movement timers.','#8fd3d6'],['calm','The Nervous System Sanctuary','Grounding, sensory resets, muscle relaxation and gentle breathwork for overwhelming days.','#c9a8ff'],['winddown','The Cosmic Wind Down','Evening rituals inspired by the lunar phase.','#9f9bff'],['sound','Stellar Soundscapes','Rain, thunderstorms, forest, ocean, singing bowls and chimes, with a timer.','#7fc7a7'],['breathe','The Celestial Breath','Breathe with a glowing orb.','#9ad0ff']]],
+ ['Move &amp; mend',[['practice','Practice','Yoga, tai chi, Pilates and reset movements.','#FFD98A'],['routines','Routines','Ready-made routines for before, during and after cleaning.','#FFD98A'],['hands','The Working Hands Ritual','Hand, finger and forearm care, plus skin care.','#e8a08e'],['sole','Soul to Sole','Feet, ankles and calves for people who stand all day.','#8fb4dc']]],
+ ['Nourish &amp; spirit',[['fuel','Fuel Behind the Sparkle','Affordable lunchbox ideas, hydration and snacks for physical workdays.','#b9d98a'],['energy','The Energetic Housekeeper','Reiki-inspired rituals, intention setting and visualization.','#f0b6e0']]],
+ ['Printables, education &amp; guides',[['cards','Printable Cards','Collectible movement cards in eight collections.','#FFD98A'],['body','Body Map','Find movements by body area.','#CDBDF5'],['ergo','Ergonomics','Safer ways to clean.','#CDBDF5'],['about','Sources and safety','Where this comes from.','#CDBDF5']]],
+ ['My Sanctuary',[['today','Today','Daily movement, the wellness oracle and the hourglass.','#d46ba8'],['journal','Journal','Private daily check-in notes and reminders.','#d46ba8']]]];
+function wHub(){var b=$('#wbody');b.innerHTML='<p class="ws-lead">We care for homes. But who cares for the hands, hearts &amp; bodies behind them?</p>'+WHUB.map(function(g){return'<h4 class="ws-gh">'+g[0]+'</h4><div class="ws-hub">'+g[1].map(function(t){return'<a class="ws-ht" style="--a:'+t[3]+'" href="#wellness/'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span></a>'}).join('')+'</div>'}).join('')}
+WEXTRA.home=wHub;
 
 /*WELL:END*/
 /* ---- navigation ---- */

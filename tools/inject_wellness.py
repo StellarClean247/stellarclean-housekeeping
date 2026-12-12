@@ -4,8 +4,8 @@ Run: python3 tools/inject_wellness.py   (safe to re-run; replaces the previous b
 import re, os
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); W=os.path.join(R,'tools','wellness')
 rd=lambda f: open(os.path.join(W,f),encoding='utf-8').read()
-js='\n'.join(rd(f) for f in ['figure.js','poses.js','data1.js','data2.js','data3.js','ui.js','figure2.js','print.js'])
-css=rd('wellness.css')+'\n'+rd('print.css')
+js='\n'.join(rd(f) for f in ['figure.js','poses.js','data1.js','data2.js','data3.js','ui.js','figure2.js','print.js','more1.js','more2.js'])
+css=rd('wellness.css')+'\n'+rd('print.css')+'\n'+rd('more.css')
 p=os.path.join(R,'index.html'); s=open(p,encoding='utf-8').read()
 assert '</script>' not in js
 JS='/*WELL:START*/\n'+js+'\n/*WELL:END*/\n'

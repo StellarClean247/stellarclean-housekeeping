@@ -36,14 +36,15 @@ var WROIC={b:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d=
 var WROWH={b:'Before',d:'During',a:'After',r:'Rest day'};
 function wRoCard(rid){var r=wRoById(rid);if(!r)return'';var k=WROIC[r[3]]?r[3]:'b';return'<button class="w-ro w-ro-'+k+'" data-ro="'+r[0]+'"><span class="w-roh"><i class="w-roi">'+WROIC[k]+'</i><em class="w-rot">'+r[2]+' min</em></span><b>'+wEsc(r[1])+'</b><span class="w-rod">'+wEsc(r[4])+'</span><span class="w-rof"><u>'+r[5].length+(r[5].length===1?' move':' moves')+'</u><u class="w-rowhen">'+WROWH[k]+'</u></span></button>'}
 /* shell */
-function wellPage(tab,arg){tab=tab||'practice';
+function wellPage(tab,arg){tab=tab||'home';
  if(tab==='play'){return wPlay(arg)}
- var nav=WTABS.map(function(t){return'<a class="w-tab'+(t[0]===tab?' on':'')+'" href="#wellness/'+t[0]+'">'+t[1]+'</a>'}).join('');
+ var SECS=[['home','All sections'],['checkin','Daily Check-In'],['sixty','60-Second Sanctuary'],['calm','Nervous System Sanctuary'],['winddown','Cosmic Wind Down'],['sound','Soundscapes'],['breathe','Celestial Breath'],['practice','Practice'],['routines','Routines'],['hands','Working Hands Ritual'],['sole','Soul to Sole'],['fuel','Fuel Behind the Sparkle'],['energy','Energetic Housekeeper'],['cards','Printable Cards'],['body','Body Map'],['ergo','Ergonomics'],['today','Today'],['journal','Journal'],['about','Sources']];
+ var nav=tab==='home'?'':'<div class="w-crumb"><a href="#wellness">‹ All sections</a><select aria-label="Jump to a section" onchange="location.hash=\'#wellness/\'+this.value">'+SECS.map(function(s){return'<option value="'+s[0]+'"'+(s[0]===tab?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select></div>';
  app.innerHTML='<div class="wrap w-wrap"><div class="hero2 w-hero"><div class="rn">THE STELLAR ALMANAC</div><h1>Stellar Wellness</h1><p class="t">Mind, Body &amp; Magick</p><p class="d">Care for the body that cares for every home. Gentle movement, breath, rest and ergonomics for the people who spend their days caring for other people’s homes.</p></div>'+
- '<nav class="w-tabs" aria-label="Stellar Wellness sections">'+nav+'</nav><div id="wbody"></div>'+
+ nav+'<div id="wbody"></div>'+
  '<p class="w-note"><b>General wellness education only.</b> Stellar Wellness is not medical advice, diagnosis, treatment or physical therapy, and StellarClean does not provide licensed medical or physical therapy services. These routines and illustrations have not yet been reviewed by a licensed physical therapist or qualified movement instructor. Please check with a clinician before starting if you have an injury, pain, a medical condition or are pregnant, and stop if you feel pain, dizziness, numbness or tingling.</p>'+
  '<p class="w-foot">Part of The Stellar Almanac by StellarClean Housekeeping · Ascend Beyond Clean · 517-201-2027 · StellarCleanMI.com · Bonded &amp; Insured</p></div>';
- var fn={practice:wPractice,routines:wRoutines,body:wBody,ergo:wErgo,breathe:wBreathe,today:wTodayTab,cards:wCardsTab,journal:wJournal,about:wAbout}[tab]||wPractice;
+ var fn={practice:wPractice,routines:wRoutines,body:wBody,ergo:wErgo,breathe:wBreathe,today:wTodayTab,cards:wCardsTab,journal:wJournal,about:wAbout}[tab]||WEXTRA[tab]||wPractice;
  fn(arg);try{window.scrollTo(0,0)}catch(e){}}
 function wWire(root){
  (root||document).querySelectorAll('.w-row').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-k'),id=b.getAttribute('data-id'),it=b.parentNode;
