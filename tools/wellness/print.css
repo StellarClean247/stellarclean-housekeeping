@@ -72,6 +72,8 @@
 .wc-sdl,.wc-sdr{position:absolute;top:50%;margin-top:-.3in;height:.6in}.wc-sdl{left:.08in}.wc-sdr{right:.08in;transform:scaleX(-1)}
 .wc-sd{height:.6in;width:auto;display:block}
 .wc-full .wc-ft{margin-top:auto}
+/* white-paper option */
+.wc-white .wc{background:#fff!important}.wc-white .wc-figs figure{background:#fff!important}
 /* ---- print ---- */
 @media print{
  html,body{margin:0!important;padding:0!important;background:#fff!important;height:auto!important;overflow:visible!important}
