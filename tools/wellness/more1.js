@@ -8,7 +8,7 @@ function wGuide(host,steps,opt){opt=opt||{};var st={i:0,left:steps[0].s||0,run:f
  function draw(){if(!host.isConnected){stop();return}
   if(st.done){host.innerHTML='<div class="wg wg-done"><div class="wg-mark">✦</div><h4>'+wEsc(opt.doneT||'Well done')+'</h4><p>'+wEsc(opt.done||'That was enough. Be kind to yourself the rest of the day.')+'</p><p class="w-btns"><button class="w-b" data-gr>Do it again</button></p></div>';host.querySelector('[data-gr]').onclick=function(){st={i:0,left:steps[0].s||0,run:false,tm:null,done:false};draw()};return}
   var s=steps[st.i],dots=steps.map(function(x,k){return'<i class="'+(k<st.i?'d':k===st.i?'c':'')+'"></i>'}).join('');
-  var fig='';if(s.m&&WM[s.m]){try{fig='<div class="wg-fig">'+WF.svg(WP[WM[s.m].f[0]])+'</div>'}catch(e){}}
+  var fig='';if(s.m&&WM[s.m]){try{fig='<div class="wg-fig">'+(WH.has(s.m)?WH.svg(WH.keys(s.m)[0]):WF.svg(WP[WM[s.m].f[0]]))+'</div>'}catch(e){}}
   host.innerHTML='<div class="wg"><div class="wg-prog" aria-hidden="true">'+dots+'</div><p class="wg-step">Step '+(st.i+1)+' of '+steps.length+'</p>'+(s.br?'<div class="wg-br'+(st.run?' on':'')+'" aria-hidden="true"><span>'+(st.run?'':'Ready')+'</span></div>':'')+fig+'<h4>'+wEsc(s.t)+'</h4><p class="wg-d">'+wEsc(s.d||'')+'</p>'+(s.s?'<div class="wg-time" id="wgt">'+fmt(st.left)+'</div>':'<div class="wg-time wg-tap">Take your time</div>')+
    '<p class="w-btns wg-btns"><button class="w-b" data-gb'+(st.i?'':' disabled')+'>Back</button><button class="w-b wg-go" data-gp>'+(st.run?'Pause':(s.s?'Start':'Next'))+'</button><button class="w-b" data-gn>Next</button></p></div>';
   host.querySelector('[data-gb]').onclick=function(){go(st.i-1)};host.querySelector('[data-gn]').onclick=function(){go(st.i+1)};

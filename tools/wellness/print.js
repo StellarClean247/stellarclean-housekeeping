@@ -14,10 +14,10 @@ function wWhen(id){if(WBEFORE.indexOf(id)>-1&&WAFTER.indexOf(id)<0&&WDURING.inde
  var s=wSetOf(id);return s.when!=='Anytime'?s.when:'Before or after cleaning, or on a rest day'}
 function wTitle(id){var m=WM[id],n=m.n;if(WTRAD[id])n=n.replace(/\s*\([^)]*\)\s*$/,'');return n}
 function wShortTitle(m){return m.n}
-function wCardHtml(id,mode,ix){var m=WM[id];if(!m)return'';var S=wSetOf(id),A=m.f[0],B=m.f[m.f.length>1?1:0],pr=[WF.svg(WP[A]),WF.svg(WP[B])],two=pr[1],
+function wCardHtml(id,mode,ix){var m=WM[id];if(!m)return'';var S=wSetOf(id),A=m.f[0],B=m.f[m.f.length>1?1:0],pr=WH.has(id)?[WH.svg(WH.keys(id)[0],1),WH.svg(WH.keys(id)[1],1)]:[WF.svg(WP[A]),WF.svg(WP[B])],two=pr[1],
  muscles=m.ar.map(function(a){return WAREAS[a]}).filter(Boolean).join(' · ');
  var steps=m.st.slice(0,5).map(function(s,i){return'<li><i>'+(i+1)+'</i><span>'+wEsc(s)+'</span></li>'}).join('');
- var fig='<div class="wc-figs"><figure>'+pr[0]+'<figcaption>Begin'+(m.cap&&m.cap[0]?': '+wEsc(m.cap[0]):'')+'</figcaption></figure>'+(A!==B?'<figure>'+pr[1]+'<figcaption>Finish'+(m.cap&&m.cap[1]?': '+wEsc(m.cap[1]):'')+'</figcaption></figure>':'')+'</div>';
+ var fig='<div class="wc-figs"><figure>'+pr[0]+'<figcaption>Begin'+(WH.cap(id,0)?': '+wEsc(WH.cap(id,0)):'')+'</figcaption></figure>'+(A!==B?'<figure>'+pr[1]+'<figcaption>Finish'+(m.cap&&WH.cap(id,1)?': '+wEsc(WH.cap(id,1)):'')+'</figcaption></figure>':'')+'</div>';
  var orn='<i class="wc-c wc-c1">'+WORN.corner+'</i><i class="wc-c wc-c2">'+WORN.corner+'</i><i class="wc-c wc-c3">'+WORN.corner+'</i><i class="wc-c wc-c4">'+WORN.corner+'</i>',
  topo=mode==='two'?'':'<div class="wc-top">'+WORN.sprigL+WORN.moon+WORN.sprigR+'</div>',
  head='<header class="wc-hd"><span class="wc-brand">STELLARCLEAN HOUSEKEEPING</span><span class="wc-sub">The Art of Housekeeper Wellness</span></header><div class="wc-coll">'+wEsc(S.n)+' <em>'+wEsc(S.t)+'</em></div>',

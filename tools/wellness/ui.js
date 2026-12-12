@@ -17,7 +17,7 @@ function wWhen(c){return c==='b'?'Before cleaning':c==='d'?'During cleaning':c==
 /* figures */
 function wFigs(root){WS.anims.forEach(function(a){try{a.stop()}catch(e){}});WS.anims=[];
  (root||document).querySelectorAll('.w-fig').forEach(function(el){var m=WM[el.getAttribute('data-m')];if(!m)return;
-  var keys=m.f.map(function(k){return WP[k]});el.innerHTML='';WS.anims.push(WF.animate(el,keys,{hold:1100,move:1600}));
+  if(WH.has(el.getAttribute('data-m'))){WS.anims.push(WH.animate(el,el.getAttribute('data-m')));return}var keys=m.f.map(function(k){return WP[k]});el.innerHTML='';WS.anims.push(WF.animate(el,keys,{hold:1100,move:1600}));
   var cap=el.parentNode.querySelector('.w-cap');if(cap)cap.textContent=m.cap[0]})}
 /* movement detail */
 function wMove(id,mini){var m=WM[id];if(!m)return'';var cat=m.c;
