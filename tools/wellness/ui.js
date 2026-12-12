@@ -32,7 +32,9 @@ function wMove(id,mini){var m=WM[id];if(!m)return'';var cat=m.c;
  h+='<p class="w-src">'+src+'</p><p class="w-btns"><button class="w-b" data-print="'+id+'">Print card</button></p></div>';return h}
 function wRow(id,key){var m=WM[id],k=(key||'')+id,open=WS.open[k];
  return'<div class="w-item'+(open?' on':'')+'"><button class="w-row" data-k="'+k+'" data-id="'+id+'" aria-expanded="'+(open?'true':'false')+'"><span>'+wEsc(m.n)+'</span><i>'+wEsc(m.dose)+'</i></button>'+(open?'<div class="w-det">'+wMove(id)+'</div>':'')+'</div>'}
-function wRoCard(rid){var r=wRoById(rid);if(!r)return'';return'<button class="w-ro" data-ro="'+r[0]+'"><b>'+wEsc(r[1])+'</b><span>'+r[2]+' min · '+wEsc(r[4])+'</span></button>'}
+var WROIC={b:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>',d:'<svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>',a:'<svg viewBox="0 0 24 24"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 12.7A7 7 0 0 1 15.5 3.5z"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-13 15"/><path d="M5 19l8-8"/></svg>'};
+var WROWH={b:'Before cleaning',d:'During cleaning',a:'After cleaning',r:'Rest day'};
+function wRoCard(rid){var r=wRoById(rid);if(!r)return'';var k=WROIC[r[3]]?r[3]:'b';return'<button class="w-ro w-ro-'+k+'" data-ro="'+r[0]+'"><span class="w-roh"><i class="w-roi">'+WROIC[k]+'</i><em class="w-rot">'+r[2]+' min</em></span><b>'+wEsc(r[1])+'</b><span class="w-rod">'+wEsc(r[4])+'</span><span class="w-rof"><u>'+r[5].length+(r[5].length===1?' movement':' movements')+'</u><u>'+WROWH[k]+'</u></span></button>'}
 /* shell */
 function wellPage(tab,arg){tab=tab||'practice';
  if(tab==='play'){return wPlay(arg)}

@@ -886,10 +886,21 @@ body:before,body:after{display:none!important}
 .w-cat i{font-style:normal;font-size:20px;color:#FFD98A}.w-cat b{font-size:10px}.w-cat span{display:none}
 .w-cat.on{background:linear-gradient(160deg,#6c3ee0,#b04f9c);border-color:#FFD98A;box-shadow:0 0 14px rgba(255,217,138,.35)}
 .w-or summary,.w-fil summary,details summary{cursor:pointer;color:#FFD98A;font:600 13px/1.4 var(--sans);letter-spacing:.06em;margin:6px 0}
-.w-ros{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.w-ro{text-align:left;padding:10px;border-radius:10px;border:1px solid rgba(255,217,138,.4);background:rgba(10,4,36,.55);color:#F4EAFF;cursor:pointer}
-.w-ro b{display:block;font:600 14px/1.25 var(--serif);color:#FFE9B8}.w-ro span{display:block;font:500 12px/1.3 var(--sans);color:#CDBDF5;margin-top:3px}
-.w-item{border-top:1px solid rgba(255,217,138,.22)}
+.w-ros{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.w-ro{--a:#FFD98A;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px 12px 10px;border-radius:16px;border:1px solid color-mix(in srgb,var(--a) 45%,transparent);border-top:3px solid var(--a);background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--a) 22%,transparent),transparent 55%),linear-gradient(165deg,rgba(60,30,130,.7),rgba(12,5,44,.85));color:#F4EAFF;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.w-ro:before{content:"";position:absolute;right:-26px;bottom:-26px;width:90px;height:90px;border-radius:50%;border:1px solid color-mix(in srgb,var(--a) 35%,transparent);box-shadow:-22px -14px 0 -1px transparent,0 0 0 14px transparent;background:radial-gradient(circle,transparent 58%,color-mix(in srgb,var(--a) 18%,transparent) 59%,transparent 61%);pointer-events:none}
+.w-ro:hover,.w-ro:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px color-mix(in srgb,var(--a) 30%,transparent)}
+.w-ro-b{--a:#FFD98A}.w-ro-d{--a:#9fd8a8}.w-ro-a{--a:#c9a8ff}.w-ro-r{--a:#8fd3d6}
+.w-roh{display:flex;justify-content:space-between;align-items:center;margin:0!important}
+.w-roi{width:30px;height:30px;border-radius:50%;border:1px solid var(--a);display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.w-roi svg{width:17px;height:17px;fill:none;stroke:var(--a);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.w-ro-d .w-roi svg{fill:var(--a);fill-opacity:.25}.w-ro-a .w-roi svg{fill:var(--a);fill-opacity:.3}
+.w-rot{font:700 11px/1 var(--sans);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#1a0a45;background:var(--a);padding:5px 9px;border-radius:99px}
+.w-ro b{display:block;font:600 17px/1.15 var(--serif);color:#FFE9B8;margin-top:2px}
+.w-ro .w-rod{font:500 12px/1.35 var(--sans);color:#D9CCF7;margin:0;flex:1}
+.w-rof{display:flex;flex-wrap:wrap;gap:4px 10px;margin:4px 0 0!important;padding-top:7px;border-top:1px dashed color-mix(in srgb,var(--a) 40%,transparent)}
+.w-rof u{text-decoration:none;font:600 10px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
+.w-row{border:1px solid rgba(255,217,138,.25);border-radius:12px;margin:0;padding:12px 14px!important;background:rgba(12,5,44,.45)}
+.w-item{border-top:0!important;margin-bottom:7px}
 .w-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 4px;background:none;border:0;color:#F4EAFF;cursor:pointer;text-align:left;font:600 16px/1.3 var(--serif)}
 .w-row i{font:500 12px/1.2 var(--sans);color:#CDBDF5;font-style:normal;flex:0 0 auto;max-width:42%;text-align:right}
 .w-item.on .w-row{color:#FFE9B8}
@@ -2399,7 +2410,9 @@ function wMove(id,mini){var m=WM[id];if(!m)return'';var cat=m.c;
  h+='<p class="w-src">'+src+'</p><p class="w-btns"><button class="w-b" data-print="'+id+'">Print card</button></p></div>';return h}
 function wRow(id,key){var m=WM[id],k=(key||'')+id,open=WS.open[k];
  return'<div class="w-item'+(open?' on':'')+'"><button class="w-row" data-k="'+k+'" data-id="'+id+'" aria-expanded="'+(open?'true':'false')+'"><span>'+wEsc(m.n)+'</span><i>'+wEsc(m.dose)+'</i></button>'+(open?'<div class="w-det">'+wMove(id)+'</div>':'')+'</div>'}
-function wRoCard(rid){var r=wRoById(rid);if(!r)return'';return'<button class="w-ro" data-ro="'+r[0]+'"><b>'+wEsc(r[1])+'</b><span>'+r[2]+' min · '+wEsc(r[4])+'</span></button>'}
+var WROIC={b:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>',d:'<svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>',a:'<svg viewBox="0 0 24 24"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 12.7A7 7 0 0 1 15.5 3.5z"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-13 15"/><path d="M5 19l8-8"/></svg>'};
+var WROWH={b:'Before cleaning',d:'During cleaning',a:'After cleaning',r:'Rest day'};
+function wRoCard(rid){var r=wRoById(rid);if(!r)return'';var k=WROIC[r[3]]?r[3]:'b';return'<button class="w-ro w-ro-'+k+'" data-ro="'+r[0]+'"><span class="w-roh"><i class="w-roi">'+WROIC[k]+'</i><em class="w-rot">'+r[2]+' min</em></span><b>'+wEsc(r[1])+'</b><span class="w-rod">'+wEsc(r[4])+'</span><span class="w-rof"><u>'+r[5].length+(r[5].length===1?' movement':' movements')+'</u><u>'+WROWH[k]+'</u></span></button>'}
 /* shell */
 function wellPage(tab,arg){tab=tab||'practice';
  if(tab==='play'){return wPlay(arg)}
