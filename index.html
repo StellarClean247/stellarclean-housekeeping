@@ -927,15 +927,38 @@ body:before,body:after{display:none!important}
 .w-cards{display:flex;gap:10px;justify-content:center;margin:10px 0}.w-card{width:84px;height:120px;border-radius:10px;border:1px solid #FFD98A;background:linear-gradient(160deg,#4b2aa8,#1a0a45);color:#FFD98A;font-size:30px;cursor:pointer}.w-card.on{background:linear-gradient(160deg,#d46ba8,#6c3ee0)}
 .w-src2{padding-left:20px}
 #pcard{display:none}
+@page{size:letter;margin:.4in}
 @media print{
  body.wprint>*:not(#pcard){display:none!important}
- body.wprint #pcard{display:block!important;background:#fff;color:#222}
+ body.wprint #pcard{display:block!important;background:#fff;color:#2a2147}
  body.wprint{background:#fff!important}
- #pcard .pc{page-break-after:always;padding:18px;color:#222;font:14px/1.45 Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #pcard .pch{display:flex;justify-content:space-between;border-bottom:2px solid #7b4bff;padding-bottom:6px;margin-bottom:8px;font:600 13px Arial,sans-serif}
- #pcard h2{margin:6px 0;font-size:22px;color:#241058}
- #pcard .pf{display:flex;gap:10px;justify-content:center}#pcard .pf svg{width:44%;height:auto;background:#241058;border-radius:8px}
- #pcard .pm{font:12px Arial,sans-serif;color:#555}#pcard .pfoot{margin-top:12px;border-top:1px solid #ccc;padding-top:6px;font:11px Arial,sans-serif;color:#555;text-align:center}
+ #pcard *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #pcard .pcd{page-break-after:always;break-after:page;padding:0;margin:0;border:0;background:none;display:block;aspect-ratio:auto;font:13px/1.42 Georgia,'Times New Roman',serif;color:#2a2147}
+ #pcard .pcd:last-child{page-break-after:auto;break-after:auto}
+ #pcard .pcd-in{position:relative;border:2.5px solid #c9a24a;border-radius:18px;padding:22px 26px 16px;background:linear-gradient(180deg,#fffdf6,#fbf4e4);min-height:9.6in}
+ #pcard .pcd-in:before{content:'';position:absolute;inset:6px;border:1px solid #e3cf9a;border-radius:13px;pointer-events:none}
+ #pcard .pcd-h{display:flex;align-items:center;justify-content:center;gap:12px;font:600 10.5px/1 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6a3fc8;background:none;border:0;padding:0}
+ #pcard .pcd-h i{font-style:normal;color:#c9a24a;font-size:13px;letter-spacing:0}
+ #pcard .pcd-h span{background:none;border:0;padding:0;box-shadow:none;color:#6a3fc8;display:inline;font:inherit}
+ #pcard .pcd-rule{height:2px;margin:12px auto 10px;width:62%;background:linear-gradient(90deg,transparent,#c9a24a,transparent)}
+ #pcard .pcd-k{margin:0;text-align:center;font:600 10px/1 Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#b0809a}
+ #pcard h2{margin:8px 0 8px;text-align:center;font:500 30px/1.1 Georgia,serif;color:#2a1465;letter-spacing:.01em}
+ #pcard .pcd-tags{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+ #pcard .pcd-tags span{padding:5px 13px;border:1px solid #c9a24a;border-radius:999px;background:#fff8e2;font:600 10.5px/1 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5a3aa8;display:inline-block}
+ #pcard .pcd-f{display:flex;gap:12px;justify-content:center}
+ #pcard .pcd-f svg{width:46%;height:auto;border-radius:14px;border:2px solid #c9a24a;background:radial-gradient(circle at 50% 38%,#4a2aa0,#1b0c4d 75%)}
+ #pcard .pcd-cap{margin:7px 0 14px;text-align:center;font:italic 11.5px/1.3 Georgia,serif;color:#7a6c9a}
+ #pcard h3{margin:0 0 7px;font:600 10.5px/1 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#6a3fc8;text-align:center}
+ #pcard ol.pcd-s{list-style:none;counter-reset:st;margin:0 0 14px;padding:0}
+ #pcard ol.pcd-s li{counter-increment:st;position:relative;padding:3px 0 3px 36px;margin:0 0 6px;font:14px/1.4 Georgia,serif;min-height:26px}
+ #pcard ol.pcd-s li:before{content:counter(st);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;background:linear-gradient(160deg,#7b4bff,#3a1d8a);color:#ffe9a8;font:700 12px/25px Arial,sans-serif;text-align:center}
+ #pcard .pcd-g{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ #pcard .pcd-g div{padding:8px 11px;border-radius:10px;border:1px solid #e3cf9a;border-left:4px solid #c9a24a;background:#fffbee;font:12.5px/1.4 Georgia,serif}
+ #pcard .pcd-g div b{display:block;margin-bottom:3px;font:700 9.5px/1 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6a3fc8;background:none;padding:0}
+ #pcard .pcd-g div.pcd-sf{background:#fff1f3;border-color:#f0c4cc;border-left-color:#d46ba8}
+ #pcard .pcd-g div.pcd-sf b{color:#b03a6a}
+ #pcard .pcd-foot{margin-top:16px;padding-top:9px;border-top:1px solid #e3cf9a;text-align:center;font:10.5px/1.5 Arial,sans-serif;color:#7a6c9a}
+ #pcard .pcd-foot b{color:#6a3fc8;background:none;display:inline;padding:0}
 }
 @media(min-width:520px){.w-cat span{display:block;font-size:9px;font-weight:500;color:#CDBDF5}.w-ros{grid-template-columns:1fr 1fr 1fr}}
 
@@ -2496,7 +2519,7 @@ function wJournal(){var b=$('#wbody'),o=wLoad(),d=wDay(o,wToday()),mon=wToday().
 function wAbout(){$('#wbody').innerHTML='<div class="w-panel"><h3>Sources and safety</h3><p class="w-d">These movements are common, gentle exercises described in general terms. We checked the general guidance and research summaries below. We did not invent medical benefits, and research summaries about yoga and tai chi are modest and varied. Exercise descriptions are not individualized instruction.</p><ul class="w-src2">'+WSRC.map(function(s){return'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+wEsc(s[0])+'</a></li>'}).join('')+'</ul><h4>What this is and is not</h4><p>Stellar Wellness offers general wellness education. It does not diagnose, treat or prevent any condition. It is not licensed physical therapy, and stretching or exercise alone does not guarantee that you will avoid injury. Sensible workloads, good tools, rest and recovery matter most.</p><h4>Review status</h4><p>The exercise instructions and the simplified guide figures have not yet been reviewed by a licensed physical therapist or qualified movement instructor. Treat them as an educational draft.</p><h4>Stop and get help</h4><p>Stop if you feel pain, dizziness, numbness or tingling. See a clinician for existing injuries, symptoms that last, or medical conditions. In an emergency, call 911.</p></div>'}
 /* print */
 function wPrint(ids,title,ro){var h='';ids.forEach(function(id){var m=WM[id];if(!m)return;
-  h+='<section class="pc"><div class="pch"><b>StellarClean Housekeeping</b><span>Ascend Beyond Clean</span></div><h2>'+wEsc(m.n)+'</h2><p class="pm">'+wEsc(m.dose)+' · '+(m.pos==='floor'?'Floor':m.pos==='seat'?'Seated':'Standing')+'</p><div class="pf">'+WF.svg(WP[m.f[0]])+(m.f.length>1?WF.svg(WP[m.f[m.f.length>2?1:1]]):'')+'</div><p class="pm">Left: '+wEsc(m.cap[0])+(m.cap[1]?' · Right: '+wEsc(m.cap[1]):'')+'. Simplified guide figure.</p><ol>'+m.st.map(function(s){return'<li>'+wEsc(s)+'</li>'}).join('')+'</ol><p><b>Breathing.</b> '+wEsc(m.br)+'</p><p><b>Muscles.</b> '+wEsc(m.mu)+'</p><p><b>Modifications.</b> '+wEsc(m.mod)+'</p><p><b>Safety.</b> '+wEsc(m.sf)+' Stop with pain, dizziness, numbness or tingling.</p><div class="pfoot">StellarCleanMI.com · 517-201-2027 · Bonded &amp; Insured<br>General wellness education, not medical advice or physical therapy.</div></section>'});
+  h+='<section class="pcd"><div class="pcd-in"><div class="pcd-h"><span>StellarClean Housekeeping</span><i>\u2726</i><span>Ascend Beyond Clean</span></div><div class="pcd-rule"></div><p class="pcd-k">Stellar Wellness \u00b7 Movement Card</p><h2>'+wEsc(m.n)+'</h2><div class="pcd-tags"><span>'+wEsc(m.dose)+'</span><span>'+(m.pos==='floor'?'Floor':m.pos==='seat'?'Seated':'Standing')+'</span></div><div class="pcd-f">'+WF.svg(WP[m.f[0]])+(m.f.length>1?WF.svg(WP[m.f[m.f.length>2?1:1]]):'')+'</div><p class="pcd-cap">Left: '+wEsc(m.cap[0])+(m.cap[1]?' \u00b7 Right: '+wEsc(m.cap[1]):'')+'. Simplified guide figure.</p><h3>How to</h3><ol class="pcd-s">'+m.st.map(function(s){return'<li>'+wEsc(s)+'</li>'}).join('')+'</ol><div class="pcd-g"><div><b>Breathing</b>'+wEsc(m.br)+'</div><div><b>Muscles</b>'+wEsc(m.mu)+'</div><div><b>Modifications</b>'+wEsc(m.mod)+'</div><div class="pcd-sf"><b>Safety</b>'+wEsc(m.sf)+' Stop with pain, dizziness, numbness or tingling.</div></div><div class="pcd-foot"><b>StellarCleanMI.com</b> \u00b7 517-201-2027 \u00b7 Bonded &amp; Insured<br>General wellness education, not medical advice or physical therapy.</div></div></section>'});
  var box=document.getElementById('pcard');if(box)box.remove();box=document.createElement('div');box.id='pcard';box.innerHTML=h;document.body.appendChild(box);document.body.classList.add('wprint');
  function done(){document.body.classList.remove('wprint');var x=document.getElementById('pcard');if(x)x.remove();window.removeEventListener('afterprint',done)}
  window.addEventListener('afterprint',done);setTimeout(function(){try{window.print()}catch(e){done()}},60)}
