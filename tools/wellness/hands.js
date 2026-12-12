@@ -9,33 +9,34 @@ function arrowHead(x,y,ang,s){s=s||12;var a=ang*R,p1=[x-Math.cos(a)*s+Math.sin(a
 function arrow(x1,y1,x2,y2){var ang=Math.atan2(y2-y1,x2-x1)/R;return'<line x1="'+x1+'" y1="'+y1+'" x2="'+(x2-Math.cos(ang*R)*6)+'" y2="'+(y2-Math.sin(ang*R)*6)+'" stroke="'+GD+'" stroke-width="5" stroke-linecap="round"/>'+arrowHead(x2,y2,ang)}
 function arc(cx,cy,r,a0,a1){var s=[cx+Math.cos(a0*R)*r,cy+Math.sin(a0*R)*r],e=[cx+Math.cos(a1*R)*r,cy+Math.sin(a1*R)*r],lg=Math.abs(a1-a0)>180?1:0,sw=a1>a0?1:0;var tan=a1+(a1>a0?90:-90);return'<path d="M'+s[0].toFixed(1)+','+s[1].toFixed(1)+' A'+r+','+r+' 0 '+lg+','+sw+' '+e[0].toFixed(1)+','+e[1].toFixed(1)+'" fill="none" stroke="'+GD+'" stroke-width="5" stroke-linecap="round"/>'+arrowHead(e[0],e[1],tan)}
 /* shapes drawn as one merged silhouette: dark outline layer then fill layer */
-function body(shapes,extra,detail){var o='',f='';shapes.forEach(function(s){var d=s.poly?('M'+P(s.pts)+'Z'):('M'+P(s.pts).replace(/ /g,' L'));var fl=s.fill||SK;
-  o+='<path d="'+d+'" fill="'+OUT+'" stroke="'+OUT+'" stroke-width="'+((s.w||0)+7)+'" stroke-linejoin="round" stroke-linecap="round"/>';
-  f+='<path d="'+d+'" fill="'+(s.poly?fl:'none')+'" stroke="'+fl+'" stroke-width="'+(s.w||0.01)+'" stroke-linejoin="round" stroke-linecap="round"/>'});
- return o+f+(detail||'')+(extra||'')}
+function body(shapes,extra,detail){var o='',f='',dots='',LV='#cdb9ff',PF='rgba(205,185,255,.16)';shapes.forEach(function(s){var d=s.poly?('M'+P(s.pts)+'Z'):('M'+P(s.pts).replace(/ /g,' L')),sw=s.poly?6:(s.thin?5:9);
+  o+='<path d="'+d+'" fill="none" stroke="'+OUT+'" stroke-width="'+(sw+6)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+  f+='<path d="'+d+'" fill="'+(s.poly?PF:'none')+'" stroke="'+(s.col||LV)+'" stroke-width="'+sw+'" stroke-linejoin="round" stroke-linecap="round"/>';
+  if(!s.nodots)s.pts.forEach(function(q,i){dots+='<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="'+(s.poly?5.5:(i==0||i==s.pts.length-1?5.5:6.5))+'" fill="'+GD+'" stroke="'+OUT+'" stroke-width="2"/>'})});
+ return o+f+(detail||'')+dots+(extra||'')}
 function svg(inner,bg){return'<svg viewBox="0 0 300 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'+(bg?'<rect width="300" height="270" rx="18" fill="#2a1a5c"/>':'')+inner+'</svg>'}
 /* front of the hand */
 function frontHand(k,thumbA,thumbB,back){var A=[-9,-3,3,10],bx=[127,148,169,189],by=[134,126,130,142],L=[76,86,76,60],sh=[],i;
  sh.push({poly:1,pts:[[112,140],[198,148],[194,232],[118,234],[106,196]],w:22});
  for(i=0;i<4;i++)sh.push(line(chain(bx[i],by[i],A[i]*k,[L[i]*.45,L[i]*.32,L[i]*.23]),24-(i==3?3:0)));
  sh.push(line(chain(113,198,thumbA,[46,38],[thumbB||0,0]),25));
- sh.push(line([[154,226],[154,270]],54));
+ sh.push(line([[154,226],[154,270]],54));sh[sh.length-1].nodots=1;
  var det='';
  if(back){for(i=0;i<4;i++){var tp=chain(bx[i],by[i],A[i]*k,[L[i]*.45,L[i]*.32,L[i]*.23]);var e=tp[3];det+='<ellipse cx="'+e[0].toFixed(1)+'" cy="'+(e[1]+2).toFixed(1)+'" rx="7" ry="6" fill="'+SK2+'" stroke="'+OUT+'" stroke-width="2"/>';det+='<circle cx="'+bx[i]+'" cy="'+(by[i]+8)+'" r="3" fill="'+OUT+'" opacity=".5"/>'}}
- else det='<path d="M128,170 Q150,184 188,172 M126,196 Q150,208 190,198" fill="none" stroke="'+OUT+'" stroke-width="2.5" stroke-linecap="round" opacity=".35"/>';
+ else det='';
  return det}
 function frontOpen(k,ta,tb,back,arrows){var sh=[],det=frontHand(k,ta,tb,back);/* rebuild with shapes (frontHand only returns detail) */return''}
 function H(k,ta,tb,back,arrows){var A=[-9,-3,3,10],bx=[127,148,169,189],by=[134,126,130,142],L=[76,86,76,60],sh=[],i;
  sh.push({poly:1,pts:[[112,140],[198,148],[194,232],[118,234],[106,196]],w:22});
  for(i=0;i<4;i++)sh.push(line(chain(bx[i],by[i],A[i]*k,[L[i]*.45,L[i]*.32,L[i]*.23]),24-(i==3?3:0)));
  sh.push(line(chain(113,198,ta,[46,38],[tb||0,0]),25));
- sh.push(line([[154,226],[154,270]],54));
+ sh.push(line([[150,228],[150,270]],54));sh[sh.length-1].nodots=1;
  return body(sh,arrows,frontHand(k,ta,tb,back))}
-function fist(arrows){var sh=[{poly:1,pts:[[112,128],[196,128],[200,214],[116,224],[106,170]],w:30},line([[154,214],[154,270]],54)];
- var det='<path d="M126,126 L126,176 M150,122 L150,176 M174,126 L174,176" fill="none" stroke="'+OUT+'" stroke-width="3" opacity=".55" stroke-linecap="round"/>';
- sh.push(line([[112,176],[132,200],[176,200],[196,188]],22));
- det+='<path d="M120,172 Q154,190 192,176" fill="none" stroke="'+OUT+'" stroke-width="3" opacity=".55" stroke-linecap="round"/>';
- return body(sh,arrows,det)}
+function fist(arrows){var sh=[{poly:1,pts:[[112,170],[130,126],[196,126],[204,176],[196,226],[118,230]],w:0,nodots:1}],i,bx=[132,152,172,192];
+ for(i=0;i<4;i++){var fl=line([[bx[i],128],[bx[i]+2,160],[bx[i]-4,190]],9);fl.nodots=1;sh.push(fl)}
+ var th=line([[108,200],[138,206],[178,196],[198,186]],9);th.col='#fff0c8';sh.push(th);
+ sh.push(line([[150,230],[150,270]],54));sh[sh.length-1].nodots=1;
+ return body(sh,arrows,'')}
 /* side view of hand and forearm */
 function side(theta,arrows,pal){var px=130,py=165,sh=[line([[20,py],[px,py]],46)],a=(theta)*R,hx=px+Math.cos(a)*62,hy=py+Math.sin(a)*62,fx=hx+Math.cos(a)*62,fy=hy+Math.sin(a)*62;
  sh.push(line([[px,py],[hx,hy]],44));sh.push(line([[hx,hy],[fx,fy]],26));
@@ -49,11 +50,11 @@ function forearm(x0,arrows){var sh=[line([[70,150],[270,150]],52),{poly:1,pts:[[
  var th=line([[x0,66],[x0+8,126]],24);th.fill=SK2;sh.push(th);
  return body(sh,arrows,'<line x1="14" y1="150" x2="64" y2="150" stroke="'+OUT+'" stroke-width="2.5" opacity=".4"/>')}
 /* feet */
-function foot(kind,arrows){var sh=[{poly:1,pts:[[136,252],[116,206],[108,156],[122,120],[192,122],[200,166],[188,214],[172,252]],w:18}],i,t;
- var spread=kind==='spread',tx=spread?[104,142,176,206,230]:[128,152,174,192,206],ty=spread?[116,92,88,100,122]:[104,98,104,118,138],tr=spread?[17,13,12,11,10]:[16,12,11,10,9];
- if(kind==='curl'){ty=[132,128,134,146,160];tr=[13,10,9,8,7]}
- var det='';for(i=0;i<5;i++)det+='<circle cx="'+tx[i]+'" cy="'+ty[i]+'" r="'+tr[i]+'" fill="'+SK2+'" stroke="'+OUT+'" stroke-width="4"/>';
- return body(sh,arrows,det)}
+function foot(kind,arrows){var sh=[{poly:1,pts:[[136,252],[116,206],[110,156],[124,126],[190,128],[200,168],[188,214],[172,252]],w:0,nodots:kind==='curl'?1:0}],i;
+ var tx=kind==='spread'?[100,138,174,208,234]:[128,152,174,192,206],ty=kind==='spread'?[112,88,86,100,122]:[104,98,104,118,138],bx=[132,152,168,182,194],by=[132,130,132,136,142];
+ if(kind==='curl'){tx=[134,154,172,188,200];ty=[146,144,148,158,168]}
+ for(i=0;i<5;i++){var tl=line([[bx[i],by[i]],[tx[i],ty[i]]],9);if(kind==='curl')tl.nodots=1;sh.push(tl)}
+ return body(sh,arrows,'')}
 function ballFoot(bx,arrows){var sh=[line([[70,150],[220,162]],38),line([[84,150],[76,30]],40)];
  var ball='<circle cx="'+bx+'" cy="212" r="27" fill="'+GD+'" stroke="'+OUT+'" stroke-width="4"/><path d="M'+(bx-20)+',204 Q'+bx+',216 '+(bx+20)+',204" fill="none" stroke="'+OUT+'" stroke-width="2.5" opacity=".4"/><line x1="20" y1="240" x2="280" y2="240" stroke="#8a74b8" stroke-width="3"/>';
  return body(sh,arrows)+ball}
