@@ -926,41 +926,79 @@ body:before,body:after{display:none!important}
 .w-chips input[type=time],.w-chips input[type=text],#wgoal{background:rgba(10,4,36,.7);border:1px solid rgba(255,217,138,.5);border-radius:8px;color:#F4EAFF;padding:9px;font:500 15px var(--sans)}#wgoal{width:100%;box-sizing:border-box}
 .w-cards{display:flex;gap:10px;justify-content:center;margin:10px 0}.w-card{width:84px;height:120px;border-radius:10px;border:1px solid #FFD98A;background:linear-gradient(160deg,#4b2aa8,#1a0a45);color:#FFD98A;font-size:30px;cursor:pointer}.w-card.on{background:linear-gradient(160deg,#d46ba8,#6c3ee0)}
 .w-src2{padding-left:20px}
-#pcard{display:none}
-@page{size:letter;margin:.4in}
-@media print{
- body.wprint>*:not(#pcard){display:none!important}
- body.wprint #pcard{display:block!important;background:#fff;color:#2a2147}
- body.wprint{background:#fff!important}
- #pcard *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #pcard .pcd{page-break-after:always;break-after:page;padding:0;margin:0;border:0;background:none;display:block;aspect-ratio:auto;font:13px/1.42 Georgia,'Times New Roman',serif;color:#2a2147}
- #pcard .pcd:last-child{page-break-after:auto;break-after:auto}
- #pcard .pcd-in{position:relative;border:2.5px solid #c9a24a;border-radius:18px;padding:22px 26px 16px;background:linear-gradient(180deg,#fffdf6,#fbf4e4);min-height:9.6in}
- #pcard .pcd-in:before{content:'';position:absolute;inset:6px;border:1px solid #e3cf9a;border-radius:13px;pointer-events:none}
- #pcard .pcd-h{display:flex;align-items:center;justify-content:center;gap:12px;font:600 10.5px/1 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6a3fc8;background:none;border:0;padding:0}
- #pcard .pcd-h i{font-style:normal;color:#c9a24a;font-size:13px;letter-spacing:0}
- #pcard .pcd-h span{background:none;border:0;padding:0;box-shadow:none;color:#6a3fc8;display:inline;font:inherit}
- #pcard .pcd-rule{height:2px;margin:12px auto 10px;width:62%;background:linear-gradient(90deg,transparent,#c9a24a,transparent)}
- #pcard .pcd-k{margin:0;text-align:center;font:600 10px/1 Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#b0809a}
- #pcard h2{margin:8px 0 8px;text-align:center;font:500 30px/1.1 Georgia,serif;color:#2a1465;letter-spacing:.01em}
- #pcard .pcd-tags{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
- #pcard .pcd-tags span{padding:5px 13px;border:1px solid #c9a24a;border-radius:999px;background:#fff8e2;font:600 10.5px/1 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5a3aa8;display:inline-block}
- #pcard .pcd-f{display:flex;gap:12px;justify-content:center}
- #pcard .pcd-f svg{width:46%;height:auto;border-radius:14px;border:2px solid #c9a24a;background:radial-gradient(circle at 50% 38%,#4a2aa0,#1b0c4d 75%)}
- #pcard .pcd-cap{margin:7px 0 14px;text-align:center;font:italic 11.5px/1.3 Georgia,serif;color:#7a6c9a}
- #pcard h3{margin:0 0 7px;font:600 10.5px/1 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#6a3fc8;text-align:center}
- #pcard ol.pcd-s{list-style:none;counter-reset:st;margin:0 0 14px;padding:0}
- #pcard ol.pcd-s li{counter-increment:st;position:relative;padding:3px 0 3px 36px;margin:0 0 6px;font:14px/1.4 Georgia,serif;min-height:26px}
- #pcard ol.pcd-s li:before{content:counter(st);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;background:linear-gradient(160deg,#7b4bff,#3a1d8a);color:#ffe9a8;font:700 12px/25px Arial,sans-serif;text-align:center}
- #pcard .pcd-g{display:grid;grid-template-columns:1fr 1fr;gap:9px}
- #pcard .pcd-g div{padding:8px 11px;border-radius:10px;border:1px solid #e3cf9a;border-left:4px solid #c9a24a;background:#fffbee;font:12.5px/1.4 Georgia,serif}
- #pcard .pcd-g div b{display:block;margin-bottom:3px;font:700 9.5px/1 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6a3fc8;background:none;padding:0}
- #pcard .pcd-g div.pcd-sf{background:#fff1f3;border-color:#f0c4cc;border-left-color:#d46ba8}
- #pcard .pcd-g div.pcd-sf b{color:#b03a6a}
- #pcard .pcd-foot{margin-top:16px;padding-top:9px;border-top:1px solid #e3cf9a;text-align:center;font:10.5px/1.5 Arial,sans-serif;color:#7a6c9a}
- #pcard .pcd-foot b{color:#6a3fc8;background:none;display:inline;padding:0}
-}
 @media(min-width:520px){.w-cat span{display:block;font-size:9px;font-weight:500;color:#CDBDF5}.w-ros{grid-template-columns:1fr 1fr 1fr}}
+
+/* ---- Art of Housekeeper Wellness: cards tab (screen) ---- */
+.wc-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.wc-set{display:block;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-left:4px solid var(--ac);border-radius:8px;text-decoration:none;color:inherit;background:rgba(255,255,255,.04)}
+.wc-set.on{background:rgba(255,255,255,.12);border-color:var(--ac)}
+.wc-set b{display:block;font-size:14px}.wc-set span{display:block;font-size:11px;opacity:.8;margin-top:2px}.wc-set i{display:block;font-size:10px;opacity:.65;margin-top:4px;font-style:normal}
+.wc-h4{margin:14px 0 2px;border-bottom:2px solid var(--ac);padding-bottom:4px}
+.wc-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin:8px 0}
+.wc-ck{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid rgba(255,255,255,.15);border-radius:8px;cursor:pointer;font-size:13px}
+.wc-ck input{margin-top:3px;width:18px;height:18px;flex:none}.wc-ck i{display:block;font-size:11px;opacity:.65;font-style:normal}
+.wc-act{margin:8px 0}.wc-act .w-b{margin:3px 4px 3px 0}.wc-prbox{margin-top:14px;padding:12px;border:1px dashed rgba(255,255,255,.3);border-radius:10px}.wc-cnt{font-weight:700;margin:0 0 6px}
+#pcard{display:none}
+#pcard.wc-measure{display:block;position:absolute;left:-99999px;top:0;width:7.7in}
+/* ---- the card ---- */
+.wc-root,.wc-root *{box-sizing:border-box}
+.wc{font-family:Georgia,'Times New Roman',serif;color:#2c2340;background:#fbf6ea;border:1.2pt solid #b8923a;padding:.09in;font-size:10.5pt;line-height:1.32;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wc-in{height:100%;border:.5pt solid #3a2760;padding:.16in .22in .12in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.wc-in:before{content:"";position:absolute;inset:3pt;border:.4pt solid #d9c58f;pointer-events:none}
+.wc-hd{text-align:center;display:block}
+.wc-brand{display:block;font-size:.78em;letter-spacing:.28em;color:#3a2760;font-weight:700}
+.wc-sub{display:block;font-style:italic;color:#9a7a2c;font-size:.95em;margin-top:.1em}
+.wc-coll{text-align:center;margin:.45em 0 0;font-size:.74em;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:700;border-top:.5pt solid var(--ac);border-bottom:.5pt solid var(--ac);padding:.25em 0}
+.wc-coll em{font-style:normal;color:#6d6384;letter-spacing:.08em;margin-left:.5em;font-weight:400}
+.wc-t{font-size:2.05em;line-height:1.05;text-align:center;margin:.35em 0 0;color:#3a2760;font-weight:400;letter-spacing:.01em}
+.wc-trad{text-align:center;font-style:italic;color:#9a7a2c;margin:.1em 0 0;font-size:1em}
+.wc-meta{display:flex;flex-wrap:wrap;gap:.2em .9em;justify-content:center;align-items:baseline;margin:.45em 0 .3em;font-size:.82em;color:#4b4263}
+.wc-meta b{font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:#6d6384;margin-right:.4em;font-weight:700}
+.wc-cat{border:.6pt solid var(--ac);color:var(--ac);padding:.05em .7em;border-radius:99px;font-size:.88em;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.wc-figs{display:flex;gap:.12in;justify-content:center;margin:.1em 0 .35em}
+.wc-figs figure{margin:0;flex:1 1 0;max-width:3.55in;border:.5pt solid #d9c58f;background:#fffdf6;padding:.04in}
+.wc-figs svg{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.wc-figs figcaption{text-align:center;font-size:.72em;font-style:italic;color:#6d6384;padding-top:.15em}
+.wc h3{font-size:.74em;letter-spacing:.17em;text-transform:uppercase;color:var(--ac);margin:0 0 .25em;padding-bottom:.18em;border-bottom:.5pt solid #d9c58f;font-weight:700}
+.wc p{margin:0}
+.wc-cols{display:grid;grid-template-columns:1.18fr 1fr;gap:.2in;min-height:0}
+.wc-st{list-style:none;margin:0;padding:0}
+.wc-st li{display:flex;gap:.5em;margin:0 0 .3em;break-inside:avoid}
+.wc-st i{flex:none;width:1.55em;height:1.55em;border:.7pt solid var(--ac);border-radius:50%;text-align:center;font-style:normal;font-size:.78em;line-height:1.55em;color:var(--ac);font-weight:700;margin-top:.12em}
+.wc-b{margin-bottom:.55em;break-inside:avoid}
+.wc-mk{margin-top:.2em;padding:.4em .6em;border:.5pt solid var(--ac);break-inside:avoid;font-size:.92em}
+.wc-mk h3{border:0;padding:0;margin-bottom:.1em}
+.wc-ft{margin-top:auto;padding-top:.5em;text-align:center;font-size:.72em;letter-spacing:.06em;color:#6d6384;border-top:.5pt solid #d9c58f;line-height:1.45}
+.wc-sheet{height:10.15in;break-inside:avoid;overflow:hidden}
+.wc-sheet-full .wc{height:100%}
+.wc-sheet-two{display:flex;flex-direction:column;align-items:stretch}
+.wc-sheet-two .wc{flex:1 1 0;min-height:0}
+.wc-cut{flex:none;height:.22in;display:flex;align-items:center;border-top:0;position:relative;color:#8a8099;font-size:9pt}
+.wc-cut:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:.7pt dashed #8a8099}
+.wc-cut span{position:relative;background:#fff;padding:0 .1in;margin-left:.3in;line-height:1}
+.wc-empty{border:0!important;background:transparent!important}
+/* compact two-per-page card: side-by-side layout */
+.wc-two .wc-in{padding:.1in .16in .08in}
+.wc-two .wc-hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5pt solid #d9c58f;padding-bottom:.2em}
+.wc-two .wc-sub{margin:0}.wc-two .wc-coll{margin:.25em 0 0}
+.wc-bd{display:flex;gap:.2in;flex:1;min-height:0;margin-top:.2em}
+.wc-l{flex:0 0 3.1in;display:flex;flex-direction:column}
+.wc-r{flex:1;min-width:0;display:flex;flex-direction:column}
+.wc-two .wc-t{text-align:left;font-size:1.65em;margin-top:.1em}.wc-two .wc-trad{text-align:left}
+.wc-two .wc-meta{flex-direction:column;align-items:flex-start;gap:.15em;margin:.3em 0}
+.wc-two .wc-figs{gap:.06in;margin:.2em 0}.wc-two .wc-figs figure{padding:.02in}.wc-two .wc-figs figcaption{font-size:.68em}
+.wc-two .wc-ft{text-align:left;border-top:0;padding-top:0;margin-top:auto}
+.wc-two .wc-b{margin-bottom:.45em}.wc-two .wc-main{margin-bottom:.45em}.wc-two .wc-st li{margin-bottom:.18em}
+.wc-two .wc-mk{margin-top:auto}
+/* ---- print ---- */
+@media print{
+ html,body{margin:0!important;padding:0!important;background:#fff!important;height:auto!important;overflow:visible!important}
+ body.wprint>*:not(#pcard){display:none!important}
+ body.wprint #pcard{display:block!important;position:static!important;width:auto!important;background:#fff}
+ .wc-sheet{break-after:page;page-break-after:always}
+ .wc-sheet:last-child{break-after:auto;page-break-after:auto}
+ .wc,.wc *{box-shadow:none!important;text-shadow:none!important}
+}
 
 /*WELLCSS:END*/
 .hch{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;align-items:center}.hcl{flex:0 0 100%;font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}.hc{font:500 13px/1 var(--sans);padding:6px 9px;border:1px solid rgba(255,217,138,.55);border-radius:999px;background:rgba(255,217,138,.1)}.hc b{font-weight:600}.hc em{font-style:normal;color:var(--gold);font-weight:600}
@@ -2320,7 +2358,7 @@ function wToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()
 function wLoad(){try{return JSON.parse(localStorage.getItem('stellar_well')||'{}')}catch(e){return{}}}
 function wSave(o){try{localStorage.setItem('stellar_well',JSON.stringify(o));return true}catch(e){return false}}
 function wDay(o,d){o.days=o.days||{};return o.days[d]=o.days[d]||{r:[],e:0,t:[],w:0,rest:0}}
-var WTABS=[['practice','Practice'],['routines','Routines'],['body','Body Map'],['ergo','Ergonomics'],['breathe','Breathe'],['today','Today'],['journal','Journal'],['about','Sources']];
+var WTABS=[['practice','Practice'],['routines','Routines'],['body','Body Map'],['ergo','Ergonomics'],['breathe','Breathe'],['today','Today'],['cards','Printable Cards'],['journal','Journal'],['about','Sources']];
 function wSeatable(m){return m.pos==='seat'||/seated|chair/i.test(m.mod)}
 function wRoSecs(r){var n=r[5].length,per=Math.round(r[2]*60/n/5)*5;return Math.max(20,Math.min(180,per))}
 function wRoById(id){for(var i=0;i<WR.length;i++)if(WR[i][0]===id)return WR[i];return null}
@@ -2352,11 +2390,11 @@ function wRoCard(rid){var r=wRoById(rid);if(!r)return'';return'<button class="w-
 function wellPage(tab,arg){tab=tab||'practice';
  if(tab==='play'){return wPlay(arg)}
  var nav=WTABS.map(function(t){return'<a class="w-tab'+(t[0]===tab?' on':'')+'" href="#wellness/'+t[0]+'">'+t[1]+'</a>'}).join('');
- app.innerHTML='<div class="wrap w-wrap"><div class="hero2 w-hero"><div class="rn">THE STELLAR ALMANAC</div><h1>Stellar Wellness</h1><p class="t">Mind, Body &amp; Magick</p><p class="d">Care for the body that cares for everything else. Gentle movement, rest and ergonomics for people who spend their days caring for other people’s homes.</p></div>'+
- '<nav class="w-tabs" aria-label="Stellar Wellness sections">'+nav+'</nav><div id="wbody"></div>'+
- '<p class="w-note"><b>General wellness education only.</b> Stellar Wellness is not medical advice, diagnosis, treatment or physical therapy, and StellarClean does not provide licensed medical or physical therapy services. These routines and illustrations have not yet been reviewed by a licensed physical therapist or qualified movement instructor. Please check with a clinician before starting if you have an injury, pain, a medical condition or are pregnant, and stop if you feel pain, dizziness, numbness or tingling.</p>'+
+ app.innerHTML='<div class="wrap w-wrap"><div class="hero2 w-hero"><div class="rn">STELLARCLEAN HOUSEKEEPING</div><h1>The Art of Housekeeper Wellness</h1><p class="t">Care for the body that cares for every home</p><p class="d">Gentle movement, breath, rest and ergonomics for the people who spend their days caring for other people’s homes. Six collections, from The Morning Ritual to The Sacred Breath.</p></div>'+
+ '<nav class="w-tabs" aria-label="The Art of Housekeeper Wellness sections">'+nav+'</nav><div id="wbody"></div>'+
+ '<p class="w-note"><b>General wellness education only.</b> The Art of Housekeeper Wellness is not medical advice, diagnosis, treatment or physical therapy, and StellarClean does not provide licensed medical or physical therapy services. These routines and illustrations have not yet been reviewed by a licensed physical therapist or qualified movement instructor. Please check with a clinician before starting if you have an injury, pain, a medical condition or are pregnant, and stop if you feel pain, dizziness, numbness or tingling.</p>'+
  '<p class="w-foot">Part of The Stellar Almanac by StellarClean Housekeeping · Ascend Beyond Clean · 517-201-2027 · StellarCleanMI.com · Bonded &amp; Insured</p></div>';
- var fn={practice:wPractice,routines:wRoutines,body:wBody,ergo:wErgo,breathe:wBreathe,today:wTodayTab,journal:wJournal,about:wAbout}[tab]||wPractice;
+ var fn={practice:wPractice,routines:wRoutines,body:wBody,ergo:wErgo,breathe:wBreathe,today:wTodayTab,cards:wCardsTab,journal:wJournal,about:wAbout}[tab]||wPractice;
  fn(arg);try{window.scrollTo(0,0)}catch(e){}}
 function wWire(root){
  (root||document).querySelectorAll('.w-row').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-k'),id=b.getAttribute('data-id'),it=b.parentNode;
@@ -2516,13 +2554,185 @@ function wJournal(){var b=$('#wbody'),o=wLoad(),d=wDay(o,wToday()),mon=wToday().
   var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//StellarClean//Stellar Wellness//EN','BEGIN:VEVENT','UID:wellness-'+Date.now()+'@stellarcleanmi.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART:'+ymd+'T'+hm,'DURATION:PT10M','RRULE:FREQ=DAILY'+(rd==='w'?';BYDAY=MO,TU,WE,TH,FR':''),'SUMMARY:'+msg,'DESCRIPTION:Open stellarcleanmi.com#wellness for a gentle movement.','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+msg,'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='stellar-wellness-reminder.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}}
 /* sources */
-function wAbout(){$('#wbody').innerHTML='<div class="w-panel"><h3>Sources and safety</h3><p class="w-d">These movements are common, gentle exercises described in general terms. We checked the general guidance and research summaries below. We did not invent medical benefits, and research summaries about yoga and tai chi are modest and varied. Exercise descriptions are not individualized instruction.</p><ul class="w-src2">'+WSRC.map(function(s){return'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+wEsc(s[0])+'</a></li>'}).join('')+'</ul><h4>What this is and is not</h4><p>Stellar Wellness offers general wellness education. It does not diagnose, treat or prevent any condition. It is not licensed physical therapy, and stretching or exercise alone does not guarantee that you will avoid injury. Sensible workloads, good tools, rest and recovery matter most.</p><h4>Review status</h4><p>The exercise instructions and the simplified guide figures have not yet been reviewed by a licensed physical therapist or qualified movement instructor. Treat them as an educational draft.</p><h4>Stop and get help</h4><p>Stop if you feel pain, dizziness, numbness or tingling. See a clinician for existing injuries, symptoms that last, or medical conditions. In an emergency, call 911.</p></div>'}
-/* print */
-function wPrint(ids,title,ro){var h='';ids.forEach(function(id){var m=WM[id];if(!m)return;
-  h+='<section class="pcd"><div class="pcd-in"><div class="pcd-h"><span>StellarClean Housekeeping</span><i>\u2726</i><span>Ascend Beyond Clean</span></div><div class="pcd-rule"></div><p class="pcd-k">Stellar Wellness \u00b7 Movement Card</p><h2>'+wEsc(m.n)+'</h2><div class="pcd-tags"><span>'+wEsc(m.dose)+'</span><span>'+(m.pos==='floor'?'Floor':m.pos==='seat'?'Seated':'Standing')+'</span></div><div class="pcd-f">'+WF.svg(WP[m.f[0]])+(m.f.length>1?WF.svg(WP[m.f[m.f.length>2?1:1]]):'')+'</div><p class="pcd-cap">Left: '+wEsc(m.cap[0])+(m.cap[1]?' \u00b7 Right: '+wEsc(m.cap[1]):'')+'. Simplified guide figure.</p><h3>How to</h3><ol class="pcd-s">'+m.st.map(function(s){return'<li>'+wEsc(s)+'</li>'}).join('')+'</ol><div class="pcd-g"><div><b>Breathing</b>'+wEsc(m.br)+'</div><div><b>Muscles</b>'+wEsc(m.mu)+'</div><div><b>Modifications</b>'+wEsc(m.mod)+'</div><div class="pcd-sf"><b>Safety</b>'+wEsc(m.sf)+' Stop with pain, dizziness, numbness or tingling.</div></div><div class="pcd-foot"><b>StellarCleanMI.com</b> \u00b7 517-201-2027 \u00b7 Bonded &amp; Insured<br>General wellness education, not medical advice or physical therapy.</div></div></section>'});
- var box=document.getElementById('pcard');if(box)box.remove();box=document.createElement('div');box.id='pcard';box.innerHTML=h;document.body.appendChild(box);document.body.classList.add('wprint');
- function done(){document.body.classList.remove('wprint');var x=document.getElementById('pcard');if(x)x.remove();window.removeEventListener('afterprint',done)}
- window.addEventListener('afterprint',done);setTimeout(function(){try{window.print()}catch(e){done()}},60)}
+function wAbout(){$('#wbody').innerHTML='<div class="w-panel"><h3>Sources and safety</h3><p class="w-d">These movements are common, gentle exercises described in general terms. We checked the general guidance and research summaries below. We did not invent medical benefits, and research summaries about yoga and tai chi are modest and varied. Exercise descriptions are not individualized instruction.</p><ul class="w-src2">'+WSRC.map(function(s){return'<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+wEsc(s[0])+'</a></li>'}).join('')+'</ul><h4>What this is and is not</h4><p>The Art of Housekeeper Wellness offers general wellness education. It does not diagnose, treat or prevent any condition. It is not licensed physical therapy, and stretching or exercise alone does not guarantee that you will avoid injury. Sensible workloads, good tools, rest and recovery matter most.</p><h4>Review status</h4><p>The exercise instructions and the simplified guide figures have not yet been reviewed by a licensed physical therapist or qualified movement instructor. Treat them as an educational draft.</p><h4>Stop and get help</h4><p>Stop if you feel pain, dizziness, numbness or tingling. See a clinician for existing injuries, symptoms that last, or medical conditions. In an emergency, call 911.</p></div>'}
+
+
+/* Stellar Wellness: illustrated figure renderer for printable cards.
+   Uses the same joint solver as WF (guide figure) but draws a clothed, proportioned figure in a
+   vintage anatomical-plate style: ivory skin tone, fitted oat top, plum leggings, fine plum linework,
+   muted gold muscle highlights and thin movement arrows. Still a stylised illustration, not medical artwork. */
+WF.ill=(function(){
+ var OUT='#3a2760',SKIN='#ead2b8',SKIN2='#dcbfa2',TOP='#d8cbb4',TOP2='#c9baa0',LEG='#6b5a86',LEG2='#5a4a74',HAIR='#4a3426',GOLD='#c9a24a',FAR=.9;
+ function rad(d){return d*Math.PI/180}
+ function f1(n){return(Math.round(n*10)/10).toString()}
+ function P(a){return f1(a[0])+' '+f1(a[1])}
+ function sub(a,b){return[a[0]-b[0],a[1]-b[1]]}
+ function add(a,b){return[a[0]+b[0],a[1]+b[1]]}
+ function mul(a,k){return[a[0]*k,a[1]*k]}
+ function len(a){return Math.sqrt(a[0]*a[0]+a[1]*a[1])||1}
+ function nrm(a){var l=len(a);return[a[0]/l,a[1]/l]}
+ function perp(a){return[-a[1],a[0]]}
+ function lerp(a,b,k){return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
+ /* tapered limb with a gentle muscle bulge, returned as a closed path */
+ function limb(a,b,ra,rb,bulge){var d=nrm(sub(b,a)),n=perp(d),N=9,L=[],R=[],i,t,r,c;
+  for(i=0;i<=N;i++){t=i/N;r=ra+(rb-ra)*t+(bulge||0)*Math.sin(Math.PI*t);c=lerp(a,b,t);L.push(add(c,mul(n,r)));R.push(add(c,mul(n,-r)))}
+  var pts=L.concat(R.reverse());return'M'+pts.map(P).join('L')+'Z'}
+ function disc(c,r){return'M'+f1(c[0]-r)+' '+f1(c[1])+'a'+f1(r)+' '+f1(r)+' 0 1 0 '+f1(2*r)+' 0a'+f1(r)+' '+f1(r)+' 0 1 0 '+f1(-2*r)+' 0Z'}
+ function part(d,fill,op,w){op=op==null?1:op;return'<path d="'+d+'" fill="none" stroke="'+OUT+'" stroke-width="'+(w||1.3)+'" stroke-linejoin="round" opacity="'+op+'"/><path d="'+d+'" fill="'+fill+'" opacity="'+op+'"/>'}
+ function bez(p0,p1,p2,t){var a=lerp(p0,p1,t),b=lerp(p1,p2,t);return lerp(a,b,t)}
+ /* torso polygon between hip (P) and neck, along the solver's spine curve */
+ function torsoPath(S,u0,u1,front){var p=S.p,N=14,A=[],B=[],i,u,c,dv,n,wf,wb,tt;
+  for(i=0;i<=N;i++){u=u0+(u1-u0)*i/N;c=bez(S.P,S.mid,S.neck,u);
+   var c2=bez(S.P,S.mid,S.neck,Math.min(1,u+.04)),c1=bez(S.P,S.mid,S.neck,Math.max(0,u-.04));dv=nrm(sub(c2,c1));n=perp(dv);
+   if(p.v==='f'){var w=u<.4?5.0-(u/.4)*1.2:3.8+((u-.4)/.6)*(u<.85?1.0:0)+(u>=.85?(u-.85)/.15*1.6:0);wf=w;wb=w}
+   else{wb=u<.35?3.8-(u/.35)*.9:2.9+Math.min(.7,(u-.35)*1.4)-(u>.85?(u-.85)*3:0);wf=u<.35?3.4-(u/.35)*.7:2.7+Math.min(1.5,(u-.35)*3.2)-(u>.85?(u-.85)*4:0)}
+   A.push(add(c,mul(n,wf)));B.push(add(c,mul(n,-wb)))}
+  return'M'+A.concat(B.reverse()).map(P).join('L')+'Z'}
+ function footDir(leg,v){var sh=nrm(sub(leg[2],leg[1]));return v==='f'?sh:[sh[1],-sh[0]]}
+ function footPath(leg,v,sc){var ank=leg[2],fd=footDir(leg,v),n=perp(fd),L=v==='f'?3.4:6.2;
+  if(v==='f'){var c=add(ank,mul(fd,1.8));return disc(c,2.3)}
+  var toe=add(ank,mul(fd,L)),heel=add(ank,mul(fd,-1.4));return limb(heel,toe,1.5,1.0,.3)+disc(heel,1.5)}
+ function handPath(arm,v){var d=nrm(sub(arm[2],arm[1])),c=add(arm[2],mul(d,1.5));return disc(c,1.7)+limb(arm[2],add(arm[2],mul(d,3.2)),1.2,.8,.2)}
+ /* props, drawn in the same quiet palette */
+ function props(S){var p=S.p,k=p.prop,h='',Pp=S.P,g='#9a8fb4';
+  h+='<path d="M-200 94.8H300" stroke="#b8a77a" stroke-width=".7" stroke-linecap="round"/>';
+  if(k==='mat')h+='<rect x="6" y="94" width="88" height="2.8" rx="1.4" fill="#cdbfe4" stroke="'+OUT+'" stroke-width=".6"/>';
+  if(k==='wall')h+='<rect x="88" y="6" width="6" height="88" fill="#efe6d4" stroke="#b8a77a" stroke-width=".6"/>';
+  if(k==='chair'||k==='chairfront'){var sy=Pp[1]+2.5,sx=Pp[0]-9;h+='<path d="M'+f1(sx)+' '+f1(sy)+'H'+f1(sx+24)+'M'+f1(sx+2)+' '+f1(sy)+'V94M'+f1(sx+22)+' '+f1(sy)+'V94M'+f1(sx)+' '+f1(sy-20)+'V'+f1(sy)+'" stroke="#8a6d55" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}
+  if(k==='chairend')h+='<path d="M52 70H82M54 70V94M80 70V94" stroke="#8a6d55" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  if(k==='counter')h+='<rect x="62" y="56" width="32" height="4" rx="1.5" fill="#b9a58a" stroke="'+OUT+'" stroke-width=".5"/><path d="M66 60V94M90 60V94" stroke="#b9a58a" stroke-width="2"/>';
+  if(k==='bolster')h+='<rect x="34" y="82" width="22" height="9" rx="4.5" fill="#cdbfe4" stroke="'+OUT+'" stroke-width=".6"/>';
+  if(k==='door')h+='<path d="M10 8V94M90 8V94" stroke="#9a8fb4" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  if(k==='step')h+='<rect x="30" y="86" width="40" height="8" rx="1.5" fill="#cdbfe4" stroke="'+OUT+'" stroke-width=".5"/>';
+  return h}
+ /* muted gold muscle highlights */
+ function hl(S,areas){var o='',p=S.p,f=p.v==='f';if(!areas||!areas.length)return'';
+  function ell(c,rx,ry,ang){return'<ellipse cx="'+f1(c[0])+'" cy="'+f1(c[1])+'" rx="'+rx+'" ry="'+ry+'" transform="rotate('+f1(ang||0)+' '+f1(c[0])+' '+f1(c[1])+')" fill="'+GOLD+'" fill-opacity=".42" stroke="none"/>'}
+  function ang(a,b){return Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI}
+  var sp=function(u){return bez(S.P,S.mid,S.neck,u)};
+  areas.forEach(function(a){
+   if(a==='upperback')o+=ell(sp(.72),f?5:3,5.2,ang(S.P,S.neck)-90);
+   if(a==='lowerback')o+=ell(sp(.22),f?4.2:3,4.4,ang(S.P,S.neck)-90);
+   if(a==='hips'||a==='glutes')o+=ell(S.P,4.6,4.2,0);
+   if(a==='shoulders'){o+=ell(S.sh1,3.2,3.2,0);if(f)o+=ell(S.sh2,3.2,3.2,0)}
+   if(a==='neck')o+=ell(lerp(S.neck,S.head,.35),2.4,3.2,ang(S.neck,S.head)-90);
+   if(a==='jaw')o+=ell(add(S.head,mul(nrm(sub(S.head,S.neck)),1.8)),3.4,2,ang(S.neck,S.head)-90+(f?0:0));
+   if(a==='wrists'||a==='hands'){o+=ell(S.arm1[2],2.4,2.4,0);o+=ell(S.arm2[2],2.4,2.4,0)}
+   if(a==='elbows'){o+=ell(S.arm1[1],2.4,2.4,0);o+=ell(S.arm2[1],2.4,2.4,0)}
+   if(a==='knees'){o+=ell(S.leg1[1],2.9,2.9,0);o+=ell(S.leg2[1],2.9,2.9,0)}
+   if(a==='calves'){[S.leg1,S.leg2].forEach(function(l){o+=ell(lerp(l[1],l[2],.35),2.2,4.6,ang(l[1],l[2])-90)})}
+   if(a==='ankles'){o+=ell(S.leg1[2],2.4,2.4,0);o+=ell(S.leg2[2],2.4,2.4,0)}
+   if(a==='feet'){[S.leg1,S.leg2].forEach(function(l){var fd=footDir(l,p.v);o+=ell(add(l[2],mul(fd,p.v==='f'?1.8:3)),p.v==='f'?2.4:4,2,ang([0,0],fd))})}
+  });return o}
+ /* thin movement arrows from the start pose to the finish pose */
+ function arrows(SA,SB,max){var cands=[],pairs=[['wrist',SA.arm1[2],SB.arm1[2]],['wrist2',SA.arm2[2],SB.arm2[2]],['ankle',SA.leg1[2],SB.leg1[2]],['ankle2',SA.leg2[2],SB.leg2[2]],['head',SA.head,SB.head],['hip',SA.P,SB.P],['knee',SA.leg1[1],SB.leg1[1]]],o='';
+  pairs.forEach(function(q){var d=len(sub(q[2],q[1]));if(d>7)cands.push([d,q[1],q[2]])});
+  cands.sort(function(a,b){return b[0]-a[0]});
+  var used=[];cands.slice(0,max||2).forEach(function(c){var a=c[1],b=c[2],m=lerp(a,b,.5),n=perp(nrm(sub(b,a))),ctrl=add(m,mul(n,Math.min(7,c[0]*.22))),d2=nrm(sub(b,ctrl)),n2=perp(d2),tip=b,base=sub(b,mul(d2,3.2)),w=1.7;
+   o+='<path d="M'+P(a)+'Q'+P(ctrl)+' '+P(sub(b,mul(d2,2.6)))+'" fill="none" stroke="'+GOLD+'" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="2.6 1.8"/><path d="M'+P(tip)+'L'+P(add(base,mul(n2,w)))+'L'+P(add(base,mul(n2,-w)))+'Z" fill="'+GOLD+'" stroke="'+OUT+'" stroke-width=".4"/>'});
+  return o}
+ function figure(S){var p=S.p,f=p.v==='f',o='',skinP,i;
+  function legP(l,far){var c=far?LEG2:LEG,o2='';o2+=part(limb(l[0],l[1],3.9,2.9,.7),c,far?FAR:1)+part(limb(l[1],l[2],2.9,1.7,.6),c,far?FAR:1)+part(footPath(l,p.v),far?SKIN2:SKIN,far?FAR:1,1.1);return o2}
+  function armP(a,far){var sleeveEnd=lerp(a[0],a[1],.42),o2='';
+   o2+=part(limb(a[1],a[2],1.9,1.35,.25),far?SKIN2:SKIN,far?FAR:1,1.1);
+   o2+=part(handPath(a,p.v),far?SKIN2:SKIN,far?FAR:1,1.0);
+   o2+=part(limb(a[0],a[1],2.5,1.9,.3),far?SKIN2:SKIN,far?FAR:1,1.1);
+   o2+=part(limb(a[0],sleeveEnd,2.8,2.45,0)+disc(a[0],2.8),far?TOP2:TOP,far?FAR:1,1.1);return o2}
+  o+=props(S);
+  /* far side first */
+  if(f){o+=legP(S.leg2,true)+legP(S.leg1,true);} else o+=legP(S.leg2,true);
+  o+=armP(S.arm2,true);
+  /* neck + torso */
+  var nk=limb(S.neck,lerp(S.neck,S.head,.8),1.9,1.7,0);o+=part(nk,SKIN2,1,1.1);
+  var hv=nrm(sub(S.head,S.neck)),fv=perp(hv),hd=perp(hv);
+  o+=part(torsoPath(S,0,1),TOP,1,1.3);
+  o+=part(torsoPath(S,0,.2),LEG,1,1.2);
+  /* near legs/arms */
+  if(f){o+=legP(S.leg1,false);o+=legP(S.leg2,false)} else o+=legP(S.leg1,false);
+  /* re-lay waistband over thighs for a clean fitted look */
+  o+='<path d="'+torsoPath(S,0,.12)+'" fill="'+LEG+'"/>';
+  /* head */
+  var hc=S.head,hang=Math.atan2(hv[1],hv[0])*180/Math.PI+90,bunC,hairC;
+  if(f){hairC=add(hc,mul(hv,.9));bunC=add(hc,mul(hv,6.2))}
+  else{hairC=add(hc,add(mul(fv,-.9),mul(hv,.6)));bunC=add(hc,add(mul(fv,-3.6),mul(hv,4)))}
+  o+=part(disc(bunC,2.3),HAIR,1,1.0);
+  o+='<g transform="rotate('+f1(hang)+' '+f1(hairC[0])+' '+f1(hairC[1])+')"><ellipse cx="'+f1(hairC[0])+'" cy="'+f1(hairC[1])+'" rx="4.9" ry="5.5" fill="'+HAIR+'" stroke="'+OUT+'" stroke-width="1.1"/></g>';
+  var face='M'+f1(hc[0]-4.3)+' '+f1(hc[1])+'a4.3 5 0 1 0 8.6 0a4.3 5 0 1 0 -8.6 0Z';
+  var fc=f?hc:add(hc,mul(fv,.9));
+  o+='<g transform="rotate('+f1(hang)+' '+f1(fc[0])+' '+f1(fc[1])+')"><path d="M'+f1(fc[0]-4.2)+' '+f1(fc[1]+.4)+'a4.2 4.8 0 1 0 8.4 0a4.2 4.8 0 1 0 -8.4 0Z" fill="'+SKIN+'" stroke="'+OUT+'" stroke-width="1.1"/>'+(f?'':'<path d="M'+f1(fc[0]+3.9)+' '+f1(fc[1]+.2)+'l1.3 1.3l-1.3 .8" fill="none" stroke="'+OUT+'" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/>')+'<path d="M'+f1(fc[0]-4.2)+' '+f1(fc[1]-.6)+'a4.2 4.4 0 0 1 8.4 0c-2-2.6-5.6-3.2-8.4 0Z" fill="'+HAIR+'"/></g>';
+  o+=armP(S.arm1,false);
+  return o}
+ function bbox(S){var pts=[S.P,S.neck,S.head,S.arm1[0],S.arm1[1],S.arm1[2],S.arm2[1],S.arm2[2],S.leg1[1],S.leg1[2],S.leg2[1],S.leg2[2]],k=S.p.prop,mx=1e9,Mx=-1e9,my=1e9,My=-1e9;
+  pts.forEach(function(q){mx=Math.min(mx,q[0]-6);Mx=Math.max(Mx,q[0]+6);my=Math.min(my,q[1]-6);My=Math.max(My,q[1]+6)});
+  [S.leg1[2],S.leg2[2]].forEach(function(q){Mx=Math.max(Mx,q[0]+9);mx=Math.min(mx,q[0]-4)});
+  mx=Math.min(mx,S.head[0]-8);Mx=Math.max(Mx,S.head[0]+8);my=Math.min(my,S.head[1]-12);My=Math.max(My,95.5);
+  if(k==='wall'){Mx=Math.max(Mx,95);my=Math.min(my,6)}if(k==='door'){mx=Math.min(mx,9);Mx=Math.max(Mx,91);my=Math.min(my,8)}if(k==='counter'){Mx=Math.max(Mx,95);my=Math.min(my,55)}
+  if(k==='chair'||k==='chairfront'){mx=Math.min(mx,S.P[0]-12);Mx=Math.max(Mx,S.P[0]+17)}
+  return[mx,my,Mx,My]}
+ function fit(list){var a=[1e9,1e9,-1e9,-1e9];list.forEach(function(p){var b=bbox(WF.solve(p));a[0]=Math.min(a[0],b[0]);a[1]=Math.min(a[1],b[1]);a[2]=Math.max(a[2],b[2]);a[3]=Math.max(a[3],b[3])});
+  var w=a[2]-a[0],h=a[3]-a[1],s=Math.max(w,h*1.0,40),cx=(a[0]+a[2])/2,bot=a[3];
+  return[cx-s/2,bot-s+Math.min(0,(s-h)/2-(s-h)/2),s]}
+ function panel(p,opt){opt=opt||{};var S=WF.solve(p),vb=opt.vb||fit([p]),x=vb[0],y=vb[1],s=vb[2],cx=x+s/2,cy=y+s/2,o='<svg viewBox="'+f1(x)+' '+f1(y)+' '+f1(s)+' '+f1(s)+'" class="wc-fig" role="img" aria-label="'+(opt.alt||'Movement illustration')+'" xmlns="http://www.w3.org/2000/svg">';
+  var r=s*.46;
+  o+='<g fill="none" stroke="#e3d6b3" stroke-width="'+f1(s*.004)+'" opacity=".9"><circle cx="'+f1(cx)+'" cy="'+f1(cy)+'" r="'+f1(r)+'"/><circle cx="'+f1(cx)+'" cy="'+f1(cy-r/2)+'" r="'+f1(r/2)+'"/><circle cx="'+f1(cx)+'" cy="'+f1(cy+r/2)+'" r="'+f1(r/2)+'"/><circle cx="'+f1(cx-r*.43)+'" cy="'+f1(cy-r/4)+'" r="'+f1(r/2)+'"/><circle cx="'+f1(cx+r*.43)+'" cy="'+f1(cy-r/4)+'" r="'+f1(r/2)+'"/><circle cx="'+f1(cx-r*.43)+'" cy="'+f1(cy+r/4)+'" r="'+f1(r/2)+'"/><circle cx="'+f1(cx+r*.43)+'" cy="'+f1(cy+r/4)+'" r="'+f1(r/2)+'"/></g>';
+  o+=figure(S);o+=hl(S,opt.areas);if(opt.from)o+=arrows(WF.solve(opt.from),S,2);o+='</svg>';return o}
+ function pair(a,b,areas){var vb=fit(b?[a,b]:[a]);return[panel(a,{vb:vb,areas:areas}),b?panel(b,{vb:vb,areas:areas,from:a}):'']}
+ return{panel:panel,figure:figure,pair:pair,fit:fit}
+})();
+
+/* The Art of Housekeeper Wellness: collections, printable collectible cards, print system. General education only. */
+var WSETS=[
+ {k:'morning',n:'The Morning Ritual',t:'Awaken • Activate • Prepare',a:'#a8812f',d:'Wake the body gently before the day’s work begins.',ids:WBEFORE.slice(),when:'Before cleaning'},
+ {k:'midday',n:'The Midday Reset',t:'Release • Realign • Restore',a:'#6f8662',d:'Quick breaks between homes, rooms and tasks.',ids:WDURING.concat(['twist','fold','hipflex','mountain','crescent','triangle']),when:'During cleaning'},
+ {k:'evening',n:'The Evening Unwind',t:'Soften • Stretch • Recover',a:'#7a5f9a',d:'Let the body settle after a long, physical day.',ids:WAFTER.concat(['butterfly','savasana','footmob','handrecover','thread','lowlunge','restwalk']).filter(function(x,i,a){return a.indexOf(x)===i&&x!=='diaph'}),when:'After cleaning'},
+ {k:'grounded',n:'The Grounded Housekeeper',t:'Tai Chi • Balance • Mindful movement',a:'#8b6a4c',d:'Slow, steady movement for balance and calm.',ids:['tc_open','cloud','mane','brushknee','rooster','ball','armswing','heavens','shift','tc_close','balance'],when:'Anytime'},
+ {k:'strength',n:'Strength Behind the Sparkle',t:'Pilates • Stability • Core strength',a:'#9a4f68',d:'Core, hip and back strength for lifting, reaching and carrying.',ids:['pelvtilt','heelslide','bridge','clam','sideleg','birddog','deadbug','wallpush','heelraise','mermaid','chairsquat','hinge','bandrow','standside','w1','w2'],when:'Anytime'},
+ {k:'breath',n:'The Sacred Breath',t:'Breathe • Center • Reconnect',a:'#4f8588',d:'Breath, stillness and quiet for the end of a hard day.',ids:['latbreath','diaph','pmr','bodyscan','jaw','legschair'],when:'Anytime'}];
+var WTRAD={mountain:'Tadasana',catcow:'Marjaryasana–Bitilasana',w1:'Virabhadrasana I',w2:'Virabhadrasana II',triangle:'Trikonasana',thread:'Parsva Balasana',child:'Balasana',lowlunge:'Anjaneyasana',fold:'Uttanasana',butterfly:'Supta Baddha Konasana',savasana:'Śavāsana',tc_open:'Qǐ Shì',cloud:'Yún Shǒu',mane:'Yě Mǎ Fēn Zōng',brushknee:'Lǒu Xī Ào Bù',rooster:'Jīn Jī Dú Lì',tc_close:'Shōu Shì'};
+function wSetOf(id){for(var i=0;i<WSETS.length;i++)if(WSETS[i].ids.indexOf(id)>-1)return WSETS[i];return WSETS[3]}
+function wCatName(id){var m=WM[id];if(['latbreath','diaph','pmr','bodyscan','jaw'].indexOf(id)>-1)return'Breathwork';if(m.pr.indexOf('pilates')>-1)return'Pilates';if(m.c==='yoga'||m.pr.indexOf('yoga')>-1)return'Yoga';if(m.c==='taichi'||m.c==='qigong'||m.pr.indexOf('taichi')>-1||m.pr.indexOf('qigong')>-1)return'Tai Chi';if(m.c==='strength'||m.pr.indexOf('strength')>-1&&m.pr.indexOf('mobility')<0)return'Strength';if(m.pr.indexOf('mobility')>-1&&m.c==='reset'&&['shcircle','wristcircle','handopen','anklemob','march','shift'].indexOf(id)>-1)return'Mobility';return m.pr.indexOf('relax')>-1||m.c==='reset'||m.c==='recovery'?'Stretching':'Mobility'}
+function wWhen(id){if(WBEFORE.indexOf(id)>-1&&WAFTER.indexOf(id)<0&&WDURING.indexOf(id)<0)return'Before cleaning';var a=[];if(WBEFORE.indexOf(id)>-1)a.push('before');if(WDURING.indexOf(id)>-1)a.push('during');if(WAFTER.indexOf(id)>-1)a.push('after');
+ if(a.length===1)return a[0]==='during'?'During cleaning':a[0]==='after'?'After cleaning':'Before cleaning';if(a.length>1){var s=a.join(' or ');return s.charAt(0).toUpperCase()+s.slice(1)+' cleaning'}
+ var s=wSetOf(id);return s.when!=='Anytime'?s.when:'Before or after cleaning, or on a rest day'}
+function wTitle(id){var m=WM[id],n=m.n;if(WTRAD[id])n=n.replace(/\s*\([^)]*\)\s*$/,'');return n}
+function wShortTitle(m){return m.n}
+function wCardHtml(id,mode,ix){var m=WM[id];if(!m)return'';var S=wSetOf(id),A=m.f[0],B=m.f[m.f.length>1?1:0],pr=WF.ill.pair(WP[A],WP[B],m.ar),two=pr[1],
+ muscles=m.ar.map(function(a){return WAREAS[a]}).filter(Boolean).join(' · ');
+ var steps=m.st.slice(0,5).map(function(s,i){return'<li><i>'+(i+1)+'</i><span>'+wEsc(s)+'</span></li>'}).join('');
+ var fig='<div class="wc-figs"><figure>'+pr[0]+'<figcaption>Begin'+(m.cap&&m.cap[0]?': '+wEsc(m.cap[0]):'')+'</figcaption></figure>'+(A!==B?'<figure>'+pr[1]+'<figcaption>Finish'+(m.cap&&m.cap[1]?': '+wEsc(m.cap[1]):'')+'</figcaption></figure>':'')+'</div>';
+ var head='<header class="wc-hd"><span class="wc-brand">STELLARCLEAN HOUSEKEEPING</span><span class="wc-sub">The Art of Housekeeper Wellness</span></header><div class="wc-coll">'+wEsc(S.n)+' <em>'+wEsc(S.t)+'</em></div>',
+ ttl='<h2 class="wc-t">'+wEsc(wTitle(id))+'</h2>'+(WTRAD[id]?'<p class="wc-trad">'+wEsc(WTRAD[id])+'</p>':''),
+ meta='<div class="wc-meta"><span class="wc-cat">'+wCatName(id)+'</span><span><b>When to practice</b> '+wEsc(wWhen(id))+'</span><span><b>Duration</b> '+wEsc(m.dose)+'</span></div>',
+ how='<div class="wc-main"><h3>How to move</h3><ol class="wc-st">'+steps+'</ol></div>',
+ side='<div class="wc-side"><div class="wc-b"><h3>Breathe with intention</h3><p>'+wEsc(m.br)+'</p></div><div class="wc-b"><h3>What you’re working</h3><p>'+wEsc(m.mu)+'</p></div><div class="wc-b"><h3>The housekeeper’s benefit</h3><p>'+wEsc(m.why)+'</p></div></div>',
+ mk='<div class="wc-mk"><h3>Make it yours</h3><p>'+wEsc(m.mod)+' <b>Safety:</b> '+wEsc(m.sf)+' Stop with pain, dizziness, numbness or tingling.</p></div>',
+ ft='<footer class="wc-ft">StellarCleanMI.com • 517-201-2027 • Bonded &amp; Insured<br>General wellness education, not medical advice.</footer>';
+ if(mode==='two')return'<section class="wc wc-two" style="--ac:'+S.a+'"><div class="wc-in">'+head+'<div class="wc-bd"><div class="wc-l">'+ttl+meta+fig+ft+'</div><div class="wc-r">'+how+side+mk+'</div></div></div></section>';
+ return'<section class="wc wc-full" style="--ac:'+S.a+'"><div class="wc-in">'+head+ttl+meta+fig+'<div class="wc-cols">'+how+side+'</div>'+mk+ft+'</div></section>'}
+/* mode: 'full' one card per page, 'two' two cards per sheet with a cutting guide */
+function wFitCards(box){box.querySelectorAll('.wc').forEach(function(c){var inn=c.querySelector('.wc-in');if(!inn)return;var fs=c.classList.contains('wc-two')?10.5:13,min=6.2;c.style.fontSize=fs+'pt';
+  var n=0;while(inn.scrollHeight>inn.clientHeight+1&&fs>min&&n<60){fs-=.2;c.style.fontSize=fs+'pt';n++}c.setAttribute('data-fit',fs.toFixed(1));if(inn.scrollHeight>inn.clientHeight+1)c.setAttribute('data-over','1')})}
+function wBuildSheets(ids,mode){var h='';
+ if(mode==='two'){for(var i=0;i<ids.length;i+=2){h+='<div class="wc-sheet wc-sheet-two">'+wCardHtml(ids[i],'two')+'<div class="wc-cut" aria-hidden="true"><span>✂</span></div>'+(ids[i+1]?wCardHtml(ids[i+1],'two'):'<div class="wc wc-two wc-empty"></div>')+'</div>'}}
+ else ids.forEach(function(id){h+='<div class="wc-sheet wc-sheet-full">'+wCardHtml(id,'full')+'</div>'});return h}
+function wPrint(ids,title,ro,mode){mode=mode||'full';ids=(ids||[]).filter(function(i){return WM[i]});if(!ids.length)return;
+ var box=document.getElementById('pcard');if(box)box.remove();box=document.createElement('div');box.id='pcard';box.className='wc-root';box.innerHTML=wBuildSheets(ids,mode);document.body.appendChild(box);document.body.classList.add('wprint');
+ var st=document.getElementById('wc-pagecss');if(st)st.remove();st=document.createElement('style');st.id='wc-pagecss';st.textContent='@page{size:8.5in 11in;margin:.4in}';document.head.appendChild(st);
+ box.classList.add('wc-measure');wFitCards(box);box.classList.remove('wc-measure');
+ function done(){document.body.classList.remove('wprint');var x=document.getElementById('pcard');if(x)x.remove();var y=document.getElementById('wc-pagecss');if(y)y.remove();window.removeEventListener('afterprint',done)}
+ window.addEventListener('afterprint',done);setTimeout(function(){try{window.print()}catch(e){done()}},120)}
+/* Printable Cards tab */
+function wCardsTab(arg){WS.sel=WS.sel||{};var b=$('#wbody'),cur=arg||WSETS[0].k,S=WSETS.filter(function(x){return x.k===cur})[0]||WSETS[0];
+ function sel(){return Object.keys(WS.sel).filter(function(k){return WS.sel[k]})}
+ var h='<div class="w-panel"><h3>Printable cards</h3><p class="w-d">Collectible, pocket-ready movement cards in six collections. Print one, a few, or a whole collection, one card per page or two per sheet with a cutting guide. Choose “Save as PDF” in the print window to keep a copy.</p><div class="wc-sets">'+WSETS.map(function(s){return'<a class="wc-set'+(s.k===S.k?' on':'')+'" style="--ac:'+s.a+'" href="#wellness/cards/'+s.k+'"><b>'+wEsc(s.n)+'</b><span>'+wEsc(s.t)+'</span><i>'+s.ids.length+' cards</i></a>'}).join('')+'</div>'+
+ '<h4 class="wc-h4" style="--ac:'+S.a+'">'+wEsc(S.n)+'</h4><p class="w-d">'+wEsc(S.d)+'</p><div class="wc-pick">'+S.ids.map(function(id){return'<label class="wc-ck"><input type="checkbox" data-sel="'+id+'"'+(WS.sel[id]?' checked':'')+'><span>'+wEsc(wTitle(id))+'<i>'+wEsc(WM[id].dose)+'</i></span></label>'}).join('')+'</div>'+
+ '<p class="wc-act"><button class="w-b" data-cp="all">Select all in this collection</button> <button class="w-b" data-cp="none">Clear</button></p>'+
+ '<div class="wc-prbox"><p class="wc-cnt" id="wc-cnt"></p><p class="wc-act"><button class="w-b" data-pm="sel-full">Print selected · full page</button> <button class="w-b" data-pm="sel-two">Print selected · 2 per page</button></p><p class="wc-act"><button class="w-b" data-pm="col-full">Print this whole collection · full page</button> <button class="w-b" data-pm="col-two">Whole collection · 2 per page</button></p><p class="w-d">Tip: on a phone, choose “Save as PDF” or your printer in the print window. US Letter. Your browser may add its own headers; switch them off in print options if it does.</p></div></div>';
+ b.innerHTML=h;function cnt(){var n=sel().length;$('#wc-cnt').textContent=n?n+' card'+(n>1?'s':'')+' selected':'No cards selected yet'}cnt();
+ b.querySelectorAll('[data-sel]').forEach(function(x){x.onchange=function(){WS.sel[x.getAttribute('data-sel')]=x.checked;cnt()}});
+ b.querySelectorAll('[data-cp]').forEach(function(x){x.onclick=function(){var all=x.getAttribute('data-cp')==='all';S.ids.forEach(function(i){WS.sel[i]=all});wCardsTab(S.k)}});
+ b.querySelectorAll('[data-pm]').forEach(function(x){x.onclick=function(){var m=x.getAttribute('data-pm').split('-'),ids=m[0]==='sel'?WSETS.reduce(function(a,s){return a.concat(s.ids.filter(function(i){return WS.sel[i]}))},[]):S.ids;ids=ids.filter(function(v,i,a){return a.indexOf(v)===i});
+  if(!ids.length){$('#wc-cnt').textContent='Choose at least one card first.';return}wPrint(ids,S.n,null,m[1])}}) }
 
 /*WELL:END*/
 /* ---- navigation ---- */

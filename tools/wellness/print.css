@@ -1,0 +1,71 @@
+/* ---- Art of Housekeeper Wellness: cards tab (screen) ---- */
+.wc-sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.wc-set{display:block;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-left:4px solid var(--ac);border-radius:8px;text-decoration:none;color:inherit;background:rgba(255,255,255,.04)}
+.wc-set.on{background:rgba(255,255,255,.12);border-color:var(--ac)}
+.wc-set b{display:block;font-size:14px}.wc-set span{display:block;font-size:11px;opacity:.8;margin-top:2px}.wc-set i{display:block;font-size:10px;opacity:.65;margin-top:4px;font-style:normal}
+.wc-h4{margin:14px 0 2px;border-bottom:2px solid var(--ac);padding-bottom:4px}
+.wc-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin:8px 0}
+.wc-ck{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1px solid rgba(255,255,255,.15);border-radius:8px;cursor:pointer;font-size:13px}
+.wc-ck input{margin-top:3px;width:18px;height:18px;flex:none}.wc-ck i{display:block;font-size:11px;opacity:.65;font-style:normal}
+.wc-act{margin:8px 0}.wc-act .w-b{margin:3px 4px 3px 0}.wc-prbox{margin-top:14px;padding:12px;border:1px dashed rgba(255,255,255,.3);border-radius:10px}.wc-cnt{font-weight:700;margin:0 0 6px}
+#pcard{display:none}
+#pcard.wc-measure{display:block;position:absolute;left:-99999px;top:0;width:7.7in}
+/* ---- the card ---- */
+.wc-root,.wc-root *{box-sizing:border-box}
+.wc{font-family:Georgia,'Times New Roman',serif;color:#2c2340;background:#fbf6ea;border:1.2pt solid #b8923a;padding:.09in;font-size:10.5pt;line-height:1.32;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wc-in{height:100%;border:.5pt solid #3a2760;padding:.16in .22in .12in;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.wc-in:before{content:"";position:absolute;inset:3pt;border:.4pt solid #d9c58f;pointer-events:none}
+.wc-hd{text-align:center;display:block}
+.wc-brand{display:block;font-size:.78em;letter-spacing:.28em;color:#3a2760;font-weight:700}
+.wc-sub{display:block;font-style:italic;color:#9a7a2c;font-size:.95em;margin-top:.1em}
+.wc-coll{text-align:center;margin:.45em 0 0;font-size:.74em;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:700;border-top:.5pt solid var(--ac);border-bottom:.5pt solid var(--ac);padding:.25em 0}
+.wc-coll em{font-style:normal;color:#6d6384;letter-spacing:.08em;margin-left:.5em;font-weight:400}
+.wc-t{font-size:2.05em;line-height:1.05;text-align:center;margin:.35em 0 0;color:#3a2760;font-weight:400;letter-spacing:.01em}
+.wc-trad{text-align:center;font-style:italic;color:#9a7a2c;margin:.1em 0 0;font-size:1em}
+.wc-meta{display:flex;flex-wrap:wrap;gap:.2em .9em;justify-content:center;align-items:baseline;margin:.45em 0 .3em;font-size:.82em;color:#4b4263}
+.wc-meta b{font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:#6d6384;margin-right:.4em;font-weight:700}
+.wc-cat{border:.6pt solid var(--ac);color:var(--ac);padding:.05em .7em;border-radius:99px;font-size:.88em;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.wc-figs{display:flex;gap:.12in;justify-content:center;margin:.1em 0 .35em}
+.wc-figs figure{margin:0;flex:1 1 0;max-width:3.55in;border:.5pt solid #d9c58f;background:#fffdf6;padding:.04in}
+.wc-figs svg{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.wc-figs figcaption{text-align:center;font-size:.72em;font-style:italic;color:#6d6384;padding-top:.15em}
+.wc h3{font-size:.74em;letter-spacing:.17em;text-transform:uppercase;color:var(--ac);margin:0 0 .25em;padding-bottom:.18em;border-bottom:.5pt solid #d9c58f;font-weight:700}
+.wc p{margin:0}
+.wc-cols{display:grid;grid-template-columns:1.18fr 1fr;gap:.2in;min-height:0}
+.wc-st{list-style:none;margin:0;padding:0}
+.wc-st li{display:flex;gap:.5em;margin:0 0 .3em;break-inside:avoid}
+.wc-st i{flex:none;width:1.55em;height:1.55em;border:.7pt solid var(--ac);border-radius:50%;text-align:center;font-style:normal;font-size:.78em;line-height:1.55em;color:var(--ac);font-weight:700;margin-top:.12em}
+.wc-b{margin-bottom:.55em;break-inside:avoid}
+.wc-mk{margin-top:.2em;padding:.4em .6em;border:.5pt solid var(--ac);break-inside:avoid;font-size:.92em}
+.wc-mk h3{border:0;padding:0;margin-bottom:.1em}
+.wc-ft{margin-top:auto;padding-top:.5em;text-align:center;font-size:.72em;letter-spacing:.06em;color:#6d6384;border-top:.5pt solid #d9c58f;line-height:1.45}
+.wc-sheet{height:10.15in;break-inside:avoid;overflow:hidden}
+.wc-sheet-full .wc{height:100%}
+.wc-sheet-two{display:flex;flex-direction:column;align-items:stretch}
+.wc-sheet-two .wc{flex:1 1 0;min-height:0}
+.wc-cut{flex:none;height:.22in;display:flex;align-items:center;border-top:0;position:relative;color:#8a8099;font-size:9pt}
+.wc-cut:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:.7pt dashed #8a8099}
+.wc-cut span{position:relative;background:#fff;padding:0 .1in;margin-left:.3in;line-height:1}
+.wc-empty{border:0!important;background:transparent!important}
+/* compact two-per-page card: side-by-side layout */
+.wc-two .wc-in{padding:.1in .16in .08in}
+.wc-two .wc-hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.5pt solid #d9c58f;padding-bottom:.2em}
+.wc-two .wc-sub{margin:0}.wc-two .wc-coll{margin:.25em 0 0}
+.wc-bd{display:flex;gap:.2in;flex:1;min-height:0;margin-top:.2em}
+.wc-l{flex:0 0 3.1in;display:flex;flex-direction:column}
+.wc-r{flex:1;min-width:0;display:flex;flex-direction:column}
+.wc-two .wc-t{text-align:left;font-size:1.65em;margin-top:.1em}.wc-two .wc-trad{text-align:left}
+.wc-two .wc-meta{flex-direction:column;align-items:flex-start;gap:.15em;margin:.3em 0}
+.wc-two .wc-figs{gap:.06in;margin:.2em 0}.wc-two .wc-figs figure{padding:.02in}.wc-two .wc-figs figcaption{font-size:.68em}
+.wc-two .wc-ft{text-align:left;border-top:0;padding-top:0;margin-top:auto}
+.wc-two .wc-b{margin-bottom:.45em}.wc-two .wc-main{margin-bottom:.45em}.wc-two .wc-st li{margin-bottom:.18em}
+.wc-two .wc-mk{margin-top:auto}
+/* ---- print ---- */
+@media print{
+ html,body{margin:0!important;padding:0!important;background:#fff!important;height:auto!important;overflow:visible!important}
+ body.wprint>*:not(#pcard){display:none!important}
+ body.wprint #pcard{display:block!important;position:static!important;width:auto!important;background:#fff}
+ .wc-sheet{break-after:page;page-break-after:always}
+ .wc-sheet:last-child{break-after:auto;page-break-after:auto}
+ .wc,.wc *{box-shadow:none!important;text-shadow:none!important}
+}

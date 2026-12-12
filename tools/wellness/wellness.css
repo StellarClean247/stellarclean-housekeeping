@@ -55,15 +55,4 @@
 .w-chips input[type=time],.w-chips input[type=text],#wgoal{background:rgba(10,4,36,.7);border:1px solid rgba(255,217,138,.5);border-radius:8px;color:#F4EAFF;padding:9px;font:500 15px var(--sans)}#wgoal{width:100%;box-sizing:border-box}
 .w-cards{display:flex;gap:10px;justify-content:center;margin:10px 0}.w-card{width:84px;height:120px;border-radius:10px;border:1px solid #FFD98A;background:linear-gradient(160deg,#4b2aa8,#1a0a45);color:#FFD98A;font-size:30px;cursor:pointer}.w-card.on{background:linear-gradient(160deg,#d46ba8,#6c3ee0)}
 .w-src2{padding-left:20px}
-#pcard{display:none}
-@media print{
- body.wprint>*:not(#pcard){display:none!important}
- body.wprint #pcard{display:block!important;background:#fff;color:#222}
- body.wprint{background:#fff!important}
- #pcard .pc{page-break-after:always;padding:18px;color:#222;font:14px/1.45 Georgia,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #pcard .pch{display:flex;justify-content:space-between;border-bottom:2px solid #7b4bff;padding-bottom:6px;margin-bottom:8px;font:600 13px Arial,sans-serif}
- #pcard h2{margin:6px 0;font-size:22px;color:#241058}
- #pcard .pf{display:flex;gap:10px;justify-content:center}#pcard .pf svg{width:44%;height:auto;background:#241058;border-radius:8px}
- #pcard .pm{font:12px Arial,sans-serif;color:#555}#pcard .pfoot{margin-top:12px;border-top:1px solid #ccc;padding-top:6px;font:11px Arial,sans-serif;color:#555;text-align:center}
-}
 @media(min-width:520px){.w-cat span{display:block;font-size:9px;font-weight:500;color:#CDBDF5}.w-ros{grid-template-columns:1fr 1fr 1fr}}
