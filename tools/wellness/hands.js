@@ -17,7 +17,7 @@ function body(shapes,extra,detail){var o='',f='',dots='',LV='#cdb9ff',PF='rgba(2
 function svg(inner,bg){return'<svg viewBox="0 0 300 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'+(bg?'<rect width="300" height="270" rx="18" fill="#2a1a5c"/>':'')+inner+'</svg>'}
 /* front of the hand */
 function frontHand(k,thumbA,thumbB,back){var A=[-9,-3,3,10],bx=[127,148,169,189],by=[134,126,130,142],L=[76,86,76,60],sh=[],i;
- sh.push({poly:1,pts:[[112,140],[198,148],[194,232],[118,234],[106,196]],w:22});
+ sh.push({poly:1,pts:[[110,152],[124,138],[148,130],[171,134],[192,146],[197,192],[178,228],[126,230],[112,202]],w:0,nodots:1});
  for(i=0;i<4;i++)sh.push(line(chain(bx[i],by[i],A[i]*k,[L[i]*.45,L[i]*.32,L[i]*.23]),24-(i==3?3:0)));
  sh.push(line(chain(113,198,thumbA,[46,38],[thumbB||0,0]),25));
  sh.push(line([[154,226],[154,270]],54));sh[sh.length-1].nodots=1;
@@ -27,7 +27,7 @@ function frontHand(k,thumbA,thumbB,back){var A=[-9,-3,3,10],bx=[127,148,169,189]
  return det}
 function frontOpen(k,ta,tb,back,arrows){var sh=[],det=frontHand(k,ta,tb,back);/* rebuild with shapes (frontHand only returns detail) */return''}
 function H(k,ta,tb,back,arrows,nostub){var A=[-9,-3,3,10],bx=[127,148,169,189],by=[134,126,130,142],L=[76,86,76,60],sh=[],i;
- sh.push({poly:1,pts:[[112,140],[198,148],[194,232],[118,234],[106,196]],w:22});
+ sh.push({poly:1,pts:[[110,152],[124,138],[148,130],[171,134],[192,146],[197,192],[178,228],[126,230],[112,202]],w:0,nodots:1});
  for(i=0;i<4;i++)sh.push(line(chain(bx[i],by[i],A[i]*k,[L[i]*.45,L[i]*.32,L[i]*.23]),24-(i==3?3:0)));
  sh.push(line(chain(113,198,ta,[46,38],[tb||0,0]),25));
  if(!nostub){sh.push(line([[150,228],[150,270]],54));sh[sh.length-1].nodots=1}
@@ -71,22 +71,22 @@ function band(x1,y1,x2,y2,hw){var a=Math.atan2(y2-y1,x2-x1),nx=-Math.sin(a)*hw,n
 function pointRot(x,y,deg){var a=deg*R;return[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]}
 function wristCircle(deg,rev){var h=G(H(.5,-48,8,0,'',1)+body([line([[150,226],[150,300]],54)],''),'rotate('+deg+' 150 236)');
  return body([band(150,226,150,290,22)],'')+h+arc(150,236,128,rev?-65:-115,rev?-115:-65)}
-function prayerHands(low){var ty=low?78:34,s='',ex=low?[[0,.5],[0,.5]]:0,wy=.62*228+ty,A=H(.2,-14,4,0,'',1);
- s+=G(A,'matrix(.62 0 0 .62 82.6 '+ty+')')+G(A,'matrix(-.62 0 0 .62 217.4 '+ty+')');
- var fa=low?[[262,wy+14],[38,wy+14]]:[[236,262],[64,262]],wx=[175.6,124.4];
- var fs=[line([[wx[0],wy],fa[0]],9),line([[wx[1],wy],fa[1]],9)];fs.forEach(function(q){q.nodots=0});
- return body(fs,'')+s+(low?arrow(150,24,150,58):'')}
+function prayerHands(low){var s0=.82,ty=low?64:-8,wy=s0*228+ty,A=H(.06,-6,3,0,'',1),s='',tx=148-112*s0;
+ s+=G(A,'matrix('+s0+' 0 0 '+s0+' '+(152-112*s0)+' '+ty+')')+G(A,'matrix('+(-s0)+' 0 0 '+s0+' '+(148+112*s0)+' '+ty+')');
+ var wx=[152+(150-112)*s0,148-(150-112)*s0],fa=low?[[270,wy+10],[30,wy+10]]:[[240,268],[60,268]];
+ var fs=[line([[wx[0],wy],fa[0]],9),line([[wx[1],wy],fa[1]],9)];
+ return body(fs,'')+s+(low?arrow(150,16,150,50):'')}
 function handLeft(wx,wy,deg,sc){return G(H(.45,-58,8,0,'',1),'translate('+wx+' '+wy+') rotate('+deg+') scale('+(sc||.6)+') translate(-150 -228)')}
 function foreRel(x0,arr){var s=body([band(132,150,278,150,19)],'')+handLeft(132,150,-90,.58);
  var th=line([[x0,62],[x0+4,128]],10);th.col='#fff0c8';s+=body([th],arr);return s}
 function scrub(deg,arr){var s=body([band(136,170,278,170,19)],'')+handLeft(136,170,deg,.58);return s+arr}
 var FOOT=[[-14,-6],[14,-8],[60,22],[88,34],[102,46],[96,56],[68,56],[30,50],[-4,54],[-16,40]];
 function footL(){var t=line([[68,52],[100,50]],8);return body([{poly:1,pts:FOOT,w:0,nodots:1},t],'')+'<circle cx="0" cy="0" r="6.5" fill="'+GD+'" stroke="'+OUT+'" stroke-width="2"/>'}
-function seated(r,extra){return body([band(10,130,130,130,20)],'')+G(footL(),'translate(130 130) rotate('+r+')')+(extra||'')}
-function standFoot(bx,rotA,arr){var gy=216,ay=gy-56;var leg=body([band(100,10,100,ay,20)],'');
- var f=G(leg+G(footL(),'translate(100 '+ay+')'),rotA?'rotate('+rotA+' 188 '+(ay+50)+')':'');
- var ball=bx?'<circle cx="'+bx+'" cy="'+(gy-26+30)+'" r="26" fill="'+GD+'" stroke="'+OUT+'" stroke-width="4"/>':'';
- return '<line x1="20" y1="'+(gy+30)+'" x2="280" y2="'+(gy+30)+'" stroke="#8a74b8" stroke-width="3"/>'+ball+f+(arr||'')}
+function seated(r,extra){return body([{poly:1,pts:[[10,106],[126,112],[130,148],[10,154]],w:0,nodots:1}],'')+G(footL(),'translate(130 130) rotate('+r+')')+(extra||'')}
+function standFoot(bx,rotA,arr){var gy=bx?188:222,ay=gy-56;var leg=body([{poly:1,pts:[[80,8],[120,8],[114,ay],[86,ay]],w:0,nodots:1}],'');
+ var f=G(leg+G(footL(),'translate(100 '+ay+')'),rotA?'translate(46 0) rotate('+rotA+' 188 '+(ay+50)+')':'');
+ var ball=bx?'<circle cx="'+bx+'" cy="'+(gy+26)+'" r="26" fill="'+GD+'" stroke="'+OUT+'" stroke-width="4"/><path d="M'+(bx-18)+','+(gy+18)+' Q'+bx+','+(gy+28)+' '+(bx+18)+','+(gy+18)+'" fill="none" stroke="'+OUT+'" stroke-width="2.5" opacity=".4"/>':'';
+ return '<line x1="20" y1="'+(gy+(bx?52:3))+'" x2="280" y2="'+(gy+(bx?52:3))+'" stroke="#8a74b8" stroke-width="3"/>'+f+ball+(arr||'')}
 function stand(up,arrows){var gy=240,sh,g='<line x1="20" y1="'+gy+'" x2="280" y2="'+gy+'" stroke="#8a74b8" stroke-width="3"/>';
  if(!up)sh=[line([[120,20],[120,216]],40),line([[120,222],[215,222]],30)];
  else sh=[line([[120,20],[132,170]],40),line([[136,176],[212,222]],30)];
