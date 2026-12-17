@@ -1214,18 +1214,19 @@ function moonSVG(el,size,cls){var p=el/360,r=size/2-1,c=size/2,k=Math.cos(2*Math
 function dayLong(iso){return new Date(iso+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
 function posParse(e){var o={},note={};e.positions.forEach(function(r){var m=r[1].match(/([A-Za-z]+)\s+(\d+)°(\d+)?/);if(m){var si=SIGNS.indexOf(m[1]);if(si>=0){o[r[0]]=si*30+(+m[2])+((+m[3]||0)/60);note[r[0]]={txt:r[1],n:r[2]}}}});return{lon:o,note:note}}
 /* ---- the wheel ---- */
-var WCOL={Fire:'rgba(255,111,160,.36)',Earth:'rgba(255,217,138,.26)',Air:'rgba(88,224,242,.30)',Water:'rgba(157,108,255,.46)'};
+var WHCOL={Fire:'rgba(255,111,160,.36)',Earth:'rgba(255,217,138,.26)',Air:'rgba(88,224,242,.30)',Water:'rgba(157,108,255,.46)'};
+var WPC={Sun:'#FFC94D',Moon:'#E6EEFF',Mercury:'#58E0F2',Venus:'#FF8FD0',Mars:'#FF5A5A',Jupiter:'#B48CFF',Saturn:'#E0B86A',Uranus:'#4FE3C1',Neptune:'#6FA8FF',Pluto:'#FF8A4D'};
 function wheelSVG(P,sel,selP){var S=340,c=170,R1=160,R2=128,R3=112;
  function ang(l){return Math.PI+l*Math.PI/180}
  function pt(r,l){var a=ang(l);return[(c+r*Math.cos(a)).toFixed(1),(c-r*Math.sin(a)).toFixed(1)]}
  var h='<svg class="wheel" viewBox="0 0 340 340" role="group" aria-label="Zodiac wheel showing today’s planet positions"><defs><radialGradient id="wg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2A1B6B" stop-opacity=".9"/><stop offset="1" stop-color="#0E0830" stop-opacity=".2"/></radialGradient></defs><circle cx="170" cy="170" r="'+R1+'" fill="url(#wg)"/>';
  SIGNS.forEach(function(sn,i){var a=pt(R1,i*30),b=pt(R1,i*30+30),d=pt(R2,i*30+30),e=pt(R2,i*30),m=pt((R1+R2)/2,i*30+15);var on=sn===sel;
-  h+='<g class="wd'+(on?' on':'')+'" data-s="'+sn+'" tabindex="0" role="button" aria-label="'+sn+'"><path d="M'+a[0]+' '+a[1]+'A'+R1+' '+R1+' 0 0 0 '+b[0]+' '+b[1]+'L'+d[0]+' '+d[1]+'A'+R2+' '+R2+' 0 0 1 '+e[0]+' '+e[1]+'Z" fill="'+WCOL[PR.EL[sn]]+'"/><text x="'+m[0]+'" y="'+(+m[1]+6)+'" text-anchor="middle" class="gly sg">'+V(SGL[sn])+'</text></g>'});
+  h+='<g class="wd'+(on?' on':'')+'" data-s="'+sn+'" tabindex="0" role="button" aria-label="'+sn+'"><path d="M'+a[0]+' '+a[1]+'A'+R1+' '+R1+' 0 0 0 '+b[0]+' '+b[1]+'L'+d[0]+' '+d[1]+'A'+R2+' '+R2+' 0 0 1 '+e[0]+' '+e[1]+'Z" fill="'+WHCOL[PR.EL[sn]]+'"/><text x="'+m[0]+'" y="'+(+m[1]+6)+'" text-anchor="middle" class="gly sg">'+V(SGL[sn])+'</text></g>'});
  for(var t=0;t<72;t++){var q=pt(R2,t*5),w=pt(R2-(t%2?3:6),t*5);h+='<line class="tk" x1="'+q[0]+'" y1="'+q[1]+'" x2="'+w[0]+'" y2="'+w[1]+'"/>'}
  h+='<circle class="rg" cx="170" cy="170" r="'+R2+'"/><circle class="rg" cx="170" cy="170" r="'+(R3-34)+'"/>';
  var names=Object.keys(P.lon).sort(function(x,y){return P.lon[x]-P.lon[y]}),last=-99,lvl=0;
  names.forEach(function(n){var l=P.lon[n];if(l-last<9)lvl=(lvl+1)%3;else lvl=0;last=l;var rr=R3-lvl*15-4,pp=pt(rr,l),dp=pt(R2-6,l);
-  h+='<g class="wp'+(n===selP?' on':'')+'" data-p="'+n+'" tabindex="0" role="button" aria-label="'+n+'"><line class="pl" x1="'+dp[0]+'" y1="'+dp[1]+'" x2="'+pp[0]+'" y2="'+pp[1]+'"/><circle cx="'+pp[0]+'" cy="'+pp[1]+'" r="11" class="pc"/><text x="'+pp[0]+'" y="'+(+pp[1]+5.5)+'" text-anchor="middle" class="gly pg">'+V(PGL[n])+'</text></g>'});
+  h+='<g class="wp'+(n===selP?' on':'')+'" data-p="'+n+'" tabindex="0" role="button" aria-label="'+n+'"><line class="pl" x1="'+dp[0]+'" y1="'+dp[1]+'" x2="'+pp[0]+'" y2="'+pp[1]+'"/><circle cx="'+pp[0]+'" cy="'+pp[1]+'" r="11" class="pc" style="stroke:'+(WPC[n]||'#FFD98A')+';fill:'+(WPC[n]||'#2A1280')+'33"/><text x="'+pp[0]+'" y="'+(+pp[1]+5.5)+'" text-anchor="middle" class="gly pg" style="fill:'+(WPC[n]||'#FFD98A')+'">'+V(PGL[n])+'</text></g>'});
  return h+'</svg>'}
 function planetInfo(n,P){var nt=P.note[n]||{txt:'',n:''},sg=nt.txt.split(' ')[0],ex='';
  return'<div class="pinfo"><b class="gly">'+V(PGL[n])+'</b> <b>'+n+'</b> · '+esc(nt.txt)+(nt.n&&nt.n!=='approx.'?' <em>('+esc(nt.n)+')</em>':'')+'<p>'+esc(n+' is traditionally associated with '+PR.PG[n]+'.')+(PR.ST[sg]?' In '+sg+' it is '+PR.ST[sg]+'.':'')+'</p></div>'}
