@@ -3774,6 +3774,7 @@ function catPage(id){
  app.innerHTML=h;wireCL(app);wireForms();if(id==='horoscope')wireHoro()}
 function etToday(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
 function pubEds(){var t=etToday(),all=D.horo.editions.slice().sort(function(a,b){return a.date<b.date?1:-1}),l=all.filter(function(e){return e.date<=t});return l.length?l:[all[all.length-1]]}
+(function(){var d0=etToday();function chk(){try{var n=etToday();if(n!==d0){d0=n;var r=(location.hash||'#home').slice(1)||'home';if(r==='home'||r==='horoscope'||r==='calendar'||r.indexOf('c-')===0)route()}}catch(e){}}setInterval(chk,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();
 function queuedEds(){var t=etToday();return D.horo.editions.filter(function(e){return e.date>t}).sort(function(a,b){return a.date<b.date?-1:1})}
 function longDate(iso){return new Date(iso+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
 function shortDate(iso){return new Date(iso+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
